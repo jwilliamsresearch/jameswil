@@ -2037,10 +2037,58 @@ pre.cite-body {
   pointer-events: none;
 }
 
+/* Settled snow and the snowmen, drawn over the hero. Each snowman carries an
+   invisible button, so it answers to a keyboard and a tap as well as a mouse. */
+.hero-snow {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.snowman {
+  position: absolute; z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The strip of ground that rolls into snowballs. Sideways drags are ours,
+   vertical ones still scroll the page. */
+.snow-ground {
+  position: absolute; left: 0; bottom: 0; z-index: 3;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.snow-ground:active { cursor: grabbing; }
+.snow-ground:focus-visible { outline-offset: -4px; }
+.snowman[hidden], .snow-ground[hidden] { display: none; }
+
+.snow-hint {
+  position: absolute; left: var(--gutter); bottom: 62px; z-index: 1;
+  max-width: 24rem;
+  color: var(--fg-muted);
+  line-height: 1.6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease);
+}
+.snow-hint[data-show] { opacity: 1; }
+@media (max-width: 52rem) {
+  .snow-hint { right: var(--gutter); max-width: none; text-align: center; letter-spacing: 0.08em; }
+}
+
 /* ---- 20. Print ---------------------------------------------------------- */
 
 @media print {
-  .site-header, .site-footer, .toggle, .cta, .scroll-cue, .snow { display: none; }
+  .site-header, .site-footer, .toggle, .cta, .scroll-cue, .snow, .hero-snow, .snowman, .snow-ground, .snow-hint { display: none; }
   .ltr.has-img { color: #000 !important; -webkit-text-fill-color: #000 !important; background: none !important; }
   body { color: #000; background: #fff; }
   .row, .entry { break-inside: avoid; }

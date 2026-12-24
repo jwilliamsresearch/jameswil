@@ -113,7 +113,8 @@ if (el && payload?.textContent) {
 
   /** A handful of photos across a dozen glyphs would repeat visibly, so each
       letter also gets its own zoom and crop window. The zoom is height based
-      and never below 120%, which guarantees full coverage of the glyph. */
+      and never below 120%. A wide glyph needs more than that before a 3:4
+      photograph spans it, or a W loses a corner. */
   function paint(span: HTMLElement) {
     const previous = span.dataset.img;
     let next = images[rand(images.length)];
@@ -122,7 +123,8 @@ if (el && payload?.textContent) {
     }
     span.dataset.img = next;
     span.style.setProperty('--img', `url("${next}")`);
-    span.style.backgroundSize = `auto ${120 + rand(80)}%`;
+    const spans = (span.offsetWidth / (span.offsetHeight || 1) / 0.75) * 102;
+    span.style.backgroundSize = `auto ${Math.ceil(Math.max(120, spans)) + rand(80)}%`;
     span.style.backgroundPosition = `${rand(101)}% ${rand(101)}%`;
     span.classList.add('has-img');
   }

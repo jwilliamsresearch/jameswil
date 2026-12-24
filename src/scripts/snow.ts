@@ -16,6 +16,8 @@ interface Flake {
   angle: number;
   alpha: number;
   crystal: boolean;
+  /** Some flakes can settle on a surface, the rest drift past in front. */
+  lands: boolean;
   /** Sideways and vertical push from the pointer, decays on its own. */
   px: number;
   py: number;
@@ -33,11 +35,23 @@ const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
+/** Takes a flake's viewport position and size. True means it has settled. */
+export type Lander = (x: number, y: number, size: number) => boolean;
+let lander: Lander | undefined;
+
+/** Lets a page offer somewhere for the snow to gather. See hero-snow.ts. */
+export function setLander(next: Lander | undefined) {
+  lander = next;
+}
+
+export function isDark(): boolean {
+  const theme = root.dataset.theme;
+  return theme === 'dark' || (theme !== 'light' && darkScheme.matches);
+}
+
 /** White snow vanishes on the white theme, so light mode gets a cold slate. */
 function flakeColour(): string {
-  const theme = root.dataset.theme;
-  const dark = theme === 'dark' || (theme !== 'light' && darkScheme.matches);
-  return dark ? '255, 255, 255' : '112, 137, 166';
+  return isDark() ? '255, 255, 255' : '112, 137, 166';
 }
 
 /** Flakes are stamped from two pre-drawn sprites, which keeps a frame cheap. */
@@ -99,6 +113,7 @@ function makeFlake(width: number, height: number): Flake {
     angle: between(0, Math.PI * 2),
     alpha: 0.45 + depth * 0.4,
     crystal,
+    lands: Math.random() < 0.65,
     px: 0,
     py: 0,
   };
@@ -218,6 +233,11 @@ function start(): () => void {
       f.y += (f.fall + f.py) * dt - scrolled * (0.08 + f.depth * 0.3);
       f.angle += f.spin * dt;
 
+      if (f.lands && lander?.(f.x, f.y, f.size)) {
+        f.x = Math.random() * width;
+        f.y = -f.size;
+      }
+
       // Wrap on every edge, with a margin so nothing pops in or out of view.
       const spanX = width + f.size * 2;
       const spanY = height + f.size * 2;
@@ -253,5 +273,3 @@ reduced.addEventListener('change', () => {
   stop?.();
   stop = reduced.matches ? undefined : start();
 });
-
-export {};
