@@ -122,7 +122,7 @@ It suits choosing a site for a shop, checking an address list, finding areas wit
 I designed and built the whole program. The code is public, and the files are available upon request from [Zenodo](https://doi.org/10.5281/zenodo.25855846).
 
 ## The final update
-I have left the University of Nottingham, where AnythingPOI was built, and version 1.0 is its last release. The data won't be updated, so it will slowly go out of date. The code is open, and anyone is welcome to build on it. Thank you to everybody who used it, and to the OpenStreetMap volunteers and the Overture Maps community, whose work it rests on.
+I have left the University of Nottingham, where AnythingPOI was built. I returned to the project briefly, to fix some issues and release the final dataset. Version 1.0 is its last release. The data won't be updated, so it will slowly go out of date. The code is open, and anyone is welcome to build on it. Thank you to everybody who used it, and to the OpenStreetMap volunteers and the Overture Maps community, whose work it rests on.
 
 ## What it does not do
 Version 1.0 was released on 31 December 2026, from OpenStreetMap data of 30 December and Overture Maps release 2026-12-16.0. Places will have opened and closed since. It replaces the first release, from May 2026, which was six datasets that each covered a rectangle around a country. Now each country is cut to its border.
