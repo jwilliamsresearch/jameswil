@@ -1,0 +1,33 @@
+---
+import Page from '../../components/services/Page.astro';
+import Lessons from '../../components/services/Lessons.astro';
+import Lesson from '../../components/demos/Lesson.astro';
+import Next from '../../components/demos/Next.astro';
+---
+<Page slug="ai-computing-courses-toronto" heads={['What I can teach', 'How a course goes']} lead="AI, programming, the web, security and maps, taught by somebody who builds them. For a team, a classroom or one person, in Toronto or online."
+  figures={[['9', 'university modules taught'], ['2', 'universities'], ['First year to master’s', 'levels I have taught at'], ['17', 'security labs I built for my students']]}
+  offers={[
+    ['AI at work', 'What these tools do, where they fail, what not to paste into them, and how to check an answer. No code needed.'],
+    ['Building with AI', 'For developers: prompts that hold up, giving a model your documents, testing it, and reading the code it writes.'],
+    ['Python and data', 'From a first line of code, or from spreadsheets, to scripts that do a week’s work and can be trusted.'],
+    ['Web development', 'HTML, CSS and JavaScript through to databases and a site that is online, with accessibility throughout.'],
+    ['Cyber security', 'How websites get broken into, tried safely on practice sites, and then how to stop it.'],
+    ['Maps and GIS', 'QGIS, PostGIS and place data, for people who have a map to make or a question about where.'],
+  ]}
+  cases={[
+    { name: 'OS³', href: '/work/os3', shot: ['os3', 0], problem: 'Students learn security by attacking things, and putting a weak website online is asking for trouble.', built: 'Seventeen labs that run in the student’s own browser. They break the unsafe page, then see why the safe one holds.', changed: 'A whole class can work at once with nothing to install and nothing to attack by mistake.' },
+    { name: 'Walking systems guides', href: '/work/lwswg', shot: ['lwswg', 0], problem: 'What researchers knew about walking apps rarely reached the people making them.', built: 'Twenty-nine open guides and a checklist, each about one thing a developer has to decide.', changed: 'Research turned into things to do, free for anybody to read.' },
+  ]}
+  stages={[['Who is in the room', 'What they know, what they are afraid of and what they need to do on Monday.'], ['Your own examples', 'Exercises made from the kind of work your people do, and not from a textbook.'], ['Short talk, long practice', 'They spend most of the time doing it, while I go round and help.'], ['Something to keep', 'Notes, code and answers to go back to, and a way to ask me questions afterwards.']]}
+  tools={[['AI', 'Chat assistants, open models with Ollama, Hugging Face'], ['Programming', 'Python, JavaScript, SQL, Git'], ['Web', 'HTML, CSS, React, Django, PHP and MySQL'], ['Security and maps', 'OWASP Top 10, OS³ labs, QGIS, PostGIS']]}
+  questions={[
+    ['Do people need to know how to code?', 'Not for AI at work. The other subjects can start from nothing or from where your people already are.'],
+    ['Can you teach at our office?', 'Yes, in and around Toronto. Online works for anywhere else.'],
+    ['Will there be a certificate?', 'I can give everyone a record of what they did. It isn’t an accredited qualification.'],
+    ['Can you write a course for our college?', 'Yes. I have written and led university modules, including the assessments.'],
+    ['Do you tutor students?', 'Yes. I’ll explain, ask questions and look over work with you. I won’t write an assignment.'],
+  ]}
+  read={[['The modules I’ve taught', '/teaching'], ['Teaching web development when writing the code is the cheap part', '/notes/teaching-web-development-when-code-is-free'], ['Eleven leading models, 46 spatial questions', '/notes/general-capability-does-not-predict-spatial']]}>
+  <Fragment slot="demos"><Lesson /><Next /></Fragment>
+  <Lessons />
+</Page>

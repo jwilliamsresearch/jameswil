@@ -1,0 +1,30 @@
+---
+import Page from '../../components/services/Page.astro';
+import Walk from '../../components/demos/Walk.astro';
+import Merge from '../../components/demos/Merge.astro';
+---
+<Page slug="geospatial-development-toronto" lead="Place data you can trust, routes people want to take, and maps that help a room decide. I have a PhD in this, and I ship the software too."
+  figures={[['15.5M', 'places joined, in six countries'], ['4.1M', 'stretches of Canadian street scored for walking'], ['365,395', 'Canadian place names in one of my map stories'], ['4 hours to minutes', 'to prepare a council planning session']]}
+  offers={[
+    ['Place data that agrees', 'Customer addresses, shops, assets or sites, joined from lists that don’t match. Repeats go, and each record says how sure it is.'],
+    ['Routing that knows what matters', 'Routes for walkers, visitors, crews or deliveries, chosen by shade, slope, lighting or whatever counts for you, as well as distance.'],
+    ['Spatial databases and APIs', 'PostGIS set up so a question about a place gets a quick answer, and an API your other software can call.'],
+    ['Maps for the public', 'Fast interactive maps for people who have never opened a GIS, on a phone or a wall screen.'],
+    ['Transit and city models', 'Simulations of how people move, built from open data, to compare one plan with another and see who each one serves.'],
+    ['Place names in documents', 'Reports, permits or news turned into points on a map, with the doubtful ones flagged and not hidden.'],
+  ]}
+  cases={[
+    { name: 'PARM-X', href: '/work/parm-x', shot: ['parm-x', 1], problem: 'Nottingham’s planners had a physical model of the city, and spent four hours preparing maps for each session round it.', built: 'A web platform that projects the council’s live data on to the model, run from a browser. I was lead developer.', changed: 'Getting ready takes minutes. When somebody asks about flooding, it goes on the model there and then.' },
+    { name: 'AnythingPOI', href: '/work/anythingpoi', shot: ['anythingpoi', 1], problem: 'Good lists of places are sold under licences that limit what you can do. The free ones disagree with each other.', built: 'A pipeline that joins OpenStreetMap and Overture Maps, and says which map each place came from.', changed: '15.5 million places in six countries, with the evidence for every join. A whole country takes minutes on one small server.' },
+  ]}
+  stages={[['We talk', 'What are you trying to decide, and what do you hold already? Sometimes the answer is that you don’t need me.'], ['I look at the data', 'Place data is always worse than people think. You get a plain account of what is wrong with it before anything is built.'], ['A small working version', 'One area, one question, on real data. You use it and tell me what I misunderstood.'], ['The whole thing', 'Built out, tested against places we know the answer for, and written up so that somebody else can run it.']]}
+  tools={[['Databases', 'PostGIS, DuckDB, GeoParquet, Elasticsearch'], ['Data', 'OpenStreetMap, Overture Maps, city open data, Statistics Canada, Ordnance Survey'], ['Maps', 'MapLibre, vector tiles, PMTiles, QGIS, ArcGIS Pro, FME'], ['Code', 'Python, Rust, TypeScript, SQL, Spark']]}
+  questions={[
+    ['Do we need to know anything about GIS?', 'No. Tell me the question in your own words. Turning it into geography is my part.'],
+    ['We already use ArcGIS. Is that a problem?', 'No. I can read from it, add to it or feed it. I only suggest replacing something when it is in the way.'],
+    ['Can we use open data for commercial work?', 'Often, but not always. Each source has its own licence, and some ask you to credit them or share changes. I check every one and tell you what it asks for.'],
+    ['How do we know the answer is right?', 'I test against places where the truth is known, and report how often it was wrong. If a method gives scores, you see them.'],
+  ]}
+  read={[['Why a 2% match rate is the honest answer', '/notes/poi-conflation-match-rate'], ['Your 400 metre neighbourhood is probably 700', '/notes/h3-kring-is-not-the-radius-you-asked-for'], ['Finding Toronto’s in-between places', '/notes/liminal-toronto-poi-entropy']]}>
+  <Fragment slot="demos"><Walk /><Merge /></Fragment>
+</Page>

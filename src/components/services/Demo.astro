@@ -1,0 +1,23 @@
+---
+/* The frame round a demonstration: what it is, the thing itself, and where its data came from. */
+interface Props { id: string; title: string; on: string; dark?: boolean; source: string }
+const { id, title, on, dark = false, source } = Astro.props;
+---
+<section class:list={['demo', dark && 'dark']} id={id} data-demo={id} style={`--on:${on}`} aria-labelledby={`${id}-h`}>
+  <div class="head"><h2 id={`${id}-h`}>{title}</h2><div class="say"><slot name="say" /></div></div>
+  <div class="stage"><slot /></div>
+  <p class="source"><span data-status></span> {source}</p>
+</section>
+<style is:global>
+  .demo { margin: 0 calc(50% - min(50vw - 12px, 700px)); padding: clamp(1.3rem, 3.4vw, 3.2rem); border-radius: 28px; background: var(--on); scroll-margin-top: 5rem } .demo + .demo { margin-top: 12px } .demo.dark { color: #fff }
+  .demo .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem 3rem; align-items: end; margin-bottom: 1.8rem } .demo h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.028em } .demo .say { display: grid; gap: .7rem; font-size: 1.08rem; line-height: 1.5 }
+  .demo .stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 12px } .demo .box { background: #fff; color: #16181d; border-radius: 18px; padding: 1.3rem; min-width: 0; display: grid; gap: 1rem; align-content: start } .demo.dark .night { background: rgb(255 255 255 / .09); color: #fff }
+  .demo canvas { display: block; width: 100%; border-radius: 18px } .demo .plot { min-width: 0; position: relative } .demo .source { margin-top: 1.1rem; font-size: .85rem; line-height: 1.5; opacity: .82 }
+  .demo h3 { font-size: 1.02rem; letter-spacing: 0 } .demo .soft { color: #5a5f69; font-size: .92rem; line-height: 1.45 } .demo .night .soft { color: rgb(255 255 255 / .8) }
+  .demo label.slide { display: grid; grid-template-columns: 1fr auto; gap: .15rem .8rem; font-weight: 500 } .demo label.slide output, .demo label.slide [data-out] { font-weight: 400; color: #5a5f69; font-variant-numeric: tabular-nums } .demo .night label.slide [data-out] { color: rgb(255 255 255 / .85) } .demo input[type='range'] { grid-column: 1 / -1; width: 100%; height: 1.7rem; margin: 0; accent-color: var(--dot, #5f47e0); cursor: pointer }
+  .demo input[type='text'], .demo select, .demo textarea { font: inherit; width: 100%; padding: .6rem .8rem; border: 1px solid #cfccc2; border-radius: 10px; background: #fff; color: #16181d } .demo label.field { display: grid; gap: .3rem; font-weight: 500 } .demo label.field > :is(input, select) { font-weight: 400 }
+  .demo .chips { display: flex; flex-wrap: wrap; gap: .4rem } .demo .chips button, .demo .plain { font: inherit; font-size: .95rem; padding: .45rem .95rem; border-radius: 99px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer } .demo .chips [aria-pressed='true'] { background: #16181d; border-color: #16181d; color: #fff } .demo.dark .chips [aria-pressed='true'] { background: #fff; border-color: #fff; color: #16181d }
+  .demo .figs2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: .8rem 1rem; padding: 0; border: 0 } .demo .figs2 dt { font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums } .demo .figs2 dd { margin: .15rem 0 0; font-size: .9rem; line-height: 1.35; opacity: .82 }
+  .demo :is(input, select, textarea, button):focus-visible { outline: 2px solid #2343dc; outline-offset: 2px } .demo.dark :is(.night input, .night button, .chips button):focus-visible { outline-color: #fff } .demo ul { list-style: none; padding: 0 } .demo table { width: 100%; border-collapse: collapse; font-size: .93rem } .demo :is(td, th) { text-align: left; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid #e4e2dc; vertical-align: top } .demo th { font-weight: 600 }
+  @media (max-width: 900px) { .demo .head, .demo .stage { grid-template-columns: minmax(0, 1fr) } .demo .head { align-items: start } .demo { border-radius: 22px } }
+</style>

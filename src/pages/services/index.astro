@@ -1,0 +1,35 @@
+---
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Row from '../../components/Row.astro';
+import Logos from '../../components/Logos.astro';
+import Case from '../../components/services/Case.astro';
+import Fees from '../../components/services/Fees.astro';
+import Services from '../../components/services/Services.astro';
+import { getEntry } from 'astro:content';
+import { SERVICES } from '../../data/services';
+import { SITE } from '../../consts';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+const description = 'Geospatial and software services in Toronto or remote by James Williams, PhD: web platforms, maps, AI model training, research software, courses and websites, with prices.';
+const about = (await getEntry('pages', 'about'))!.data;
+---
+<Plain title="Services in Toronto: Geospatial, Web Platforms and AI" description={description}
+  jsonLd={[collectionPageSchema({ name: 'Services', description, path: '/services', items: SERVICES.map((s) => ({ name: s.title, path: `/services/${s.slug}` })) }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])]}>
+  <PageTitle on="#ffcf3a" title="Services" lead="I build web platforms, maps and research software, train language models, and teach. In Toronto or remote, from an hour’s lesson to a finished system.">
+    <p class="go"><a class="btn" href={`mailto:${SITE.email}?subject=A%20project`}>Email me about a project</a><a href="#website-fees">What a website costs</a><a href="/services/ai-computing-courses-toronto#course-fees">What a course costs</a></p>
+  </PageTitle>
+  <p class="big">Each of these has working demonstrations in it. Try them before you write to me.</p>
+  <Services level={2} />
+  <section class="work"><h2>What it looks like when it’s done</h2>
+    <Case name="CDISAW" href="/work/cdisaw" shot={['cdisaw', 1]} problem="Thirty researchers, 53 datasets, and a queue for whoever could write the query." built="One platform to search, map and cite all of them. I was lead developer." changed="They look things up for themselves, across 23.5 million records." />
+    <Case name="PARM-X" href="/work/parm-x" shot={['parm-x', 0]} problem="City planners spent four hours preparing maps for each session round their model." built="A web platform that projects live council data on to it, from a browser." changed="It takes minutes, and the session can change direction half way through." />
+  </section>
+  <Fees />
+  <div class="rest">
+    <Row title="Why me" class="first"><p>Most people who understand maps don’t build software, and most who build software don’t understand maps. I do both. I have a PhD in geospatial computer science, and I design, build and run what you see on this site.</p><p>Work with data tends to go wrong quietly. So I spend much of my time on checking, on keeping track of where each record came from, and on making sure the next person can understand it.</p></Row>
+    <Row title="Who I’ve worked for and with"><Logos logos={about.affiliations} /></Row>
+    <Row title="Start here"><p>Send me a short note on the problem, the data you already hold and the deadline. I answer within a couple of days, and I’ll say so if I’m not the right person for it.</p><p><a class="mail" href={`mailto:${SITE.email}?subject=A%20project`}>{SITE.email}</a></p></Row>
+    <Row title="Hiring instead?"><p>I’m also looking for senior data and geospatial developer roles, in Toronto or remote. <a href="/about">More about me</a></p></Row>
+  </div>
+</Plain>
+<style>.big { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -.018em; font-weight: 500; max-width: 24em; padding: 1rem 0 2rem } .work { padding-top: 5.5rem } .work h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.028em } .rest { padding-top: 4rem }</style>

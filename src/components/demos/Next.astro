@@ -1,0 +1,13 @@
+---
+import Demo from '../services/Demo.astro';
+---
+<Demo id="next" on="#12343b" dark title="Lesson two: what is a chatbot doing?" source="Counted from part of Around the World in Eighty Days, which is out of copyright. A real chatbot weighs far more than the last two words, but it still picks one piece at a time.">
+  <Fragment slot="say"><p>Choosing the next word, and then the next. This small one has counted <b data-out="words">…</b> words and marks of a novel, and knows what tended to follow what.</p><p>Choose for it, or let it roll the dice. Then raise the risk and see why the same question can get a different answer each time.</p></Fragment>
+  <div class="box"><h3>So far</h3><p class="wrote" data-wrote aria-live="off">…</p><div class="chips"><button type="button" data-roll>Roll the dice</button><button type="button" data-many>Write 25 words</button><button type="button" data-again>Start again</button></div></div>
+  <div class="box"><h3>What might come next</h3><ul class="bars" data-list></ul><p class="soft" data-out="rest"></p><label class="slide"><span>Play safe</span><span>Take risks</span><input type="range" min="0" max="100" value="55" aria-label="How much risk to take" /></label></div>
+</Demo>
+<style>
+  .wrote { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.4; letter-spacing: -.01em; min-height: 13rem } .chips button:first-child { background: #16181d; color: #fff } .slide { --dot: #1b8fa3 } .slide span + span { font-weight: 500 }
+  .bars :global(button) { position: relative; font: inherit; color: inherit; background: none; border: 0; width: 100%; display: flex; justify-content: space-between; gap: 1rem; padding: .42rem .6rem; text-align: left; cursor: pointer; isolation: isolate } .bars :global(i) { position: absolute; z-index: -1; inset: 2px auto 2px 0; border-radius: 6px; background: #bfe6ee } .bars :global(button:hover i) { background: #86cfdd } .bars :global(b) { font-weight: 500 } .bars :global(span) { font-variant-numeric: tabular-nums } .bars { min-height: 17.5rem }
+</style>
+<script>import '../../scripts/demos/next';</script>

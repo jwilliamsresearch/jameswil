@@ -1,0 +1,14 @@
+---
+import Demo from '../services/Demo.astro';
+const RULES = [['steps', 'Equal steps'], ['groups', 'Equal groups'], ['natural', 'Split at the gaps']];
+---
+<Demo id="classes" on="#4a1942" dark title="The same numbers, two opposite maps" source="Contains information licensed under the Open Government Licence – Toronto: Street Tree Data. Places to eat and the city’s edge © OpenStreetMap contributors. Hexagons are 600 m across.">
+  <Fragment slot="say"><p>Both maps show the same counts. One says big trees are rare. The other says they’re all over the place. Only the rule for the colours is different.</p><p>Most software picks that rule for you. I pick it on purpose, and tell your readers what it was.</p></Fragment>
+  <div class="tools"><label class="field">What to show<select name="what"><option value="1">Big street trees</option><option value="0">All street trees</option><option value="3">Places to eat</option></select></label><label class="slide"><span>How many colours</span><span data-out="many">5</span><input type="range" name="many" min="3" max="8" value="5" /></label></div>
+  {[0, 1].map((i) => <div class="box"><label class="field">Rule for the colours<select data-rule>{RULES.map(([v, t], k) => <option value={v} selected={k === i}>{t}</option>)}</select></label><canvas role="img" aria-label={`Map ${i + 1} of Toronto, coloured by the rule above it.`}></canvas><p class="tell" data-tell></p><ul class="key" data-key></ul></div>)}
+</Demo>
+<style>
+  :global([data-demo='classes'] .stage) { grid-template-columns: 1fr 1fr !important } canvas { aspect-ratio: 1.38; border-radius: 0 } .tools { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 2rem; align-items: end } .tools .slide { --dot: #ff7aa2 } .tools .slide span + span { color: #fff !important } .tell { font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em } .key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .9rem } .key :global(i) { display: inline-block; width: 1rem; height: 1rem; border-radius: 4px; vertical-align: -.15rem; margin-right: .4rem }
+  @media (max-width: 900px) { :global([data-demo='classes'] .stage), .tools { grid-template-columns: minmax(0, 1fr) !important } }
+</style>
+<script>import '../../scripts/demos/classes';</script>

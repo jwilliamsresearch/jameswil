@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Templates & Scripts | LWSWG</title>
+    <meta name="description" content="Templates and short scripts for walking research: a think-aloud session script, consent checklist, place record, route review form, and OpenStreetMap, Python and PostGIS examples.">
+    <link rel="canonical" href="https://jameswil.com/lwswg/documentation/resources/templates-and-scripts.html">
+    <link rel="icon" type="image/png" href="../../images/favicon-48x48.png" sizes="48x48" />
+    <link href="../../imports/Bootswatch/bootstrap.min.css" rel="stylesheet">
+    <link href="../../css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="../../index.html">
+                    <img src="../../images/lwswg-logo.png" alt="LWSWG (Leisure Walking Systems Working Group) Logo"
+                        height="52">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                    aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="main-nav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../../index.html">Home</a>
+                        <a class="nav-link" href="../../about.html">About</a>
+                        <a class="nav-link" href="../../meetings.html">Meetings</a>
+                        <li class="nav-item dropdown d-none d-lg-block">
+                            <a class="nav-link dropdown-toggle active" href="#" id="researchHubDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Research Hub
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown" aria-labelledby="researchHubDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../index.html" class="research-hub-link">
+                                            <h2>Research Hub</h2>
+                                            <p>
+                                                Explore foundational goals, structure, concepts, project history, and navigation tips.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header leisure-walking">
+                                            Leisure Walking Systems
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../leisure-walking-systems/recommendation-systems.html">Recommendation Systems</a></li>
+                                            <li><a href="../leisure-walking-systems/geospatial-integration.html">Geospatial Integration</a></li>
+                                            <li><a href="../leisure-walking-systems/route-algorithms.html">Route Algorithms</a></li>
+                                            <li><a href="../design/user-experience.html">User Personas</a></li>
+                                            <li><a href="../leisure-walking-systems/contextual-factors.html">Contextual Factors</a></li>
+                                            <li><a href="../leisure-walking-systems/walkability-metrics.html">Walkability Metrics</a></li>
+                                            <li><a href="../leisure-walking-systems/app-types-comparison.html">App Types Comparison</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header place-walking">
+                                            Place & Walking
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../place-and-walking/place-representation.html">Place Representation</a></li>
+                                            <li><a href="../place-and-walking/platial-gis.html">Platial GIS</a></li>
+                                            <li><a href="../place-and-walking/technical-architecture.html">Platial Architecture</a></li>
+                                            <li><a href="../place-and-walking/designing-for-place.html">Designing for Place</a></li>
+                                            <li><a href="../place-and-walking/case-studies-by-region.html">Case Studies by Region</a></li>
+                                            <li><a href="../place-and-walking/mapping-place-qualities.html">Mapping Place Qualities</a></li>
+                                            <li><a href="../place-and-walking/platial-vs-spatial.html">Platial vs Spatial</a></li>
+                                            <li><a href="../place-and-walking/cultural-dimensions.html">Cultural Dimensions</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header methods-evaluation">
+                                            Methods & Evaluation
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../methods-and-evaluation/research-methodology.html">Think-Aloud Guide</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Planning Checklist</a></li>
+                                            <li><a href="../methods-and-evaluation/evaluation-framework.html">Evaluation Framework</a></li>
+                                            <li><a href="../methods-and-evaluation/subjective-vs-objective.html">Subjective vs Objective</a></li>
+                                            <li><a href="../methods-and-evaluation/capturing-place-qualities.html">Capturing Place Qualities</a></li>
+                                            <li><a href="../methods-and-evaluation/ethical-considerations.html">Ethical Considerations</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header design">
+                                            Design
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../design/slowness-and-serendipity.html">Slowness & Serendipity</a></li>
+                                            <li><a href="../design/user-experience.html">UX Patterns</a></li>
+                                            <li><a href="../design/route-interfaces.html">Route Interfaces</a></li>
+                                            <li><a href="../design/use-case-comparison.html">Use Case Comparison</a></li>
+                                            <li><a href="../design/accessibility.html">Accessibility</a></li>
+                                            <li><a href="../design/visual-cues.html">Visual Cues</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link active" href="../index.html">Research Hub</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="impactOutputsDropdown" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Impact Outputs
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown" aria-labelledby="impactOutputsDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../../impact/index.html" class="research-hub-link">
+                                            <h2>Impact Outputs</h2>
+                                            <p style="text-align: center;">
+                                                Explore project deliverables, technical reports, and demonstrator systems.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header outputs">
+                                            Outputs
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../../impact/benefits.html">Benefits & Differentiators</a></li>
+                                            <li><a href="../../impact/digital.html">Digital Presence</a></li>
+                                            <li><a href="../../impact/demonstrator.html">Demonstrator System</a></li>
+                                            <li><a href="../../impact/technical-report.html">Initial Technical Report</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header resources">
+                                            Resources
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../resources/data-sharing.html">Datasets & Standards</a></li>
+                                            <li><a href="../resources/templates-and-scripts.html">Templates & Scripts</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Implementation Guides</a></li>
+                                            <li><a href="../resources/glossary.html">Glossary</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="main-header" class="bg-city-park">
+            <div class="container">
+                <div class="card p-4 bg-dark-transparent text-white">
+                    <div class="row">
+                        <div class="col-md-4 align-self-center">
+                            <img id="main-logo" class="img-fluid mx-auto d-block my-2" src="../../images/lwswg-logo.png"
+                                alt="Leisure Walking Systems Working Group">
+                        </div>
+                        <div class="col-md-8 align-self-center">
+                            <h1>Templates & Scripts</h1>
+                            <p class="lead mb-0">Forms, checklists and short scripts to copy and adapt for walking research and prototypes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4" id="using">
+                    <div class="card-body">
+                        <h2>How to Use These</h2>
+<p>These are starting points for planning a walking study or building a small prototype. Copy what you need, cut what you don't, and change the wording to suit the people you are working with.</p>
+<p>The templates follow the guides elsewhere in the Research Hub. The scripts are kept short so that they can be read in one sitting, and each one says what it leaves out.</p>
+                    </div>
+                </div>
+                <div class="card mb-4" id="think-aloud">
+                    <div class="card-body">
+                        <h2>Think-Aloud Session Script</h2>
+<p>For a walk with one participant. Read the <a href="../methods-and-evaluation/research-methodology.html">Think-Aloud Guide</a> first.</p>
+<h3>Before setting off</h3>
+<ol>
+<li>Check the route, the weather, and somewhere to stop or turn back.</li>
+<li>Go through the information sheet and confirm consent, including for audio, video or GPS.</li>
+<li>Test the recorder outdoors, with traffic noise.</li>
+<li>Say: &ldquo;As we walk, please tell me what you notice, how it feels, and why you choose to go one way or another. There are no right answers. You can stop at any time.&rdquo;</li>
+<li>Practise for a minute or two before recording.</li>
+</ol>
+<h3>Prompts during the walk</h3>
+<ul>
+<li>&ldquo;What are you noticing here?&rdquo;</li>
+<li>&ldquo;How does this place feel to you?&rdquo;</li>
+<li>&ldquo;What made you go this way?&rdquo;</li>
+<li>After a long silence: &ldquo;What are you thinking about now?&rdquo;</li>
+</ul>
+<p>Avoid leading questions such as &ldquo;Isn't this a lovely view?&rdquo;, and pause the conversation at road crossings.</p>
+<h3>Afterwards</h3>
+<ul>
+<li>Which part of the walk do you remember most, and why?</li>
+<li>Was there anywhere you would avoid at another time of day?</li>
+<li>What would you tell a friend about this route?</li>
+<li>Is there anything you said that you would like removed?</li>
+</ul>
+                    </div>
+                </div>
+                <div class="card mb-4" id="consent">
+                    <div class="card-body">
+                        <h2>Consent Form Checklist</h2>
+<p>Use this to check a form, not to replace one. Your organisation's ethics and data protection processes come first. See <a href="../methods-and-evaluation/ethical-considerations.html">Ethical Considerations</a>.</p>
+<ul>
+<li>Who is running the study, who funds it, and how to contact them</li>
+<li>What the participant will do, how long it takes, and how far they will walk</li>
+<li>What is recorded, with a separate choice for audio, video, photographs and GPS</li>
+<li>Where the data is kept, who can see it, and when it is deleted</li>
+<li>How location traces are protected, such as trimming the start and end of each walk</li>
+<li>How to withdraw, and the last date when data can still be removed</li>
+<li>Whether anonymised quotes, maps or data will be published</li>
+<li>Risks on the route and what happens if someone feels unwell or unsafe</li>
+</ul>
+                    </div>
+                </div>
+                <div class="card mb-4" id="place-record">
+                    <div class="card-body">
+                        <h2>Place Record</h2>
+<p>A GeoJSON structure for recording what a place is like as well as where it is. It keeps the conditions and the source with each description, because a place that feels calm on a spring morning may not on a winter night.</p>
+<pre tabindex="0"><code id="place" class="language-json">{
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [-1.1950, 52.9500] },
+  "properties": {
+    "name": "Bench by the lake",
+    "other_names": [],
+    "qualities": ["quiet", "sheltered", "good view"],
+    "description": "A calm spot to stop, out of the wind.",
+    "conditions": { "time_of_day": "morning", "season": "spring", "weather": "dry" },
+    "access": { "step_free": true, "surface": "gravel", "seating": true },
+    "source": { "type": "walker", "method": "think-aloud", "recorded": "2025-05-14" },
+    "consent_to_share": true
+  }
+}</code></pre>
+<p>The property names are suggestions, not a published standard. GeoJSON puts longitude before latitude. See <a href="../place-and-walking/place-representation.html">Place Representation</a>.</p>
+                    </div>
+                </div>
+                <div class="card mb-4" id="route-review">
+                    <div class="card-body">
+                        <h2>Route Review Form</h2>
+<p>For walkers to fill in after trying a recommended route. Score each statement from 1 (strongly disagree) to 5 (strongly agree).</p>
+<ol>
+<li>I enjoyed this walk.</li>
+<li>I felt safe throughout.</li>
+<li>The route was easy to follow without looking at a screen all the time.</li>
+<li>The surfaces, slopes and crossings suited me.</li>
+<li>There were interesting things to see or places to pause.</li>
+<li>The route matched what the app told me to expect.</li>
+<li>I would walk it again.</li>
+</ol>
+<p>Then ask two open questions: &ldquo;Where was the best moment?&rdquo; and &ldquo;Where would you change the route?&rdquo; Record the date, time, weather and any mobility needs the walker wants to share. The <a href="../methods-and-evaluation/evaluation-framework.html">Evaluation Framework</a> covers how to weigh the answers.</p>
+                    </div>
+                </div>
+                <div class="card mb-4" id="overpass">
+                    <div class="card-body">
+                        <h2>Script: Paths and Benches from OpenStreetMap</h2>
+<p>An Overpass query that fetches footpaths, steps and benches inside a box. Paste it into <a href="https://overpass-turbo.eu/">Overpass Turbo</a> and change the coordinates to your study area.</p>
+<pre tabindex="0"><code id="op" class="language-text">[out:json][timeout:60];
+// Bounding box: south, west, north, east
+(
+  way["highway"~"^(footway|path|pedestrian|steps)$"]
+     ["access"!~"^(private|no)$"](52.945,-1.205,52.955,-1.185);
+  node["amenity"="bench"](52.945,-1.205,52.955,-1.185);
+);
+out body geom;</code></pre>
+<p>OpenStreetMap data needs attribution and is shared under the Open Database Licence. Missing benches may mean nobody has mapped them yet.</p>
+                    </div>
+                </div>
+                <div class="card mb-4" id="routing">
+                    <div class="card-body">
+                        <h2>Script: Routes That Follow Preferences</h2>
+<p>Dijkstra's algorithm in plain Python, with no packages to install. Preferences make an edge cost more; accessibility needs remove it altogether.</p>
+<pre tabindex="0"><code id="py" class="language-python">from heapq import heappush, heappop
+
+# Each edge: (from, to, metres, greenery 0-1, lighting 0-1, has_steps)
+EDGES = [
+    ("station", "high_street", 300, 0.1, 0.9, False),
+    ("high_street", "museum", 350, 0.2, 0.9, False),
+    ("station", "canal", 320, 0.8, 0.3, False),
+    ("canal", "museum", 380, 0.9, 0.2, False),
+    ("station", "stairs", 200, 0.3, 0.6, True),
+    ("stairs", "museum", 250, 0.3, 0.6, True),
+]
+
+def edge_cost(edge, weights, step_free):
+    """Length, made longer by what the walker would rather avoid."""
+    _, _, metres, greenery, lighting, has_steps = edge
+    if step_free and has_steps:
+        return None  # a hard limit, not a preference
+    penalty = (weights.get("greenery", 0) * (1 - greenery)
+               + weights.get("lighting", 0) * (1 - lighting))
+    return metres * (1 + penalty)
+
+def find_route(edges, start, end, weights=None, step_free=False):
+    graph = {}
+    for edge in edges:
+        cost = edge_cost(edge, weights or {}, step_free)
+        if cost is not None:
+            graph.setdefault(edge[0], []).append((edge[1], cost))
+            graph.setdefault(edge[1], []).append((edge[0], cost))
+    queue, done = [(0, start, [start])], set()
+    while queue:
+        total, node, path = heappop(queue)
+        if node == end:
+            return path
+        if node in done:
+            continue
+        done.add(node)
+        for neighbour, cost in graph.get(node, []):
+            if neighbour not in done:
+                heappush(queue, (total + cost, neighbour, path + [neighbour]))
+    return None  # no route meets the limits
+
+print("Shortest: ", find_route(EDGES, "station", "museum"))
+print("Step-free:", find_route(EDGES, "station", "museum", step_free=True))
+print("Greenest: ", find_route(EDGES, "station", "museum", {"greenery": 2}, True))</code></pre>
+<p>On this small example the shortest route takes the stairs, the step-free route takes the high street, and the greenest takes the canal. The scores are made up, and a real network needs measured values and a proper routing engine. See <a href="../leisure-walking-systems/route-algorithms.html">Route Algorithms</a>.</p>
+                    </div>
+                </div>
+                <div class="card mb-4" id="greenery">
+                    <div class="card-body">
+                        <h2>Script: How Green Is Each Path?</h2>
+<p>A PostGIS query giving the share of each path that lies within 20 metres of a green space.</p>
+<pre tabindex="0"><code id="sql" class="language-sql">-- paths(id, geom) and green_spaces(geom), both in EPSG:27700 (metres)
+SELECT
+    p.id,
+    round(ST_Length(p.geom)::numeric, 1) AS metres,
+    round((COALESCE(ST_Length(ST_Intersection(p.geom, g.geom)), 0)
+        / NULLIF(ST_Length(p.geom), 0))::numeric, 2) AS green_share
+FROM paths AS p
+LEFT JOIN LATERAL (
+    SELECT ST_Union(ST_Buffer(s.geom, 20)) AS geom
+    FROM green_spaces AS s
+    WHERE ST_DWithin(s.geom, p.geom, 20)
+) AS g ON true
+ORDER BY green_share DESC;</code></pre>
+<p>Being near a park is not the same as being able to see or enter it, so check a sample of paths on foot. See <a href="../leisure-walking-systems/walkability-metrics.html">Walkability Metrics</a>.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-files text-primary"></i> On This Page</h4>
+<ul class="list-unstyled small">
+<li class="mb-2"><a href="#think-aloud">Think-aloud session script</a></li>
+<li class="mb-2"><a href="#consent">Consent form checklist</a></li>
+<li class="mb-2"><a href="#place-record">Place record</a></li>
+<li class="mb-2"><a href="#route-review">Route review form</a></li>
+<li class="mb-2"><a href="#overpass">OpenStreetMap query</a></li>
+<li class="mb-2"><a href="#routing">Preference routing in Python</a></li>
+<li class="mb-2"><a href="#greenery">Greenery query in PostGIS</a></li>
+</ul>
+                    </div>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-list-check text-success"></i> Before You Start</h4>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="ts1"><label class="form-check-label" for="ts1">Ethics approval is in place</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="ts2"><label class="form-check-label" for="ts2">Personal data is kept to a minimum</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="ts3"><label class="form-check-label" for="ts3">Data licences have been checked</label></div>
+<div class="form-check"><input class="form-check-input" type="checkbox" id="ts4"><label class="form-check-label" for="ts4">Everything has been tried on a short pilot walk</label></div>
+
+                    </div>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-book text-info"></i> Related Topics</h4>
+<div class="d-grid gap-2">
+<a href="../methods-and-evaluation/research-methodology.html" class="btn btn-outline-primary btn-sm">Think-Aloud Guide</a>
+<a href="../methods-and-evaluation/checklist.html" class="btn btn-outline-primary btn-sm">Planning Checklist</a>
+<a href="../resources/data-sharing.html" class="btn btn-outline-primary btn-sm">Datasets &amp; Standards</a>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-dark p-4">
+        <div class="container text-center text-white">
+            <div class="row">
+                <div class="col-md-3 align-self-center">
+                    <a href="https://nottingham.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/Nottingham.png">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://cdt.horizon.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/horizon.webp">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://www.ukri.org/councils/epsrc/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/ukri.webp">
+                    </a>
+                </div>
+            </div>
+            <p class="mt-4">This activity was supported by the Horizon CDT Impact Grant, made possible through funding
+                from the Engineering and Physical Sciences Research Council (EPSRC) [grant number EP/S023305/1].</p>
+            <hr>
+            <p>Website and initial organisation by <a class="text-white" href="https://jameswil.com/">James
+                    Williams</a> | <a class="text-white" href="../../imports/sources.md">Attribution</a> | Redesigned in 2026</p>
+            <p>The project was completed in January 2025. James Williams came back to tidy up this website in December 2026, before support ended. It was made during research roles at the University of Nottingham that have now ended, so it is no longer updated or supported.</p>
+            <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+        </div>
+    </footer>
+    <script type="text/javascript" src="../../imports/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../../imports/vanilla-tilt/vanilla-tilt.js"></script>
+</body>
+</html>

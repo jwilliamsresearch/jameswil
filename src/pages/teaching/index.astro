@@ -1,0 +1,70 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { withBase } from '../../lib/paths';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { sessionCount, shownCode } from '../../lib/lectures';
+
+type Course = CollectionEntry<'teaching'>;
+const courses = await getCollection('teaching', ({ data }) => !data.draft);
+
+/** "2025/26" begins in 2025. */
+const starts = (c: Course) => [c.data.year, ...c.data.history.map((h) => h.year)].map((y) => Number.parseInt(y, 10)).sort((a, b) => a - b);
+const latest = (c: Course) => starts(c).at(-1)!;
+const taught = (c: Course) => {
+  const first = starts(c)[0];
+  return first === latest(c) ? `${first}/${String(first + 1).slice(2)}` : `${first} to ${latest(c) + 1}`;
+};
+
+/** Only what has been taught. Modules written and never taught are listed apart, below. */
+const stages = (['1st year', '2nd year', '3rd year', 'Masters'] as const)
+  .map((stage) => ({
+    stage,
+    items: courses
+      .filter((c) => c.data.status === 'Delivered' && c.data.stage === stage)
+      .sort((a, b) => latest(b) - latest(a) || (a.data.code ?? '').localeCompare(b.data.code ?? '')),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const prepared = courses
+  .filter((c) => c.data.status === 'Prepared')
+  .sort((a, b) => a.data.stage.localeCompare(b.data.stage) || a.data.title.localeCompare(b.data.title));
+
+const description = 'Modules taught by James Williams across web development, cyber security, programming and engineering, at undergraduate and postgraduate level, with slides for each session.';
+---
+
+<Plain
+  title="Teaching"
+  description={description}
+  jsonLd={[
+    collectionPageSchema({ name: 'Teaching', description, path: '/teaching', items: courses.map((c) => ({ name: c.data.title, path: `/teaching/${c.id}` })) }),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Teaching', path: '/teaching' }]),
+  ]}
+>
+  <PageTitle on="#cfeedd" title="Teaching" lead="Web development, cyber security, programming and engineering. Choose a module for its slides." />
+  {stages.map((g) => (
+    <section class="row year"><h2>{g.stage === 'Masters' ? 'Master’s' : g.stage}</h2>
+      <ul class="list">
+        {g.items.map((c) => (
+          <li class="module">
+            <h3><a href={withBase(`/teaching/${c.id}`)}>{c.data.title}</a></h3>
+            <p>{shownCode(c.data.code) && <><b>{shownCode(c.data.code)}</b>{' '}</>}{[c.data.institution, c.data.cohort, taught(c)].filter(Boolean).join(', ')}{sessionCount(c.data.code) > 0 && `. ${sessionCount(c.data.code)} sessions with slides`}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {prepared.length > 0 && (
+    <section class="row year"><h2>Prepared, not taught</h2>
+      <ul class="list">
+        {prepared.map((c) => (
+          <li class="module">
+            <h3><a href={withBase(`/teaching/${c.id}`)}>{c.data.title}</a></h3>
+            <p>{shownCode(c.data.code) && <><b>{shownCode(c.data.code)}</b>{' '}</>}{`Written for ${c.data.institution}, ${c.data.stage === 'Masters' ? 'master’s' : c.data.stage}`}{sessionCount(c.data.code) > 0 && `. ${sessionCount(c.data.code)} sessions with slides`}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Plain>

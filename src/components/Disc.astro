@@ -1,0 +1,66 @@
+---
+/* A project's object. It moves when you point at its panel, as you scroll past, or when you choose a side. */
+import { existsSync, readdirSync } from 'node:fs';
+interface Props { name: string; sides: [string, string]; notes: [string, string]; alt: string; /** Where on the screen the turn begins and ends, from 0 at the top to 1 at the bottom. */ start?: number; end?: number }
+const { name, sides, notes, alt, start = .5, end = .26 } = Astro.props;
+const dir = `./public/discs/${name}`, frames = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.avif')).sort().map((f) => Number(f.slice(0, 3))) : [], small = existsSync(`${dir}/s`);
+---
+<figure class="disc" data-name={name} data-frames={JSON.stringify(frames)} data-small={small ? '' : undefined} data-start={start} data-end={end}>
+  <div class:list={['turn', !frames.length && 'wait']}><canvas width="1280" height="1280" role="img" aria-label={alt}></canvas></div>
+  <figcaption>
+    <div class="sides" role="group" aria-label="Which side to show">{sides.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s}</button>)}</div>
+    <div class="notes">{notes.map((n, i) => <p class:list={['note', i === 1 && 'off']}>{n}</p>)}</div>
+  </figcaption>
+</figure>
+<style>
+  .disc { margin: 0; text-align: center } .turn { position: relative; aspect-ratio: 1 / .8; overflow: visible }
+  .turn::before { content: ''; position: absolute; inset: 60% 14% 2%; background: radial-gradient(closest-side, var(--shade, rgb(20 24 40 / .22)), transparent); scale: calc(1 - .25 * var(--mid, 0)) 1; opacity: calc(1 - .5 * var(--mid, 0)) }
+  .wait::before { display: none }
+  canvas { position: absolute; width: 100%; height: auto; left: 0; top: 50%; translate: 0 -50% }
+  figcaption { position: relative; z-index: 1 } .sides { display: inline-flex; gap: .2rem; padding: .22rem; border-radius: 99px; background: rgb(255 255 255 / .55); color: #16181d }
+  button { font: inherit; font-size: .9rem; color: #4d525c; background: none; border: 0; padding: .4rem .95rem; border-radius: 99px; cursor: pointer }
+  button[aria-pressed='true'] { background: #fff; color: #16181d; box-shadow: 0 1px 3px rgb(0 0 0 / .12) }
+  button:focus-visible { outline: 2px solid #2343dc; outline-offset: 2px }
+  /* both notes take up the same place, so the panel keeps its height when one replaces the other */
+  .notes { display: grid } .note { grid-area: 1 / 1; margin: .7rem auto 0; font-size: .92rem; min-height: 3.2em; color: var(--note, #41454e); max-width: 30rem } .off { visibility: hidden }
+</style>
+<script>
+  import { Frames, travel } from '../scripts/frames';
+  interface Item { el: HTMLElement; turn: HTMLElement; box: HTMLElement; f: Frames; want: number; rate: number; over: boolean; picked: number | null; from: number; to: number }
+  const items: Item[] = []; let active: Item | null = null;
+  const seen = (i: Item) => { const b = i.turn.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+  /** Only one object moves at a time. The one being pointed at goes first, then the others in reading order. */
+  const next = () => {
+    for (const i of items) if (i !== active && i.want !== i.f.at && !seen(i)) i.f.jump(i.want);
+    const due = items.filter((i) => i.want !== i.f.at && seen(i)), first = due.find((i) => i.over || i.picked !== null) ?? (active && due.includes(active) ? active : due[0]);
+    if (active && active !== first) active.f.hold();
+    active = first ?? null; active?.f.to(active.want, active.rate);
+  };
+  const clamp = (t: number) => Math.min(1, Math.max(0, t));
+  const move = () => { for (const i of items) if (i.picked === null && !i.over) { i.want = clamp(travel(i.turn, i.from, i.to)); i.rate = .1; } next(); };
+  /** Objects side by side share the scroll between them: the left one has the first part of it, the next one the rest. */
+  const share = () => {
+    const tops = items.map((i) => i.box.getBoundingClientRect());
+    items.forEach((i, k) => {
+      const row = items.map((_, n) => n).filter((n) => Math.abs(tops[n].top - tops[k].top) < 40).sort((a, b) => tops[a].left - tops[b].left), many = row.length > 1;
+      const a = many ? .64 : Number(i.el.dataset.start), z = many ? .1 : Number(i.el.dataset.end);
+      // near the top of a page there is no room to scroll up to an object, so its movement starts from wherever it first stands
+      const y = tops[k].top + scrollY, b = i.turn.getBoundingClientRect(), stands = (b.top + scrollY + b.height / 2) / innerHeight, from = y < innerHeight && stands < a + .05 ? stands - .04 : a, end = Math.min(z, from - .3), part = (from - end) / row.length, n = row.indexOf(k);
+      i.from = from - part * n; i.to = i.from - part;
+    });
+    move();
+  };
+  for (const el of document.querySelectorAll<HTMLElement>('.disc')) {
+    const list: number[] = JSON.parse(el.dataset.frames!); if (!list.length) continue;
+    const cv = el.querySelector('canvas')!, bs = [...el.querySelectorAll('button')], ns = [...el.querySelectorAll<HTMLElement>('.note')], turn = el.querySelector<HTMLElement>('.turn')!, panel = el.closest<HTMLElement>('[data-hover]');
+    const f = new Frames(cv, `/discs/${el.dataset.name}`, list, list[list.length - 1], (t) => { const s = t > .5 ? 1 : 0; turn.style.setProperty('--mid', String(Math.sin(Math.PI * t))); bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === s))); ns.forEach((n, i) => n.classList.toggle('off', i !== s)); }, .1, 'small' in el.dataset, true);
+    const it: Item = { el, turn, box: panel ?? el, f, want: 0, rate: .1, over: false, picked: null, from: 0, to: 0 }; items.push(it); f.onrest = () => { if (active === it) next(); };
+    bs.forEach((b, i) => b.addEventListener('click', () => { it.picked = it.want = i; it.rate = .1; next(); }));
+    if (panel && matchMedia('(hover: hover)').matches) {
+      // pointing at a panel turns its object to the other side, and it stays there until the page is scrolled
+      panel.addEventListener('pointerenter', () => { it.over = true; it.want = f.at > .5 ? 0 : 1; it.rate = .035; next(); });
+      panel.addEventListener('pointerleave', () => { it.over = false; it.picked = null; it.want = f.at > .5 ? 1 : 0; it.rate = .1; next(); });
+    }
+  }
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', share); addEventListener('load', share); share();
+</script>

@@ -1,0 +1,17 @@
+---
+import Demo from '../services/Demo.astro';
+const TEXT = `From London to Suez viâ Mont Cenis and Brindisi, by rail and steamboats, 7 days. From Suez to Bombay, by steamer, 13. From Bombay to Calcutta, by rail, 3. From Calcutta to Hong Kong, by steamer, 13. From Hong Kong to Yokohama (Japan), by steamer, 6. From Yokohama to San Francisco, by steamer, 22. From San Francisco to New York, by rail, 7. From New York to London, by steamer and rail, 9.`;
+---
+<Demo id="read" on="#dfe8d2" title="From a page of writing to a map, with its working shown" source="Text: Around the World in Eighty Days, out of copyright. Towns: GeoNames (CC BY 4.0). Outlines: Natural Earth. It knows 34,000 towns and nothing smaller. What you paste stays on this page.">
+  <Fragment slot="say"><p>Phileas Fogg’s plan, as the novel gives it. The page finds each town, puts it on the map and keeps the words it came from.</p><p>There is a London in Canada too, and a San Francisco in the Philippines. When it can’t be sure, it asks. Paste your own text to try it.</p></Fragment>
+  <div class="box"><h3>The writing</h3><textarea rows="9" spellcheck="false" aria-label="Text to read">{TEXT}</textarea><div class="chips"><button type="button" data-back>Put Fogg’s plan back</button></div><p class="soft" data-out="miss"></p></div>
+  <div class="box"><h3>What it found</h3><dl class="figs2"><div><dt data-out="count">…</dt><dd>mentions of a town</dd></div><div><dt data-out="other">…</dt><dd>other towns they could have meant</dd></div><div><dt data-out="doubt">…</dt><dd>it wants a person to check</dd></div></dl></div>
+  <div class="map"><canvas role="img" aria-label="A world map with the towns joined in the order they are mentioned."></canvas></div>
+  <div class="box wide"><div class="scroll" tabindex="0" role="region" aria-label="Towns found"><table><thead><tr><th>Town</th><th>The words it came from</th></tr></thead><tbody></tbody></table></div></div>
+</Demo>
+<style>
+  .figs2 { grid-template-columns: 1fr !important; gap: 1.6rem !important }
+  textarea { line-height: 1.55; resize: vertical } .map, .wide { grid-column: 1 / -1 !important } .map canvas { aspect-ratio: 2.35; background: #f7f6f2 } .scroll { max-height: 25rem; overflow: auto } .scroll :global(td) { vertical-align: middle; min-width: 11rem } .scroll :global(select) { padding: .35rem .5rem; font-size: .93rem; max-width: 19rem } .scroll :global(.ask select) { border: 2px solid #c77700 } .scroll :global(mark) { background: #ffe39a; border-radius: 4px; padding: .05em .15em }
+  @media (max-width: 640px) { .scroll table { table-layout: fixed } .scroll :global(td) { min-width: 0; overflow-wrap: anywhere } .scroll :global(select) { max-width: 100% } .map canvas { aspect-ratio: 1.7 } }
+</style>
+<script>import '../../scripts/demos/read';</script>

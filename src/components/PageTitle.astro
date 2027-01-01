@@ -1,0 +1,24 @@
+---
+/** The top of every page but the first: a full-width block of colour with where you are, the title and the opening words. The bar lies clear over it. */
+import { withBase } from '../lib/paths';
+interface Props { title: string; sub?: string; lead?: string; over?: string; overHref?: string; /** For titles that run to a sentence, such as papers. */ long?: boolean; /** The colour of the block. */ on?: string }
+const { title, sub, lead, over, overHref, long = false, on = '#d8e4ff' } = Astro.props;
+const [r, g, b] = [1, 3, 5].map((i) => parseInt(on.slice(i, i + 2), 16)), dark = r * .3 + g * .59 + b * .11 < 140, ink = dark ? '#ffffff' : '#16181d';
+---
+<style is:inline set:html={`:root{--bar:${ink};--on-bar:${on}}`}></style>
+<section class:list={['top', long && 'long']} data-colour style={`--on:${on};--ink:${ink}`}>
+  <div class="in">
+    {over && <p class="over">{overHref ? <a href={withBase(overHref)}>{over}</a> : over}</p>}
+    <h1>{title}</h1>
+    {sub && <p class="lead">{sub}</p>}
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+  <slot name="beside" />
+</section>
+<style>
+  .top { margin: -6.5rem calc(50% - 50vw) 2.4rem; padding: clamp(8.5rem, 17vh, 12rem) max(calc(50vw - 620px + 2.5rem), clamp(1.25rem, 4vw, 2.5rem)) clamp(3rem, 7vh, 5rem); background: var(--on); color: var(--ink) }
+  .in { display: grid; gap: 1.1rem; max-width: 56rem } h1 { font-size: clamp(2.8rem, 7vw, 6rem); line-height: .98; letter-spacing: -.035em } .long h1 { font-size: clamp(1.9rem, 3.7vw, 3.3rem); line-height: 1.1; letter-spacing: -.022em }
+  .lead { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.4; max-width: 38rem } .over { font-weight: 600 } .over a { text-decoration-thickness: 2px }
+  .in :global(.lede) { font-size: 1.15rem } .in :global(.btn) { background: var(--ink); color: var(--on) }
+</style>

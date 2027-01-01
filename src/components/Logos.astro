@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+interface Props { logos: { name: string; href?: string; logo: ImageMetadata }[] }
+const { logos } = Astro.props;
+---
+
+<ul class="logos">
+  {logos.map((l) => {
+    const mark = <Image src={l.logo} alt={l.name} width={Math.round((l.logo.width / l.logo.height) * 120)} layout="none" loading="lazy" />;
+    return <li>{l.href ? <a href={l.href} rel="noopener" title={l.name}>{mark}</a> : mark}</li>;
+  })}
+</ul>

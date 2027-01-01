@@ -1,0 +1,30 @@
+---
+/* Every project, by the question it belongs to. */
+import { getCollection } from 'astro:content';
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { discOf } from '../../data/discs';
+import { SHOTS } from '../../data/shots';
+import { Image } from 'astro:assets';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+const projects = await getCollection('work', ({ data }) => !data.draft);
+const GROUPS = [
+  { id: 'walking', name: 'Walking and place', about: 'What makes a walk worth taking, and how people know a place. It began as my PhD.', ids: ['walkgrid', 'walkgis', 'placecrafter', 'lwswg'] },
+  { id: 'slavery-and-war', name: 'Slavery and war', about: 'Data and tools for the Leverhulme Centre for Research on Slavery in War, with the Rights Lab and King’s College London.', ids: ['cdisaw', 'topodex', 'ai4saw'] },
+  { id: 'geospatial', name: 'Maps, data and language', about: 'Open datasets, formats and libraries, and a city you can project on to.', ids: ['anythingpoi', 'parm-x', 'geon', 'lrl-toolkit'] },
+  { id: 'teaching', name: 'Teaching', about: 'Built for my own classes, and open to anyone else’s.', ids: ['os3'] },
+];
+const EXTRA: Record<string, { name: string; line: string; on: string; dark?: boolean }> = { walkgis: { name: 'WalkGIS', line: 'Walk through a 3D city beside the map of the walk.', on: '#d9ead0' } };
+const lost = projects.filter((p) => !GROUPS.some((g) => g.ids.includes(p.id))); if (lost.length) throw new Error(`Add ${lost.map((p) => p.id).join(', ')} to a group in src/pages/work/index.astro`);
+const description = 'Projects by James Williams: slavery and conflict data, geocoding, 15.5 million places, walks chosen by likeness, a projected city model and an open format for describing places.';
+---
+<Plain title="Work: Geospatial Projects" description={description} jsonLd={[collectionPageSchema({ name: 'Work', description, path: '/work', items: projects.map((p) => ({ name: p.data.title, path: `/work/${p.id}` })) }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }])]}>
+  <PageTitle on="#e3dbfb" title="Work" lead="Most of these started because a dataset would not do what somebody needed it to do."><p class="links">{GROUPS.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}</p></PageTitle>
+  {GROUPS.map((g) => <section id={g.id} class="group"><div class="head"><h2>{g.name}</h2><p class="soft">{g.about}</p></div>
+    <ul>{g.ids.map((id) => { const d = discOf(id) ?? EXTRA[id], shot = SHOTS[id]?.find((s) => !s.phone) ?? SHOTS[id]?.[0]; return <li><a href={`/work/${id}`} class:list={[d.dark && 'dark']} style={`--on:${d.on}`}><span class="pic">{shot && <Image src={shot.src} alt="" widths={[480, 900]} sizes="(min-width: 900px) 33vw, 100vw" class={shot.phone ? 'phone' : undefined} />}</span><h3>{d.name}</h3><p>{d.line}</p></a></li>; })}</ul></section>)}
+</Plain>
+<style>
+  .group { padding: 2.5rem 0 3.5rem; scroll-margin-top: 4rem } .head { display: grid; gap: .5rem; max-width: 42rem; margin-bottom: 1.8rem } .head h2 { font-size: clamp(1.8rem, 3vw, 2.6rem) }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 12px } li a { display: grid; grid-template-rows: auto auto 1fr; gap: .35rem; height: 100%; padding: 1.5rem; border-radius: 24px; background: var(--on); text-decoration: none; overflow: hidden } .dark { color: #fff }
+  h3 { font-size: 1.4rem; letter-spacing: -.015em } .pic { aspect-ratio: 16 / 9; margin: 0 0 .9rem; overflow: hidden; border-radius: 10px; background: rgb(255 255 255 / .35); box-shadow: 0 0 0 1px rgb(16 22 58 / .1) } .pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .4s } a:hover .pic :global(img) { scale: 1.04 } .pic :global(.phone) { object-fit: contain }
+</style>

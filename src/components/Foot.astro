@@ -1,0 +1,25 @@
+---
+/* The foot of every page: how to reach me, everything on the site, and who the data belongs to. */
+import { SITE } from '../consts';
+import { DISCS } from '../data/discs';
+import Wave from './Wave.astro';
+interface Props { credit?: string; /** The dogs and the kitten: only on Home and About. */ pets?: boolean }
+const { credit, pets = false } = Astro.props;
+---
+<footer class="end">
+  <div class="ask"><div><h2>Have a hard question about places?</h2><p>I’m looking for senior data and geospatial developer roles, in Toronto or remote. I also take on <a class="hire" href="/services">work for clients</a>.</p><p class="to"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>{pets && <Wave />}</div>
+  <div class="all">
+    <nav aria-label="Projects"><h3>Projects</h3><ul class="two">{DISCS.map((d) => <li><a href={d.href}>{d.id === 'lwswg' ? 'Walking Systems Group' : d.name}</a></li>)}<li><a href="/work/walkgis">WalkGIS</a></li></ul></nav>
+    <nav aria-label="Pages"><h3>Pages</h3><ul>{[['Research', '/publications'], ['Teaching', '/teaching'], ['Services', '/services'], ['Notes', '/notes'], ['About', '/about']].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></nav>
+    <nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul>{SITE.profiles.filter((p) => p.label !== 'Email').map((p) => <li><a href={p.href} rel={p.sameAs ? 'me noopener' : undefined}>{p.label}</a></li>)}</ul></nav>
+  </div>
+  <p class="fine">{credit && <Fragment set:html={credit.replaceAll('© OpenStreetMap contributors', '<a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a>') + ' '} />}Website and content developed from the author’s notes, with support from generative AI tools. No trackers. © {new Date().getFullYear()} {SITE.name}</p>
+</footer>
+<style>
+  .end { margin: 7rem 0 0; padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 4.4vw, 4.5rem) 2.2rem; background: #2343dc; color: #fff } a { text-decoration: none } a:hover { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px } a:focus-visible { outline-color: #fff }
+  .ask { display: flex; justify-content: space-between; align-items: center; gap: 2rem } .ask h2 { font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.05; letter-spacing: -.025em; max-width: 13em } .ask p { margin-top: 1rem; font-size: 1.15rem } .to a { font-size: clamp(1.3rem, 2.6vw, 2.1rem); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
+  .hire { text-decoration: underline; text-underline-offset: .2em } .end .ask { margin-top: -2rem }
+  .all { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; padding-top: 2rem; border-top: 1px solid rgb(255 255 255 / .28) } h3 { font-size: 1rem } ul { list-style: none; padding: 0; margin-top: .7rem; display: grid; gap: .35rem } .two { grid-template-columns: 1fr 1fr; column-gap: 1.5rem }
+  .fine { margin-top: 3rem; font-size: .82rem; line-height: 1.5; color: rgb(255 255 255 / .86) }
+  @media (max-width: 760px) { .end .ask { flex-direction: column; align-items: stretch; margin-top: 0 } .all { grid-template-columns: 1fr 1fr } .all nav:first-child { grid-column: 1 / -1 } }
+</style>

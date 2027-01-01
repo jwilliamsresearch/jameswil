@@ -1,0 +1,45 @@
+---
+/* The menu. It stays at the top of every page: clear over the coloured opening, solid after it. "Work" and "Research" each open a sheet. */
+import { SITE } from '../consts';
+import { DISCS } from '../data/discs';
+import { SERVICES } from '../data/services';
+import { publications } from '../lib/publications';
+const LINKS = [{ label: 'Teaching', href: '/teaching' }, { label: 'Notes', href: '/notes' }, { label: 'About', href: '/about' }];
+const MORE = [{ name: 'WalkGIS', href: '/work/walkgis', line: 'Walk through a 3D city beside the map of the walk.', on: '#d9ead0' }];
+const THEMES = [
+  { name: 'Walking', line: 'What makes a walk worth taking. My PhD, and the papers from it.', slugs: ['williams2025-thesis', 'williams2024', 'williams2022b', 'williams2021'] },
+  { name: 'Places without edges', line: 'Finding and describing the places people mean.', slugs: ['williams2025-place-crafter', 'williams2025-place-agents', 'williams2023', 'williams2022'] },
+  { name: 'Data and language models', line: 'Open datasets, and how to describe a place to a machine.', slugs: ['williams2026-hwsframework', 'williams2026-geon', 'anything-poi2026', 'hernandez-nava2026'] },
+].map((t) => ({ ...t, papers: t.slugs.map((x) => publications.find((p) => p.slug === x)).filter((p) => p !== undefined) }));
+const all = [...DISCS.filter((d) => !MORE.some((m) => m.href === d.href)), ...MORE], at = Astro.url.pathname, here = (h: string) => (at.startsWith(h) ? 'page' : undefined);
+---
+<header class="bar" data-bar>
+  <a class="name" href="/">James Williams</a>
+  <nav aria-label="Main"><button type="button" aria-expanded="false" aria-controls="sheet-work" data-here={at.startsWith('/work') ? '' : undefined}>Work</button><button type="button" aria-expanded="false" aria-controls="sheet-research" data-here={at.startsWith('/publications') ? '' : undefined}>Research</button><button type="button" aria-expanded="false" aria-controls="sheet-services" data-here={at.startsWith('/services') ? '' : undefined}>Services</button>{LINKS.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}<a class="mail" href={`mailto:${SITE.email}`}><span>Contact</span></a><button type="button" class="slim" aria-expanded="false" aria-controls="sheet-menu">Menu</button></nav>
+</header>
+<div class="sheet" id="sheet-work" hidden><ul class="all">{all.map((d) => <li><a href={d.href} style={`--c:${d.on}`}><i></i><span><b>{d.name}</b>{d.line}</span></a></li>)}</ul></div>
+<div class="sheet" id="sheet-research" hidden><div class="themes">{THEMES.map((t) => <section><h2>{t.name}</h2><p>{t.line}</p><ul>{t.papers.map((p) => <li><a href={`/publications/${p.slug}`}>{p.title}<em>{p.year}</em></a></li>)}</ul></section>)}</div><p class="every"><a href="/publications">See all {publications.length + 1} publications</a></p></div>
+<div class="sheet" id="sheet-services" hidden><ul class="all">{SERVICES.map((s) => <li><a href={`/services/${s.slug}`} style={`--c:${s.on}`}><i></i><span><b>{s.name}</b>{s.card}</span></a></li>)}<li><a href="/services#website-fees" style="--c:#ffcf3a"><i></i><span><b>What a website costs</b>Rough prices for small, medium and large.</span></a></li></ul><p class="every"><a href="/services">All services</a></p></div>
+<div class="sheet" id="sheet-menu" hidden><ul class="pages">{[{ label: 'Work', href: '/work' }, { label: 'Research', href: '/publications' }, ...LINKS, { label: 'Services', href: '/services' }, { label: 'Email me', href: `mailto:${SITE.email}` }].map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul><ul class="all">{all.map((d) => <li><a href={d.href} style={`--c:${d.on}`}><i></i><span><b>{d.name}</b>{d.line}</span></a></li>)}</ul></div>
+<style>
+  .bar { position: fixed; z-index: 30; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.35rem clamp(1.25rem, 4.4vw, 4.5rem); color: var(--bar, #16181d); transition: background .25s, color .25s, padding .25s }
+  .bar:global(.solid) { background: #f7f6f2; color: #16181d; padding-block: .85rem; box-shadow: 0 1px 0 #e4e2dc }
+  a { text-decoration: none; color: inherit } .name { font-weight: 700; font-size: 1.45rem; letter-spacing: -.025em; white-space: nowrap; background: var(--on-bar, transparent) } .bar:global(.solid) .name { background: none } nav { display: flex; align-items: center; gap: clamp(1rem, 2.3vw, 2.3rem); font-size: 1.08rem; font-weight: 500 }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: .3rem 0; cursor: pointer } nav > :is(a, button):not(.mail) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding: .3rem 0; transition: background-size .25s } nav > :is(a:hover, button:hover, [aria-current], [aria-expanded='true'], [data-here]):not(.mail) { background-size: 100% 2px }
+  .mail { background: var(--bar, #16181d); padding: .5rem .95rem; border-radius: 8px; font-size: .98rem; line-height: 1.2; transition: opacity .2s } .mail span { color: var(--on-bar, #f7f6f2) } .bar:global(.solid) .mail { background: #16181d } .bar:global(.solid) .mail span { color: #fff } .mail:hover { opacity: .85 } .slim { display: none } :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+  .sheet { position: fixed; z-index: 29; inset: 0 0 auto; max-height: 100svh; overflow: auto; background: #f7f6f2; color: #16181d; padding: 6.2rem clamp(1.25rem, 4.4vw, 4.5rem) 2.6rem; border-radius: 0 0 28px 28px; box-shadow: 0 30px 80px rgb(16 22 58 / .25) } ul { list-style: none; padding: 0 }
+  .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: .3rem 1.6rem } .all a { display: flex; gap: .95rem; align-items: center; padding: .7rem; margin: 0 -.7rem; border-radius: 14px } .all a:hover { background: #ecebe4 } i { flex: none; width: 3rem; height: 3rem; border-radius: 12px; background: var(--c) } b { display: block; font-weight: 600; font-size: 1.1rem } .all span { color: #4d525c; font-size: .92rem; line-height: 1.35 } .all b { color: #16181d }
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem } .themes h2 { font-size: 1.45rem } .themes p { color: #4d525c; font-size: .95rem; margin: .25rem 0 .8rem; max-width: 24rem } .themes a { display: flex; justify-content: space-between; gap: 1.2rem; padding: .7rem 0; border-top: 1px solid #dedbd1; line-height: 1.35 } em { font-style: normal; color: #6a6f78 } .themes a:hover, .every a:hover { color: #2343dc } .every { margin-top: 1.6rem } .every a { font-weight: 600; text-decoration: underline; text-underline-offset: .22em }
+  @media (max-width: 760px) { nav > a, nav > button:not(.slim) { display: none } .slim { display: inline } .name { font-size: 1.25rem } .pages { display: grid; margin-bottom: 1.6rem; font-size: 1.9rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5 } .sheet { height: 100svh; border-radius: 0 } }
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-bar]')!, btns = [...bar.querySelectorAll<HTMLButtonElement>('button')], sheets = btns.map((b) => document.getElementById(b.getAttribute('aria-controls')!)!); let up = -1;
+  const colour = document.querySelector<HTMLElement>('[data-colour]'); // the coloured opening, where there is one
+  const move = () => bar.classList.toggle('solid', up >= 0 || !(colour ? colour.getBoundingClientRect().bottom > 60 : scrollY < 12));
+  const open = (i: number) => { up = i; sheets.forEach((s, k) => { s.hidden = k !== i; btns[k].setAttribute('aria-expanded', String(k === i)); }); move(); };
+  btns.forEach((b, i) => b.addEventListener('click', () => open(up === i ? -1 : i)));
+  sheets.forEach((s) => s.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) open(-1); }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && up >= 0) { btns[up].focus(); open(-1); } });
+  document.addEventListener('pointerdown', (e) => { if (up >= 0 && !sheets[up].contains(e.target as Node) && !bar.contains(e.target as Node)) open(-1); });
+  addEventListener('scroll', move, { passive: true }); move();
+</script>

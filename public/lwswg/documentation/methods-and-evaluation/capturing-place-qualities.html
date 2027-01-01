@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Capturing Place Qualities | LWSWG</title>
+    <link rel="icon" type="image/png" href="../../images/favicon-48x48.png" sizes="48x48" />
+    <link href="../../imports/Bootswatch/bootstrap.min.css" rel="stylesheet">
+    <link href="../../css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="../../index.html">
+                    <img src="../../images/lwswg-logo.png"
+                        alt="LWSWG (Leisure Walking Systems Working Group) Logo" height="52">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="main-nav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../../index.html">Home</a>
+                        <a class="nav-link" href="../../about.html">About</a>
+                        <a class="nav-link" href="../../meetings.html">Meetings</a>
+                        <li class="nav-item dropdown d-none d-lg-block">
+                            <a class="nav-link dropdown-toggle active" href="#"
+                                id="researchHubDropdown" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Research Hub
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="researchHubDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../index.html" class="research-hub-link">
+                                            <h2>Research Hub</h2>
+                                            <p>
+                                                Explore foundational goals, structure, concepts,
+                                                project history, and navigation tips.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header leisure-walking">
+                                            Leisure Walking Systems
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../leisure-walking-systems/recommendation-systems.html">Recommendation
+                                                    Systems</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/geospatial-integration.html">Geospatial
+                                                    Integration</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/route-algorithms.html">Route
+                                                    Algorithms</a></li>
+                                            <li><a href="../design/user-experience.html">User
+                                                    Personas</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/contextual-factors.html">Contextual
+                                                    Factors</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/walkability-metrics.html">Walkability
+                                                    Metrics</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/app-types-comparison.html">App
+                                                    Types Comparison</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header place-walking">
+                                            Place & Walking
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../place-and-walking/place-representation.html">Place
+                                                    Representation</a></li>
+                                            <li><a href="../place-and-walking/platial-gis.html">Platial
+                                                    GIS</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/technical-architecture.html">Platial
+                                                    Architecture</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/designing-for-place.html">Designing
+                                                    for Place</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/case-studies-by-region.html">Case
+                                                    Studies by Region</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/mapping-place-qualities.html">Mapping
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/platial-vs-spatial.html">Platial
+                                                    vs Spatial</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/cultural-dimensions.html">Cultural
+                                                    Dimensions</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header methods-evaluation">
+                                            Methods & Evaluation
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../methods-and-evaluation/research-methodology.html">Think-Aloud
+                                                    Guide</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Planning
+                                                    Checklist</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/evaluation-framework.html">Evaluation
+                                                    Framework</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/subjective-vs-objective.html">Subjective
+                                                    vs Objective</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/capturing-place-qualities.html">Capturing
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/ethical-considerations.html">Ethical
+                                                    Considerations</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header design">
+                                            Design
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../design/slowness-and-serendipity.html">Slowness
+                                                    & Serendipity</a></li>
+                                            <li><a href="../design/user-experience.html">UX
+                                                    Patterns</a></li>
+                                            <li><a href="../design/route-interfaces.html">Route
+                                                    Interfaces</a></li>
+                                            <li><a href="../design/use-case-comparison.html">Use
+                                                    Case Comparison</a></li>
+                                            <li><a
+                                                    href="../design/accessibility.html">Accessibility</a>
+                                            </li>
+                                            <li><a href="../design/visual-cues.html">Visual Cues</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link active" href="../index.html">Research Hub</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="impactOutputsDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Impact Outputs
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="impactOutputsDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../../impact/index.html" class="research-hub-link">
+                                            <h2>Impact Outputs</h2>
+                                            <p style="text-align: center;">
+                                                Explore project deliverables, technical reports, and
+                                                demonstrator systems.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header outputs">
+                                            Outputs
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../../impact/benefits.html">Benefits &
+                                                    Differentiators</a></li>
+                                            <li><a href="../../impact/digital.html">Digital
+                                                    Presence</a></li>
+                                            <li><a href="../../impact/demonstrator.html">Demonstrator
+                                                    System</a></li>
+                                            <li><a href="../../impact/technical-report.html">Initial
+                                                    Technical Report</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header resources">
+                                            Resources
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../resources/data-sharing.html">Datasets &
+                                                    Standards</a></li>
+                                            <li><a href="../resources/templates-and-scripts.html">Templates
+                                                    & Scripts</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Implementation
+                                                    Guides</a></li>
+                                            <li><a href="../resources/glossary.html">Glossary</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="main-header" class="bg-city-park">
+            <div class="container">
+                <div class="card p-4 bg-dark-transparent text-white">
+                    <div class="row">
+                        <div class="col-md-4 align-self-center">
+                            <img id="main-logo" class="img-fluid mx-auto d-block my-2"
+                                src="../../images/lwswg-logo.png"
+                                alt="Leisure Walking Systems Working Group">
+                        </div>
+                        <div class="col-md-8 align-self-center">
+                            <h1>Capturing Place Qualities</h1>
+                            <p class="lead mb-0">Approaches for identifying, recording, and
+                                representing the experiential dimensions of place in walking
+                                systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-md-8">
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Introduction</h2>
+                        <p>Capturing place qualities is central to creating walking systems that go
+                            beyond geometry and efficiency. While traditional geospatial data models
+                            can tell us where pavements, parks, or crossings are located, they often
+                            miss the qualities that shape lived experience: whether a street feels
+                            safe, inviting, tranquil, or socially vibrant. Capturing these
+                            dimensions enables systems to represent environments in ways that align
+                            with human perception and preference.</p>
+
+                        <p>These qualities are not fixed attributes but relational, shaped by
+                            culture, time, and context. Capturing them therefore requires a mix of
+                            technical, social, and methodological approaches, balancing objectivity
+                            with subjectivity, and precision with interpretation.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Methods of Capture</h2>
+                        <p>Place qualities can be captured through a variety of approaches.
+                            Sensor-based data (such as noise, air quality, or lighting) provides
+                            quantitative indicators of environmental comfort. Street imagery
+                            analysis and computer vision can extract visual cues such as greenery or
+                            façade quality. Surveys, interviews, and think-aloud studies provide
+                            qualitative accounts, grounding data in lived experience. Digital
+                            traces, such as reviews or photos, capture user-generated perspectives,
+                            though they must be handled carefully to account for bias and
+                            representation.</p>
+
+                        <p>Participatory mapping is particularly valuable, allowing communities to
+                            directly annotate places with meanings and qualities that matter to
+                            them. This approach not only enriches datasets but also empowers
+                            communities by recognising their knowledge and perspectives in system
+                            design.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Challenges</h2>
+                        <p>Capturing place qualities presents several challenges. Subjective data
+                            may vary between individuals, making consistency difficult. Proxy
+                            measures, such as greenery indices or lighting counts, may miss cultural
+                            or social dimensions of place. Temporal variation also complicates
+                            capture, as the same street can feel safe and vibrant during the day but
+                            insecure at night. Data sparsity remains a persistent issue,
+                            particularly in less-resourced regions or marginalised communities where
+                            participatory data is harder to collect.</p>
+
+                        <p>Ethical concerns must also be addressed, particularly when capturing
+                            sensitive perceptions such as safety or social cohesion. Researchers and
+                            developers must ensure that representation does not reinforce stigma or
+                            inequalities, but instead contributes to inclusive and constructive
+                            mapping.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Implications for Walking Systems</h2>
+                        <p>Integrating captured place qualities into walking systems transforms how
+                            routes are generated and presented. Rather than focusing solely on
+                            shortest paths, systems can recommend routes that are safer, more
+                            scenic, or more culturally meaningful. Place qualities also enhance
+                            transparency: users can understand why a route is suggested and adapt it
+                            to their preferences. In planning and policy contexts, capturing these
+                            qualities enables more sensitive urban design and evaluation, ensuring
+                            that walking environments support well-being as well as mobility.</p>
+
+                        <p>Ultimately, capturing place qualities allows systems to respect the
+                            richness of walking as a lived practice, bridging the gap between
+                            technical models and human experience.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-geo-alt text-primary"></i> Capture Approaches</h4>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2">Sensor data: noise, air quality, lighting</li>
+                            <li class="mb-2">Street imagery and computer vision</li>
+                            <li class="mb-2">Surveys and interviews</li>
+                            <li class="mb-2">Think-aloud walking studies</li>
+                            <li class="mb-2">Participatory mapping and annotation</li>
+                            <li class="mb-2">Digital traces: reviews, photos, comments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-exclamation-triangle text-warning"></i> Key Challenges
+                        </h4>
+                        <ul class="small">
+                            <li>Variability in subjective reports</li>
+                            <li>Proxy measures missing social context</li>
+                            <li>Temporal variation in qualities</li>
+                            <li>Data sparsity in underrepresented areas</li>
+                            <li>Ethical concerns in sensitive attributes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-list-check text-success"></i> Capture Checklist</h4>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check1">
+                            <label class="form-check-label" for="check1">Combine quantitative and
+                                qualitative data sources</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check2">
+                            <label class="form-check-label" for="check2">Align captured qualities to
+                                spatial units (grids, segments)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check3">
+                            <label class="form-check-label" for="check3">Validate with community or
+                                user feedback</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check4">
+                            <label class="form-check-label" for="check4">Account for temporal
+                                variation</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check5">
+                            <label class="form-check-label" for="check5">Ensure ethical handling of
+                                sensitive attributes</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4><i class="bi bi-book text-info"></i> Related Topics</h4>
+                        <div class="d-grid gap-2">
+                            <a href="../place-and-walking/mapping-place-qualities.html"
+                                class="btn btn-outline-primary btn-sm">Mapping Place Qualities</a>
+                            <a href="../methods-and-evaluation/subjective-vs-objective.html"
+                                class="btn btn-outline-primary btn-sm">Subjective vs Objective
+                                Data</a>
+                            <a href="../methods-and-evaluation/evaluation-framework.html"
+                                class="btn btn-outline-primary btn-sm">Evaluation Framework</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark p-4">
+        <div class="container text-center text-white">
+            <div class="row">
+                <div class="col-md-3 align-self-center">
+                    <a href="https://nottingham.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/Nottingham.png">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://cdt.horizon.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/horizon.webp">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://www.ukri.org/councils/epsrc/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/ukri.webp">
+                    </a>
+                </div>
+            </div>
+            <p class="mt-4">This activity was supported by the Horizon CDT Impact Grant, made
+                possible through funding
+                from the Engineering and Physical Sciences Research Council (EPSRC) [grant number
+                EP/S023305/1].</p>
+            <hr>
+            <p>Website and initial organisation by <a class="text-white"
+                    href="https://jameswil.com/">James
+                    Williams</a> | <a class="text-white"
+                    href="../../imports/sources.md">Attribution</a> | Redesigned in 2026</p>
+            <p>The project was completed in January 2025. James Williams came back to tidy up this website in December 2026, before support ended. It was made during research roles at the University of Nottingham that have now ended, so it is no longer updated or supported.</p>
+            <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+        </div>
+    </footer>
+    <script type="text/javascript" src="../../imports/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../../imports/vanilla-tilt/vanilla-tilt.js"></script>
+</body>
+
+</html>

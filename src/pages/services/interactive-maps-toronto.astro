@@ -1,0 +1,30 @@
+---
+import Page from '../../components/services/Page.astro';
+import Story from '../../components/demos/Story.astro';
+import Classes from '../../components/demos/Classes.astro';
+---
+<Page slug="interactive-maps-toronto" lead="Maps and models that people play with, and come away from knowing something. For councils, newsrooms, museums, charities and anybody with data the public should understand."
+  figures={[['15.5M', 'places joined into one map, in six countries'], ['12,290', 'hexagons in the model on my homepage'], ['365,395', 'Canadian place names in one of my map stories'], ['0', 'apps for your visitors to install']]}
+  offers={[
+    ['Data stories', 'A scroll or a few steps that take somebody from “what am I looking at?” to the point, with the real numbers behind it.'],
+    ['3D models from data', 'Cities, networks and landscapes built from your own figures, to turn and explore on a phone or a wall screen.'],
+    ['Public maps', 'Find the nearest one, see what is planned, look up your street. Fast, and usable by people who never use maps.'],
+    ['Exhibits and touch screens', 'Pieces for museums, libraries and events that run all day without a keyboard, and offline when the Wi-Fi is poor.'],
+    ['Charts that belong together', 'One set of colours, type and rules for your reports and website, so the tenth chart takes a tenth of the time.'],
+    ['Honest design', 'I check what a reader takes from the picture against what the data says, and make it work without colour or a mouse.'],
+  ]}
+  cases={[
+    { name: 'PARM-X', href: '/work/parm-x', shot: ['parm-x', 0], problem: 'A physical model of Nottingham was impressive to look at, and showed only one thing at a time.', built: 'A browser tool that throws maps, drawings and live data on to the model for a room full of people. I was lead developer.', changed: 'The person presenting can follow the questions instead of a fixed set of slides.' },
+    { name: 'PlaceCrafter', href: '/work/placecrafter', shot: ['placecrafter', 0], problem: 'Official districts are rarely the ones people use.', built: 'A web map that finds the real ones from what is on the streets, and redraws them as you change the rules.', changed: 'A job for specialist software now opens in a browser tab.' },
+  ]}
+  stages={[['One sentence', 'We write down the one thing a visitor should remember. Everything that doesn’t help it goes.'], ['Look at the data', 'I find out whether it really says that. If it says something else, you hear it before the public does.'], ['Rough version, real people', 'A plain version goes in front of a few people who know nothing about it. Where they get stuck is what I fix.'], ['Finish and hand over', 'Polish, speed, accessibility and a way for you to update the numbers yourselves.']]}
+  tools={[['Maps', 'MapLibre, Leaflet, vector tiles, PMTiles'], ['Drawing', 'WebGL, Canvas, SVG, D3, Blender'], ['Data', 'PostGIS, DuckDB, Python, Statistics Canada and city open data'], ['Pages', 'Astro, Svelte, React, or a piece to drop into the site you have']]}
+  questions={[
+    ['What does one cost?', 'It depends on the data more than the drawing. Tell me what you have and who it is for, and I’ll send a quote.'],
+    ['Can it go in our existing website?', 'Yes. It can be a page of its own or a piece that drops into one of yours.'],
+    ['Will it work for people who can’t see it or use a mouse?', 'It should. Each piece gets a version in words, works from the keyboard and never relies on colour alone.'],
+    ['Do we have to pay for map services every month?', 'Usually not. I use open maps that you can host yourselves, so a busy day doesn’t bring a bill.'],
+  ]}
+  read={[['Draw the geometry, not the number', '/notes/micro-visualisations-spatial-data'], ['The words for water, in 365,395 Canadian place names', '/notes/the-words-for-water'], ['Turning the Netherlands into Nottingham', '/notes/turning-the-netherlands-into-nottingham']]}>
+  <Fragment slot="demos"><Story /><Classes /></Fragment>
+</Page>

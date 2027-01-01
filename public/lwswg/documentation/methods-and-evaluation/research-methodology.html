@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Methodology and Best Practices | Documentation | LWSWG</title>
+    <meta name="description"
+        content="Research methodology and best practices for walking systems research, including experimental design, data collection, analysis methods, and ethical considerations.">
+    <meta name="keywords"
+        content="research methodology, walking systems research, experimental design, data collection, analysis methods, ethics, research best practices">
+    <link rel="canonical"
+        href="https://jameswil.com/lwswg/documentation/methods-and-evaluation/research-methodology.html">
+    <link rel="icon" type="image/png" href="../../images/favicon-48x48.png" sizes="48x48" />
+    <link href="../../imports/Bootswatch/bootstrap.min.css" rel="stylesheet">
+    <link href="../../css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="../../index.html">
+                    <img src="../../images/lwswg-logo.png"
+                        alt="LWSWG (Leisure Walking Systems Working Group) Logo" height="52">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="main-nav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../../index.html">Home</a>
+                        <a class="nav-link" href="../../about.html">About</a>
+                        <a class="nav-link" href="../../meetings.html">Meetings</a>
+                        <li class="nav-item dropdown d-none d-lg-block">
+                            <a class="nav-link dropdown-toggle active" href="#"
+                                id="researchHubDropdown" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Research Hub
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="researchHubDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../index.html" class="research-hub-link">
+                                            <h2>Research Hub</h2>
+                                            <p>
+                                                Explore foundational goals, structure, concepts,
+                                                project history, and navigation tips.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header leisure-walking">
+                                            Leisure Walking Systems
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../leisure-walking-systems/recommendation-systems.html">Recommendation
+                                                    Systems</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/geospatial-integration.html">Geospatial
+                                                    Integration</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/route-algorithms.html">Route
+                                                    Algorithms</a></li>
+                                            <li><a href="../design/user-experience.html">User
+                                                    Personas</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/contextual-factors.html">Contextual
+                                                    Factors</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/walkability-metrics.html">Walkability
+                                                    Metrics</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/app-types-comparison.html">App
+                                                    Types Comparison</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header place-walking">
+                                            Place & Walking
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../place-and-walking/place-representation.html">Place
+                                                    Representation</a></li>
+                                            <li><a href="../place-and-walking/platial-gis.html">Platial
+                                                    GIS</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/technical-architecture.html">Platial
+                                                    Architecture</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/designing-for-place.html">Designing
+                                                    for Place</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/case-studies-by-region.html">Case
+                                                    Studies by Region</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/mapping-place-qualities.html">Mapping
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/platial-vs-spatial.html">Platial
+                                                    vs Spatial</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/cultural-dimensions.html">Cultural
+                                                    Dimensions</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header methods-evaluation">
+                                            Methods & Evaluation
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../methods-and-evaluation/research-methodology.html">Think-Aloud
+                                                    Guide</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Planning
+                                                    Checklist</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/evaluation-framework.html">Evaluation
+                                                    Framework</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/subjective-vs-objective.html">Subjective
+                                                    vs Objective</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/capturing-place-qualities.html">Capturing
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/ethical-considerations.html">Ethical
+                                                    Considerations</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header design">
+                                            Design
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../design/slowness-and-serendipity.html">Slowness
+                                                    & Serendipity</a></li>
+                                            <li><a href="../design/user-experience.html">UX
+                                                    Patterns</a></li>
+                                            <li><a href="../design/route-interfaces.html">Route
+                                                    Interfaces</a></li>
+                                            <li><a href="../design/use-case-comparison.html">Use
+                                                    Case Comparison</a></li>
+                                            <li><a
+                                                    href="../design/accessibility.html">Accessibility</a>
+                                            </li>
+                                            <li><a href="../design/visual-cues.html">Visual Cues</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link active" href="../index.html">Research Hub</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="impactOutputsDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Impact Outputs
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="impactOutputsDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../../impact/index.html" class="research-hub-link">
+                                            <h2>Impact Outputs</h2>
+                                            <p style="text-align: center;">
+                                                Explore project deliverables, technical reports, and
+                                                demonstrator systems.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header outputs">
+                                            Outputs
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../../impact/benefits.html">Benefits &
+                                                    Differentiators</a></li>
+                                            <li><a href="../../impact/digital.html">Digital
+                                                    Presence</a></li>
+                                            <li><a href="../../impact/demonstrator.html">Demonstrator
+                                                    System</a></li>
+                                            <li><a href="../../impact/technical-report.html">Initial
+                                                    Technical Report</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header resources">
+                                            Resources
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../resources/data-sharing.html">Datasets &
+                                                    Standards</a></li>
+                                            <li><a href="../resources/templates-and-scripts.html">Templates
+                                                    & Scripts</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Implementation
+                                                    Guides</a></li>
+                                            <li><a href="../resources/glossary.html">Glossary</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="main-header" class="bg-city-park">
+            <div class="container">
+                <div class="card p-4 bg-dark-transparent text-white">
+                    <div class="row">
+                        <div class="col-md-4 align-self-center">
+                            <img id="main-logo" class="img-fluid mx-auto d-block my-2"
+                                src="../../images/lwswg-logo.png"
+                                alt="Leisure Walking Systems Working Group">
+                        </div>
+                        <div class="col-md-8 align-self-center">
+                            <h1>Think-Aloud Studies in Leisure Walking</h1>
+                            <p class="lead mb-0">Using concurrent verbalisation methods to capture
+                                the lived experience of walkers in real time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Introduction</h2>
+                        <p>Think-aloud studies are a qualitative research method in which
+                            participants verbalise their thoughts, feelings, and decisions while
+                            performing a task. Applied to leisure walking, this approach provides a
+                            powerful means of accessing the lived experience of movement through
+                            environments. Rather than relying solely on retrospective accounts,
+                            think-aloud methods capture reactions and reflections in situ, offering
+                            unique insight into how walkers interpret, evaluate, and interact with
+                            places as they move.</p>
+
+                        <p>This method is particularly valuable for studying leisure walking, where
+                            subjective qualities such as enjoyment, comfort, safety, or curiosity
+                            strongly shape behaviour. By asking walkers to narrate their perceptions
+                            as they go, researchers can better understand the interplay between
+                            environmental features and individual experience.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Methodological Approach</h2>
+                        <p>In a think-aloud study, participants are instructed to continuously
+                            describe what they are noticing, feeling, or deciding while walking. The
+                            researcher may accompany participants unobtrusively, recording their
+                            speech for later transcription and analysis. This method can be combined
+                            with GPS tracking, video capture, or physiological sensors to enrich
+                            contextual understanding of verbal data.</p>
+
+                        <p>Analysis typically involves coding transcripts to identify recurring
+                            themes, emotions, or decision points. These themes can then be linked to
+                            specific places along a route, enabling fine-grained insights into how
+                            features such as lighting, greenery, signage, or crowding affect walking
+                            experiences in real time. The think-aloud method is thus both
+                            experiential and spatial, bridging narrative data with geospatial
+                            representation.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Benefits and Challenges</h2>
+                        <p>The strength of think-aloud studies lies in their ability to capture
+                            spontaneous reactions and subtle details that may be forgotten in
+                            post-walk interviews. They make visible the cognitive and affective
+                            processes underlying route choice, attention, and engagement with
+                            surroundings. This evidence can inform the design of walking systems
+                            that respond more closely to user perceptions and values.</p>
+
+                        <p>However, the method also presents challenges. Talking while walking may
+                            alter the natural experience, particularly for participants who are
+                            self-conscious or unfamiliar with verbalising thoughts. Environmental
+                            factors such as noise, weather, or safety concerns can disrupt data
+                            collection. Ethical considerations must also be managed carefully, since
+                            participants are observed in public space and may disclose personal
+                            information during the process.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Implications for Walking Systems</h2>
+                        <p>Insights from think-aloud studies can directly inform the development of
+                            leisure walking systems. For example, they can reveal which
+                            environmental features contribute most to perceptions of pleasure,
+                            safety, or accessibility, guiding the weighting of variables in route
+                            recommendation algorithms. They can also highlight gaps between official
+                            representations of space and actual user experience, informing more
+                            user-centred design.</p>
+
+                        <p>By grounding system design in lived narratives, think-aloud studies
+                            ensure that walking systems reflect more than abstract data—they
+                            incorporate the rich, situated, and often surprising ways that people
+                            interpret their environments while walking.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-mic text-primary"></i> Method Features</h4>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2">Concurrent verbalisation of thoughts</li>
+                            <li class="mb-2">In-situ, real-time data collection</li>
+                            <li class="mb-2">Transcription and thematic coding</li>
+                            <li class="mb-2">Integration with GPS or video data</li>
+                            <li class="mb-2">Focus on lived experience</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-lightbulb text-warning"></i> Research Opportunities</h4>
+                        <ul class="small">
+                            <li>Understanding how place qualities shape behaviour</li>
+                            <li>Identifying decision points in route choice</li>
+                            <li>Exploring cultural differences in walking narratives</li>
+                            <li>Combining think-aloud data with physiological measures</li>
+                            <li>Applying insights to route recommendation design</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4><i class="bi bi-book text-info"></i> Related Topics</h4>
+                        <div class="d-grid gap-2">
+                            <a href="../methods-and-evaluation/ethical-considerations.html"
+                                class="btn btn-outline-primary btn-sm">Ethical Considerations</a>
+                            <a href="../methods-and-evaluation/checklist.html"
+                                class="btn btn-outline-primary btn-sm">Checklist</a>
+                            <a href="../place-and-walking/cultural-dimensions.html"
+                                class="btn btn-outline-primary btn-sm">Cultural Dimensions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark p-4">
+        <div class="container text-center text-white">
+            <div class="row">
+                <div class="col-md-3 align-self-center">
+                    <a href="https://nottingham.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/Nottingham.png">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://cdt.horizon.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/horizon.webp">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://www.ukri.org/councils/epsrc/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/ukri.webp">
+                    </a>
+                </div>
+            </div>
+            <p class="mt-4">This activity was supported by the Horizon CDT Impact Grant, made
+                possible through funding
+                from the Engineering and Physical Sciences Research Council (EPSRC) [grant number
+                EP/S023305/1].</p>
+            <hr>
+            <p>Website and initial organisation by <a class="text-white"
+                    href="https://jameswil.com/">James
+                    Williams</a> | <a class="text-white"
+                    href="../../imports/sources.md">Attribution</a> | Redesigned in 2026</p>
+            <p>The project was completed in January 2025. James Williams came back to tidy up this website in December 2026, before support ended. It was made during research roles at the University of Nottingham that have now ended, so it is no longer updated or supported.</p>
+            <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+        </div>
+    </footer>
+    <script type="text/javascript" src="../../imports/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../../imports/vanilla-tilt/vanilla-tilt.js"></script>
+</body>
+
+</html>

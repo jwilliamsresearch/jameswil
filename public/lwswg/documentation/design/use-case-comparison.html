@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Use Case Comparison | LWSWG</title>
+    <link rel="icon" type="image/png" href="../../images/favicon-48x48.png" sizes="48x48" />
+    <link href="../../imports/Bootswatch/bootstrap.min.css" rel="stylesheet">
+    <link href="../../css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="../../index.html">
+                    <img src="../../images/lwswg-logo.png"
+                        alt="LWSWG (Leisure Walking Systems Working Group) Logo" height="52">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="main-nav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../../index.html">Home</a>
+                        <a class="nav-link" href="../../about.html">About</a>
+                        <a class="nav-link" href="../../meetings.html">Meetings</a>
+                        <li class="nav-item dropdown d-none d-lg-block">
+                            <a class="nav-link dropdown-toggle active" href="#"
+                                id="researchHubDropdown" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Research Hub
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="researchHubDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../index.html" class="research-hub-link">
+                                            <h2>Research Hub</h2>
+                                            <p>
+                                                Explore foundational goals, structure, concepts,
+                                                project history, and navigation tips.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header leisure-walking">
+                                            Leisure Walking Systems
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../leisure-walking-systems/recommendation-systems.html">Recommendation
+                                                    Systems</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/geospatial-integration.html">Geospatial
+                                                    Integration</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/route-algorithms.html">Route
+                                                    Algorithms</a></li>
+                                            <li><a href="../design/user-experience.html">User
+                                                    Personas</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/contextual-factors.html">Contextual
+                                                    Factors</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/walkability-metrics.html">Walkability
+                                                    Metrics</a></li>
+                                            <li><a
+                                                    href="../leisure-walking-systems/app-types-comparison.html">App
+                                                    Types Comparison</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header place-walking">
+                                            Place & Walking
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../place-and-walking/place-representation.html">Place
+                                                    Representation</a></li>
+                                            <li><a href="../place-and-walking/platial-gis.html">Platial
+                                                    GIS</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/technical-architecture.html">Platial
+                                                    Architecture</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/designing-for-place.html">Designing
+                                                    for Place</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/case-studies-by-region.html">Case
+                                                    Studies by Region</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/mapping-place-qualities.html">Mapping
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/platial-vs-spatial.html">Platial
+                                                    vs Spatial</a></li>
+                                            <li><a
+                                                    href="../place-and-walking/cultural-dimensions.html">Cultural
+                                                    Dimensions</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header methods-evaluation">
+                                            Methods & Evaluation
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="../methods-and-evaluation/research-methodology.html">Think-Aloud
+                                                    Guide</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Planning
+                                                    Checklist</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/evaluation-framework.html">Evaluation
+                                                    Framework</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/subjective-vs-objective.html">Subjective
+                                                    vs Objective</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/capturing-place-qualities.html">Capturing
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="../methods-and-evaluation/ethical-considerations.html">Ethical
+                                                    Considerations</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header design">
+                                            Design
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../design/slowness-and-serendipity.html">Slowness
+                                                    & Serendipity</a></li>
+                                            <li><a href="../design/user-experience.html">UX
+                                                    Patterns</a></li>
+                                            <li><a href="../design/route-interfaces.html">Route
+                                                    Interfaces</a></li>
+                                            <li><a href="../design/use-case-comparison.html">Use
+                                                    Case Comparison</a></li>
+                                            <li><a
+                                                    href="../design/accessibility.html">Accessibility</a>
+                                            </li>
+                                            <li><a href="../design/visual-cues.html">Visual Cues</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link active" href="../index.html">Research Hub</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="impactOutputsDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Impact Outputs
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="impactOutputsDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../../impact/index.html" class="research-hub-link">
+                                            <h2>Impact Outputs</h2>
+                                            <p style="text-align: center;">
+                                                Explore project deliverables, technical reports, and
+                                                demonstrator systems.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header outputs">
+                                            Outputs
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../../impact/benefits.html">Benefits &
+                                                    Differentiators</a></li>
+                                            <li><a href="../../impact/digital.html">Digital
+                                                    Presence</a></li>
+                                            <li><a href="../../impact/demonstrator.html">Demonstrator
+                                                    System</a></li>
+                                            <li><a href="../../impact/technical-report.html">Initial
+                                                    Technical Report</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header resources">
+                                            Resources
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../resources/data-sharing.html">Datasets &
+                                                    Standards</a></li>
+                                            <li><a href="../resources/templates-and-scripts.html">Templates
+                                                    & Scripts</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Implementation
+                                                    Guides</a></li>
+                                            <li><a href="../resources/glossary.html">Glossary</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="main-header" class="bg-original">
+            <div class="container">
+                <div class="card p-4 bg-dark-transparent text-white">
+                    <div class="row">
+                        <div class="col-md-4 align-self-center">
+                            <img id="main-logo" class="img-fluid mx-auto d-block my-2"
+                                src="../../images/lwswg-logo.png"
+                                alt="Leisure Walking Systems Working Group">
+                        </div>
+                        <div class="col-md-8 align-self-center">
+                            <h1>Use Case Comparison</h1>
+                            <p class="lead mb-0">Contrasting walking system use cases to align
+                                design choices with context, users, and outcomes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container py-5">
+        <div class="row">
+
+            <!-- Main content -->
+            <div class="col-md-8">
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Introduction</h2>
+                        <p>Walking systems serve markedly different purposes across contexts. A
+                            commuter’s need for reliability is not the same as a tourist’s interest
+                            in discovery, and an accessibility-first journey has constraints that a
+                            leisure stroll may not. A clear use case comparison surfaces these
+                            distinctions and prevents the habitual drift towards one-size-fits-all
+                            routing. It also clarifies where spatial optimisation should give way to
+                            platial qualities such as safety, culture, or tranquillity.</p>
+
+                        <p>Comparisons are most useful when they connect user goals to design
+                            implications: data requirements, interface styles, routing criteria,
+                            evaluation metrics, and ethical considerations. This section sets out
+                            core use cases and shows how their priorities diverge and overlap,
+                            enabling practitioners to assemble systems that are both technically
+                            robust and experientially relevant.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Core Use Cases</h2>
+
+                        <h3>Leisure Exploration</h3>
+                        <p>Leisure walking privileges experience over efficiency. Users value scenic
+                            quality, diversity, and opportunities for serendipity. Systems should
+                            emphasise qualitative attributes (greenery, views, cultural texture),
+                            offer alternative route variants, and support pausing or meandering
+                            without penalising the user for “inefficiency”. Evaluation focuses on
+                            satisfaction, perceived enjoyment, and discovery rather than time saved.
+                        </p>
+
+                        <h3>Daily Commuting</h3>
+                        <p>Commuters prioritise punctuality, predictability, and legibility. Designs
+                            should foreground directness, safe crossings, and time estimates that
+                            account for signals, crowding, and surface speed. Interfaces need
+                            clarity and low cognitive load. Evaluation is dominated by reliability
+                            metrics (on-time arrival, variance), alongside perceived safety on
+                            routine routes.</p>
+
+                        <h3>Health & Rehabilitation</h3>
+                        <p>Health-oriented use cases integrate pacing, rest opportunities, and
+                            adherence to programmes. The system should represent gradients,
+                            surfaces, and bench availability, and allow for prescribed intensity
+                            zones or clinician-defined constraints. Success is measured through
+                            adherence, perceived exertion, and well-being outcomes, not simply
+                            distance or speed.</p>
+
+                        <h3>Tourism & Heritage</h3>
+                        <p>Touristic walks combine navigation with interpretation. Narrative
+                            overlays, landmark sequencing, timed waypoints, and multilingual content
+                            become central. The interface should balance guidance with opportunities
+                            for off-itinerary exploration. Evaluation blends satisfaction, learning
+                            outcomes, and cultural engagement.</p>
+
+                        <h3>Accessibility-First Navigation</h3>
+                        <p>Accessibility-first routes place barrier-free travel at the core: kerb
+                            cuts, step-free continuity, minimum widths, lighting, and predictable
+                            surfaces. Routing must respect strict constraints (maximum gradients,
+                            avoidance of steps) and expose rationale for choices. Evaluation
+                            foregrounds route validity for diverse mobility aids, perceived safety,
+                            and effort minimisation.</p>
+
+                        <h3>Safety & Night-time Wayfinding</h3>
+                        <p>After-dark or situational safety use cases weight visibility, activity
+                            density, and social cues. Systems should integrate lighting, active
+                            frontage, and temporal patterns of footfall, and provide transparent
+                            explanations of trade-offs. Evaluation considers perceived security and
+                            avoidance of known risks while avoiding stigmatising representations.
+                        </p>
+
+                        <h3>Education & Fieldwork</h3>
+                        <p>Educational walks support structured observation and note-taking. They
+                            require waypoint authoring, media capture, and lightweight offline
+                            operation. Success is measured by task completion, learning goals, and
+                            trace quality rather than travel-time metrics.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Comparison Dimensions</h2>
+                        <p>Early discussions discussed five dimensions drive design decisions.
+                            <em>Primary
+                                objective</em> (efficiency vs experience) sets routing priorities.
+                            <em>Constraints</em> define hard requirements such as accessibility
+                            thresholds or safety rules. <em>Qualities</em> specify the experiential
+                            attributes to maximise (scenic value, cultural interest, tranquillity).
+                            <em>Interface mode</em> ranges from strict turn-by-turn to narrative or
+                            exploratory designs. Finally, <em>evaluation</em> must match intent:
+                            reliability for commuting, enjoyment for leisure, adherence for health,
+                            inclusivity for accessibility.
+                        </p>
+
+                        <p>Treating these dimensions as configurable layers enables modular
+                            architectures where a base spatial model is enriched with platial
+                            attributes and user-specific policies. This approach avoids fragmented
+                            codebases while maintaining contextual sensitivity across deployments.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Design Implications</h2>
+                        <p>Use case distinctions translate directly into data and UX choices.
+                            Commuting benefits from real-time signals, crossing delay models, and
+                            concise visual hierarchies; leisure and tourism benefit from
+                            participatory annotations, narrative content, and options for scenic
+                            detours; accessibility-first routing demands high-fidelity
+                            micro-infrastructure data and transparent constraint handling.
+                            Ethically, safety and accessibility cases require particular care to
+                            avoid reinforcing bias while still offering meaningful guidance.</p>
+
+                        <p>Where use cases overlap—such as a tourist who also needs step-free
+                            access—the system should support compound objectives. Multi-criteria
+                            routing, explicit sliders for trade-offs, and explainable
+                            recommendations help users understand and control outcomes, while
+                            evaluation frameworks capture the right success measures for the
+                            combined goal.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Side content -->
+            <div class="col-md-4">
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-columns-gap text-primary"></i> Quick Comparison (at a
+                            glance)</h4>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><strong>Leisure:</strong> Experience ↑ | Alt routes |
+                                Qualities overlay</li>
+                            <li class="mb-2"><strong>Commute:</strong> Predictability ↑ | Directness
+                                | Minimal UI</li>
+                            <li class="mb-2"><strong>Health:</strong> Pacing ↑ | Rests | Gradients &
+                                surfaces</li>
+                            <li class="mb-2"><strong>Tourism:</strong> Narrative ↑ | Landmarks |
+                                Off-itinerary options</li>
+                            <li class="mb-2"><strong>Accessibility:</strong> Constraints ↑ |
+                                Step-free continuity | Explainability</li>
+                            <li class="mb-2"><strong>Safety/Night:</strong> Visibility ↑ | Activity
+                                cues | Time-aware data</li>
+                            <li class="mb-2"><strong>Education:</strong> Waypoints ↑ | Capture |
+                                Offline support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-list-check text-success"></i> Configuration Checklist
+                        </h4>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chk1">
+                            <label class="form-check-label" for="chk1">Set the primary objective
+                                (efficiency vs experience).</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chk2">
+                            <label class="form-check-label" for="chk2">Declare hard constraints
+                                (accessibility, safety, time).</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chk3">
+                            <label class="form-check-label" for="chk3">Select experiential qualities
+                                to weight (scenic, culture, tranquillity).</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chk4">
+                            <label class="form-check-label" for="chk4">Choose interface mode
+                                (turn-by-turn, narrative, exploratory).</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chk5">
+                            <label class="form-check-label" for="chk5">Align evaluation metrics to
+                                the use case.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4><i class="bi bi-book text-info"></i> Related Topics</h4>
+                        <div class="d-grid gap-2">
+                            <a href="../design/user-experience.html"
+                                class="btn btn-outline-primary btn-sm">User Experience</a>
+                            <a href="../leisure-walking-systems/app-types-comparison.html"
+                                class="btn btn-outline-primary btn-sm">Application Types</a>
+                            <a href="../methods-and-evaluation/evaluation-framework.html"
+                                class="btn btn-outline-primary btn-sm">Evaluation Framework</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark p-4">
+        <div class="container text-center text-white">
+            <div class="row">
+                <div class="col-md-3 align-self-center">
+                    <a href="https://nottingham.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/Nottingham.png">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://cdt.horizon.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/horizon.webp">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://www.ukri.org/councils/epsrc/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/ukri.webp">
+                    </a>
+                </div>
+            </div>
+            <p class="mt-4">This activity was supported by the Horizon CDT Impact Grant, made
+                possible through funding
+                from the Engineering and Physical Sciences Research Council (EPSRC) [grant number
+                EP/S023305/1].</p>
+            <hr>
+            <p>Website and initial organisation by <a class="text-white"
+                    href="https://jameswil.com/">James
+                    Williams</a> | <a class="text-white"
+                    href="../../imports/sources.md">Attribution</a> | Redesigned in 2026</p>
+            <p>The project was completed in January 2025. James Williams came back to tidy up this website in December 2026, before support ended. It was made during research roles at the University of Nottingham that have now ended, so it is no longer updated or supported.</p>
+            <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+        </div>
+    </footer>
+    <script type="text/javascript" src="../../imports/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../../imports/vanilla-tilt/vanilla-tilt.js"></script>
+</body>
+
+</html>

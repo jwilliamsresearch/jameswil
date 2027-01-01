@@ -1,0 +1,13 @@
+---
+/* One piece of work: the problem, what I built, what changed, and the software itself. */
+import Window from '../Window.astro';
+import { SHOTS } from '../../data/shots';
+import { withBase } from '../../lib/paths';
+interface Props { name: string; href: string; shot: [string, number]; problem: string; built: string; changed: string }
+const { name, href, shot, problem, built, changed } = Astro.props, s = SHOTS[shot[0]][shot[1]];
+---
+<article class="case-study"><div class="words"><h3><a href={withBase(href)}>{name}</a></h3><dl><div><dt>The problem</dt><dd>{problem}</dd></div><div><dt>What I built</dt><dd>{built}</dd></div><div><dt>What changed</dt><dd>{changed}</dd></div></dl><a class="more" href={withBase(href)}>See {name}</a></div><Window {...s} caption={s.say} sizes="(min-width: 900px) 700px, 92vw" /></article>
+<style>
+  .case-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1.5rem 3.5rem; align-items: center; padding: 3rem 0 } .case-study + :global(.case-study) { border-top: 1px solid #e4e2dc } h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.025em; line-height: 1.1 } h3 a { text-decoration: none } h3 a:hover { text-decoration: underline } dl { display: grid; gap: .9rem; margin: 1.2rem 0 } dt { font-weight: 600 } dd { margin: .1rem 0 0; color: #41454e } .more { color: #2343dc; font-weight: 600 }
+  @media (max-width: 900px) { .case-study { grid-template-columns: minmax(0, 1fr) } }
+</style>

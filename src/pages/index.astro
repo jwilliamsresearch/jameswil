@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Plain from '../layouts/Plain.astro';
+import Opening from '../components/Opening.astro';
+import Window from '../components/Window.astro';
+import Panel from '../components/Panel.astro';
+import Services from '../components/services/Services.astro';
+import { DISCS } from '../data/discs';
+import { publications } from '../lib/publications';
+import { personSchema } from '../lib/schema';
+import { SITE } from '../consts';
+import { SHOTS } from '../data/shots';
+const about = (await getEntry('pages', 'about'))!.data;
+const modules = await getCollection('teaching', ({ data }) => !data.draft && data.status === 'Delivered');
+const reviewed = publications.filter((p) => p.kind === 'Journal article' || p.kind === 'Conference paper');
+const picks = ['williams2026-hwsframework', 'williams2026-geon', 'williams2025-place-agents', 'williams2025-place-crafter', 'williams2024'].map((s) => publications.find((p) => p.slug === s)).filter((p) => p !== undefined);
+/** The grid leaves OS³ out. Widths in discs.ts have to add up to twelve for each row of what is left. */
+const GRID = DISCS.filter((d) => d.id !== 'os3');
+const APPS = DISCS.map((d) => SHOTS[d.id]?.find((s) => !s.phone)).filter((s) => s !== undefined);
+const credit = [...new Set(DISCS.map((d) => d.credit).filter(Boolean).flatMap((c) => c.split(/(?<=\.) /)))].join(' ');
+---
+<Plain title="James Williams: Geospatial Researcher and Developer" description={SITE.description} jsonLd={[personSchema()]} credit={credit} wide pets>
+  <Opening />
+  <section class="mid hello"><p class="big">A place is more than a point on a map. I study how people know and use places, then build the data and software that work depends on.</p>
+    <dl>{about.metrics.slice(0, 3).map((m) => <div><dt>{m.value}</dt><dd>{m.label.charAt(0).toLowerCase() + m.label.slice(1)}</dd></div>)}<div><dt>{reviewed.length}</dt><dd>peer-reviewed papers</dd></div></dl></section>
+  <section class="work" id="work"><div class="mid"><h2 class="title">Work</h2><p class="lede">Each project is shown as an object made from its own data. Scroll and it moves.</p></div><div class="grid">{GRID.map((d) => <Panel d={d} />)}</div></section>
+  <section class="mid apps"><h2 class="title">The software</h2><div class="tabs" role="tablist" aria-label="Software">{APPS.map((a, i) => <button type="button" role="tab" id={`t${i}`} aria-controls={`s${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{a.name}</button>)}</div>
+    {APPS.map((a, i) => <div role="tabpanel" id={`s${i}`} aria-labelledby={`t${i}`} hidden={i > 0}><Window {...a} caption={a.say} /></div>)}</section>
+  <section class="mid research"><div><h2 class="title">Research</h2><p>I work on walking, on places that have no clear edges, and on how to describe a place to a computer.</p><p><a href="/publications">All {publications.length + 1} publications</a></p></div>
+    <ol>{picks.map((p) => <li><a href={`/publications/${p.slug}`}><b>{p.title}</b><span>{[p.venue, p.year].filter(Boolean).join(', ')}</span></a></li>)}</ol></section>
+  <section class="mid"><h2 class="title">Work with me</h2><p class="lede hire">I also take on work for clients, in Toronto or remote. <a href="/services">All services and prices</a></p><Services /></section>
+  <section class="mid with"><h2 class="title">Who I’ve worked for and with</h2><ul>{about.affiliations.map((a) => <li><Image src={a.logo} alt={a.name} width={Math.round((a.logo.width / a.logo.height) * 120)} layout="none" loading="lazy" /></li>)}</ul><p>I’ve also taught {modules.length} modules at two universities, from first-year programming to master’s level. <a href="/teaching">See the teaching</a></p></section>
+</Plain>
+<style>
+  .title { font-size: clamp(2rem, 3.6vw, 3.2rem); letter-spacing: -.025em; line-height: 1.08 } section.mid { padding-top: 7rem } .lede { margin-top: .8rem; max-width: 34rem; color: #41454e } .hire { margin-bottom: 2rem }
+  .big { font-size: clamp(1.6rem, 3.1vw, 2.7rem); line-height: 1.22; letter-spacing: -.02em; font-weight: 500; max-width: 25em; text-wrap: balance } dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3.5rem } dt { font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.1 } dd { margin: .2rem 0 0; color: #41454e }
+  .work { padding-top: 8rem } .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding: 0 12px; margin: 2.4rem auto 0; max-width: 1680px }
+  .tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.6rem 0 1.2rem } .tabs button { font: inherit; padding: .45rem 1.1rem; border-radius: 99px; border: 1px solid #cfccc2; background: none; color: inherit; cursor: pointer } .tabs [aria-selected='true'] { background: #16181d; border-color: #16181d; color: #fff }
+  .research { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2rem 4rem } .research > div p { margin-top: 1rem; max-width: 24rem } ol { list-style: none; padding: 0 } ol li { border-top: 1px solid #d9d6cc } ol li:last-child { border-bottom: 1px solid #d9d6cc } ol a { display: grid; gap: .25rem; padding: 1.15rem 0; text-decoration: none } ol b { font-weight: 600; font-size: 1.12rem; line-height: 1.35 } ol a:hover b { color: #2343dc } ol span { color: #5a5f69; font-size: .95rem }
+  .with ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 2rem 0 } .with li { background: #fff; border-radius: 16px; display: grid; place-items: center; padding: 1.5rem; min-height: 7.5rem } .with li :global(img) { max-height: 3.4rem; width: auto; max-width: 100%; object-fit: contain }
+  @media (max-width: 760px) { section.mid { padding-top: 5rem } dl, .with ul { grid-template-columns: 1fr 1fr } .research { grid-template-columns: 1fr } }
+</style>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')], pick = (i: number, go = false) => tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on; if (on && go) t.focus(); });
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(i)); t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) pick((i + d + tabs.length) % tabs.length, true); }); });
+</script>

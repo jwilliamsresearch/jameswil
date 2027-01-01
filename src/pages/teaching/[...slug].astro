@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Row from '../../components/Row.astro';
+import Logos from '../../components/Logos.astro';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, creativeWorkSchema } from '../../lib/schema';
+import { deckUrl, lecturesFor, shownCode } from '../../lib/lectures';
+
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await getCollection('teaching', ({ data }) => !data.draft)).map((course) => ({ params: { slug: course.id }, props: { course } }));
+
+const { course } = Astro.props;
+const { Content } = await render(course);
+const d = course.data;
+const path = `/teaching/${course.id}`;
+const code = shownCode(d.code), name = code ? `${code}: ${d.title}` : d.title;
+/* The slides themselves are on lectures.jameswil.com. */
+const lectures = lecturesFor(d.code);
+const logos = [d.logo && { name: d.institution ?? '', logo: d.logo }, d.departmentLogo && { name: 'Teaching department', logo: d.departmentLogo }].filter(Boolean) as { name: string; logo: ImageMetadata }[];
+const facts = [
+  d.status === 'Prepared' ? ['Status', 'Prepared, not taught'] : ['When', [`${d.year}, ${d.semester}`, ...d.history.map((h) => `${h.year}, ${h.semester}`)].join('; ')],
+  [d.status === 'Prepared' ? 'Written for' : 'Where', d.institution],
+  ['Level', d.level],
+  ['Credits', d.credits],
+  ['Cohort', d.cohort],
+].filter(([, v]) => v);
+---
+
+<Plain
+  title={name}
+  description={d.summary}
+  type="article"
+  keywords={d.tags}
+  modifiedTime={d.updated?.toISOString()}
+  jsonLd={[
+    creativeWorkSchema({ type: 'Course', name, description: d.summary, path, dateModified: d.updated, keywords: d.tags }),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Teaching', path: '/teaching' }, { name: d.title, path }]),
+  ]}
+>
+  <PageTitle on="#cfeedd" title={d.title} over={code ? `Teaching, ${code}` : 'Teaching'} overHref="/teaching" lead={d.summary} />
+
+  <Row title="Sessions" id="sessions" class="first" wide>
+    {lectures ? (
+      <>
+        <ol class="sessions">
+          {lectures.sessions.map((s) => <li><a href={deckUrl(s.url)} rel="noopener"><b>{s.n}</b> {s.title}</a></li>)}
+        </ol>
+        <p class="src">Slides open in the browser. The arrow keys move through a deck, and shift with an arrow key changes deck.</p>
+      </>
+    ) : <p>The slides for this module aren't published.</p>}
+  </Row>
+
+  <Row title="Details">
+    <dl class="facts">
+      {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {d.links.length > 0 && <div><dt>Links</dt><dd>{d.links.map((l) => <span><a href={withBase(l.href)} rel="noopener">{l.label}</a></span>)}</dd></div>}
+    </dl>
+    {logos.length > 0 && <Logos logos={logos} />}
+  </Row>
+
+  <article class="article prose"><Content /></article>
+  <p class="links back"><a href={withBase('/teaching')}>All teaching</a></p>
+</Plain>

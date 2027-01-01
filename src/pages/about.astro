@@ -1,0 +1,42 @@
+---
+import { getEntry, render } from 'astro:content';
+import Plain from '../layouts/Plain.astro';
+import Walk from '../components/Walk.astro';
+import Row from '../components/Row.astro';
+import Logos from '../components/Logos.astro';
+import { SITE } from '../consts';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+
+const page = await getEntry('pages', 'about');
+if (!page) throw new Error('Missing src/content/pages/about.md');
+const { Content } = await render(page);
+const d = page.data;
+---
+
+<Plain
+  title="About: Geospatial Data Science"
+  description={d.description ?? SITE.description}
+  type="profile"
+  modifiedTime={d.updated?.toISOString()}
+  jsonLd={[personSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])]}
+  credit="Cities © OpenStreetMap contributors, Overture Maps Foundation." wide pets
+>
+  <style is:inline>:root{--bar:#16181d;--on-bar:#cfeedd}</style>
+  <Walk />
+  <section class="hello" id="about"><p class="big">{d.lead}</p>
+    <p class="links">{SITE.profiles.map((p) => <a href={p.href} rel={p.sameAs ? 'me noopener' : undefined}>{p.label}</a>)}</p>
+  </section>
+  <div class="mid">
+  <Row title="Why these three cities">
+    <h3>Nottingham</h3><p>I did my PhD here, and the city was my test ground. I scored it on 49 things that make a street worth walking, then built <a href="/work/walkgrid">WalkGrid</a> to plan walks across it. I also taught electronics and programming at the university, and led the building of <a href="/work/cdisaw">CDISAW</a> for its Rights Lab.</p>
+    <h3>Birmingham</h3><p>I taught computing at Birmingham Newman University, from <a href="/teaching">first-year web design and programming to a master’s module in web application development</a>. <a href="/work/geon">GEON</a>, my format for describing what a place is like, was written partly while I was there.</p>
+    <h3>Toronto</h3><p>I work from Ontario now, and this is where I’m looking for my next role. I’ve also written about <a href="/notes/liminal-toronto-poi-entropy">the parts of the city that are hard to put a name to</a>.</p>
+  </Row>
+  <article class="article prose"><Content /></article>
+  {d.metrics.length > 0 && <Row title="In numbers"><dl class="nums">{d.metrics.map((m) => <div><dt>{m.value}</dt><dd><b>{m.label}</b> {m.note}</dd></div>)}</dl></Row>}
+  {d.affiliations.length > 0 && <Row title="Who I've worked for and with"><Logos logos={d.affiliations} /></Row>}
+  </div>
+</Plain>
+<style>
+  .hello { max-width: 1240px; margin: 0 auto; padding: 6rem clamp(1.25rem, 4vw, 2.5rem) 3rem; display: grid; gap: 1.6rem } .big { font-size: clamp(1.6rem, 3.1vw, 2.7rem); line-height: 1.22; letter-spacing: -.02em; font-weight: 500; max-width: 25em; text-wrap: balance }
+</style>

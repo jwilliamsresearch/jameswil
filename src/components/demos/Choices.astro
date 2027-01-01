@@ -1,0 +1,14 @@
+---
+import Demo from '../services/Demo.astro';
+const SETS: [string, string[], number][] = [['Size of each area', ['400 m', '600 m', '900 m', '1,300 m'], 0], ['Which trees', ['All of them', 'Big ones'], 0], ['Which places', ['All shops and services', 'Places to eat'], 0], ['Areas with no shops', ['Keep', 'Leave out'], 0], ['How to compare', ['Plain counts', 'Logs', 'Ranks'], 0]];
+---
+<Demo id="choices" on="#fbe5a2" title="One question, 96 honest answers" source="Contains information licensed under the Open Government Licence – Toronto: Street Tree Data. Shops, services and the city’s edge © OpenStreetMap contributors. The answer is a correlation: 0 means no link and 1 means a perfect one.">
+  <Fragment slot="say"><p>Do the busier parts of Toronto have more street trees? Every choice below is one a careful person could make. Together they move the answer from <b data-out="low">…</b> to <b data-out="high">…</b>.</p><p>Good research software runs all of them, so a finding doesn’t rest on a choice nobody noticed.</p></Fragment>
+  <div class="box"><h3>All the answers, lowest to highest</h3><canvas role="img" aria-label="Ninety-six dots, one for each set of choices, rising from the lowest correlation to the highest. The chosen one is pink."></canvas><div class="chips"><button type="button" data-low>Show the lowest</button><button type="button" data-high>Show the highest</button></div><p class="soft" data-out="ms"></p></div>
+  <div class="box"><dl class="figs2"><div><dt data-out="r">…</dt><dd data-out="place"></dd></div></dl><p class="word" data-out="word" aria-live="polite"></p>
+    {SETS.map(([t, o, d], i) => <fieldset><legend>{t}</legend><div>{o.map((x, k) => <label><input type="radio" name={`choice${i}`} value={k} checked={k === d} /><span>{x}</span></label>)}</div></fieldset>)}</div>
+</Demo>
+<style>
+  canvas { height: 25rem; border-radius: 0; cursor: pointer; touch-action: pan-y } .word { font-weight: 500 } fieldset { border: 0; padding: 0; margin: 0; min-width: 0 } legend { font-weight: 500; padding: 0 0 .35rem } fieldset div { display: flex; flex-wrap: wrap; gap: .35rem } input { position: absolute; opacity: 0 } fieldset label { position: relative } fieldset span { display: block; padding: .35rem .8rem; border: 1px solid #cfccc2; border-radius: 99px; font-size: .93rem; cursor: pointer } input:checked + span { background: #16181d; border-color: #16181d; color: #fff } input:focus-visible + span { outline: 2px solid #2343dc; outline-offset: 2px } @media (max-width: 900px) { canvas { height: 17rem } }
+</style>
+<script>import '../../scripts/demos/choices';</script>

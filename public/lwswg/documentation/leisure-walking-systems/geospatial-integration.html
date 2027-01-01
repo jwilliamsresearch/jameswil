@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geospatial Integration | LWSWG</title>
+    <meta name="description" content="Comprehensive guide to geospatial data integration methods for walking systems, including data harmonization, coordinate systems, and interoperability standards.">
+    <meta name="keywords" content="geospatial integration, data harmonization, coordinate systems, GIS, walking systems, spatial data, interoperability">
+    <link rel="canonical" href="https://jameswil.com/lwswg/documentation/leisure-walking-systems/geospatial-integration.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jameswil.com/lwswg/documentation/leisure-walking-systems/geospatial-integration.html">
+    <meta property="og:title" content="Geospatial Integration | LWSWG">
+    <meta property="og:description" content="Comprehensive guide to geospatial data integration methods for walking systems.">
+    <meta property="og:image" content="https://jameswil.com/lwswg/images/lwswg-logo.png">
+    <link rel="icon" type="image/png" href="../../images/favicon-48x48.png" sizes="48x48" />
+    <link href="../../imports/Bootswatch/bootstrap.min.css" rel="stylesheet">
+    <link href="../../css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="../../index.html">
+                    <img src="../../images/lwswg-logo.png" alt="LWSWG (Leisure Walking Systems Working Group) Logo"
+                        height="52">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                    aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="main-nav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../../index.html">Home</a>
+                        <a class="nav-link" href="../../about.html">About</a>
+                        <a class="nav-link" href="../../meetings.html">Meetings</a>
+                        <li class="nav-item dropdown d-none d-lg-block">
+                            <a class="nav-link dropdown-toggle active" href="#" id="researchHubDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Research Hub
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown" aria-labelledby="researchHubDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../index.html" class="research-hub-link">
+                                            <h2>Research Hub</h2>
+                                            <p>
+                                                Explore foundational goals, structure, concepts, project history, and navigation tips.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header leisure-walking">
+                                            Leisure Walking Systems
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../leisure-walking-systems/recommendation-systems.html">Recommendation Systems</a></li>
+                                            <li><a href="../leisure-walking-systems/geospatial-integration.html">Geospatial Integration</a></li>
+                                            <li><a href="../leisure-walking-systems/route-algorithms.html">Route Algorithms</a></li>
+                                            <li><a href="../design/user-experience.html">User Personas</a></li>
+                                            <li><a href="../leisure-walking-systems/contextual-factors.html">Contextual Factors</a></li>
+                                            <li><a href="../leisure-walking-systems/walkability-metrics.html">Walkability Metrics</a></li>
+                                            <li><a href="../leisure-walking-systems/app-types-comparison.html">App Types Comparison</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header place-walking">
+                                            Place & Walking
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../place-and-walking/place-representation.html">Place Representation</a></li>
+                                            <li><a href="../place-and-walking/platial-gis.html">Platial GIS</a></li>
+                                            <li><a href="../place-and-walking/technical-architecture.html">Platial Architecture</a></li>
+                                            <li><a href="../place-and-walking/designing-for-place.html">Designing for Place</a></li>
+                                            <li><a href="../place-and-walking/case-studies-by-region.html">Case Studies by Region</a></li>
+                                            <li><a href="../place-and-walking/mapping-place-qualities.html">Mapping Place Qualities</a></li>
+                                            <li><a href="../place-and-walking/platial-vs-spatial.html">Platial vs Spatial</a></li>
+                                            <li><a href="../place-and-walking/cultural-dimensions.html">Cultural Dimensions</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header methods-evaluation">
+                                            Methods & Evaluation
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../methods-and-evaluation/research-methodology.html">Think-Aloud Guide</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Planning Checklist</a></li>
+                                            <li><a href="../methods-and-evaluation/evaluation-framework.html">Evaluation Framework</a></li>
+                                            <li><a href="../methods-and-evaluation/subjective-vs-objective.html">Subjective vs Objective</a></li>
+                                            <li><a href="../methods-and-evaluation/capturing-place-qualities.html">Capturing Place Qualities</a></li>
+                                            <li><a href="../methods-and-evaluation/ethical-considerations.html">Ethical Considerations</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header design">
+                                            Design
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../design/slowness-and-serendipity.html">Slowness & Serendipity</a></li>
+                                            <li><a href="../design/user-experience.html">UX Patterns</a></li>
+                                            <li><a href="../design/route-interfaces.html">Route Interfaces</a></li>
+                                            <li><a href="../design/use-case-comparison.html">Use Case Comparison</a></li>
+                                            <li><a href="../design/accessibility.html">Accessibility</a></li>
+                                            <li><a href="../design/visual-cues.html">Visual Cues</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link active" href="../index.html">Research Hub</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="impactOutputsDropdown" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Impact Outputs
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown" aria-labelledby="impactOutputsDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../../impact/index.html" class="research-hub-link">
+                                            <h2>Impact Outputs</h2>
+                                            <p style="text-align: center;">
+                                                Explore project deliverables, technical reports, and demonstrator systems.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header outputs">
+                                            Outputs
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../../impact/benefits.html">Benefits & Differentiators</a></li>
+                                            <li><a href="../../impact/digital.html">Digital Presence</a></li>
+                                            <li><a href="../../impact/demonstrator.html">Demonstrator System</a></li>
+                                            <li><a href="../../impact/technical-report.html">Initial Technical Report</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header resources">
+                                            Resources
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../resources/data-sharing.html">Datasets & Standards</a></li>
+                                            <li><a href="../resources/templates-and-scripts.html">Templates & Scripts</a></li>
+                                            <li><a href="../methods-and-evaluation/checklist.html">Implementation Guides</a></li>
+                                            <li><a href="../resources/glossary.html">Glossary</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div id="main-header" class="bg-urban">
+        <div class="container">
+            <div class="card p-4 bg-dark-transparent text-white">
+                <div class="row">
+                    <div class="col-md-4 align-self-center">
+                        <img id="main-logo" class="img-fluid mx-auto d-block my-2" src="../../images/lwswg-logo.png"
+                            alt="Leisure Walking Systems Working Group">
+                    </div>
+                    <div class="col-md-8 align-self-center">
+                        <h1>Geospatial Integration</h1>
+                        <p class="lead mb-0">Methods for harmonizing diverse spatial datasets in walking systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Introduction</h2>
+                        <p>Geospatial data integration represents one of the most critical challenges in developing comprehensive walking systems. Organisations collect spatial data using different standards, coordinate systems, and data models, creating significant barriers to creating unified representations of the walking environment.</p>
+                        
+                        <p>Effective integration enables walking applications to leverage diverse data sources including government transportation networks, commercial point-of-interest databases, crowd-sourced mapping data, and sensor-based environmental information.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Data Integration Challenges</h2>
+                        
+                        <h3>Coordinate Reference Systems</h3>
+                        <p>Different organisations often use varying coordinate reference systems (CRS), creating fundamental compatibility issues. Global positioning systems such as WGS84 are common, alongside web mapping standards like Web Mercator and regional systems like UTM zones. National grid systems, including the British National Grid (OSGB36), introduce further complexity. Integrating these systems requires careful consideration of map projection distortions in area, distance, or direction, and ensuring transformation accuracy meets the high-precision requirements of pedestrian-scale applications.</p>
+
+                        <h3>Schema Heterogeneity</h3>
+                        <p>Variation in data structure and semantic representation presents integration complexities. Attribute naming shows inconsistent field names for equivalent concepts across datasets, whilst data types demonstrate different representations for similar information such as strings versus codes. Categorisation systems vary in their classification schemes for points of interest and route types, and temporal representation differs in approaches to encoding time-dependent information.</p>
+
+                        <h3>Quality and Completeness Variations</h3>
+                        <p>Datasets from different sources rarely exhibit uniform quality and completeness. Spatial accuracy can vary significantly due to differences in GPS precision, surveying methods, or digitisation errors. Temporal currency is also a factor, with data freshness and update frequencies differing between organisations. Furthermore, attribute completeness can be inconsistent, with missing fields, incomplete categorisation, or null values being common. These issues can result in coverage gaps, leaving geographic areas with limited or no data representation.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>Technical Implementation</h2>
+                        
+                        <h3>Spatial Database Technologies</h3>
+                        <p>Database systems optimised for geospatial data management are essential for performant walking systems. PostGIS, an extension for PostgreSQL, provides advanced spatial functions, topology support, and strong standards compliance. For mobile and embedded applications, SpatiaLite offers a lightweight yet powerful spatial database solution. In enterprise environments, Oracle Spatial and SQL Server's spatial features provide advanced analytics capabilities and integration with wider corporate technology stacks.</p>
+
+                        <h3>Integration Tools and Frameworks</h3>
+                        <p>A variety of software solutions exist to facilitate geospatial data integration workflows. GDAL/OGR is a fundamental translator library for raster and vector geospatial data formats, enabling conversion between a vast range of formats. For developers using Java, GeoTools provides a standards-compliant library for geospatial data manipulation. In the Python ecosystem, Shapely is a key library for geometric object manipulation and analysis. For large-scale data challenges, Apache Spark with extensions like GeoSpark enables distributed processing of massive geospatial datasets.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-exclamation-triangle-fill text-warning"></i> Common Pitfalls</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-x-circle text-danger"></i> Ignoring coordinate system differences</li>
+                            <li class="mb-2"><i class="bi bi-x-circle text-danger"></i> Assuming consistent data quality across sources</li>
+                            <li class="mb-2"><i class="bi bi-x-circle text-danger"></i> Overlooking temporal synchronization needs</li>
+                            <li class="mb-2"><i class="bi bi-x-circle text-danger"></i> Insufficient validation of integrated data</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-tools text-primary"></i> Essential Tools</h4>
+                        <ul>
+                            <li>GDAL/OGR for data conversion</li>
+                            <li>PostGIS for spatial database operations</li>
+                            <li>QGIS for visual data inspection</li>
+                            <li>Apache Airflow for ETL orchestration</li>
+                            <li>GeoJSON for web-friendly formats</li>
+                            <li>Proj4 for coordinate transformations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h4><i class="bi bi-list-check text-success"></i> Integration Checklist</h4>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check1">
+                            <label class="form-check-label" for="check1">
+                                Identify coordinate systems
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check2">
+                            <label class="form-check-label" for="check2">
+                                Map attribute schemas
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check3">
+                            <label class="form-check-label" for="check3">
+                                Assess data quality
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check4">
+                            <label class="form-check-label" for="check4">
+                                Define transformation rules
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check5">
+                            <label class="form-check-label" for="check5">
+                                Validate integrated results
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4><i class="bi bi-book text-info"></i> Related Topics</h4>
+                        <div class="d-grid gap-2">
+                            <a href="../resources/data-sharing.html" class="btn btn-outline-primary btn-sm">Data Sharing Standards</a>
+                            <a href="../place-and-walking/technical-architecture.html" class="btn btn-outline-primary btn-sm">Technical Architecture</a>
+                            <a href="../place-and-walking/place-representation.html" class="btn btn-outline-primary btn-sm">Place Representation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-dark p-4">
+        <div class="container text-center text-white">
+            <div class="row">
+                <div class="col-md-3 align-self-center">
+                    <a href="https://nottingham.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/Nottingham.png">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://cdt.horizon.ac.uk/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/horizon.webp">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://www.ukri.org/councils/epsrc/">
+                        <img class="img-fluid p-2" src="../../images/funding-logos/ukri.webp">
+                    </a>
+                </div>
+            </div>
+            <p class="mt-4">This activity was supported by the Horizon CDT Impact Grant, made possible through funding
+                from the Engineering and Physical Sciences Research Council (EPSRC) [grant number EP/S023305/1].</p>
+            <hr>
+            <p>Website and initial organisation by <a class="text-white" href="https://jameswil.com/">James
+                    Williams</a> | <a class="text-white" href="../../imports/sources.md">Attribution</a> | Redesigned in 2026</p>
+            <p>The project was completed in January 2025. James Williams came back to tidy up this website in December 2026, before support ended. It was made during research roles at the University of Nottingham that have now ended, so it is no longer updated or supported.</p>
+            <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+        </div>
+    </footer>
+    <script type="text/javascript" src="../../imports/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../../imports/vanilla-tilt/vanilla-tilt.js"></script>
+</body>
+</html>

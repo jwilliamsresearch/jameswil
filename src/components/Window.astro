@@ -1,0 +1,23 @@
+---
+/* A screenshot in a Mac window: three dots, the app's name, a hairline and a soft shadow. It leans back at first and straightens as it is scrolled into view. `phone` puts it in a phone instead. */
+import { Image, getImage } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; name: string; caption?: string; sizes?: string; phone?: boolean; dark?: boolean; eager?: boolean; film?: string }
+const { src, alt, name, caption, sizes = '(min-width: 1240px) 1160px, 94vw', phone = false, dark = false, eager = false, film } = Astro.props;
+const cover = film ? (await getImage({ src, width: 1920 })).src : undefined;
+---
+<figure class:list={[phone ? 'phone' : 'win', dark && 'dark']}>
+  <div class="case">{!phone && <div class="top" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><b>{name}</b></div>}{film ? <video src={film} poster={cover} aria-label={alt} controls playsinline preload="none" width={src.width} height={src.height}></video> : <Image src={src} alt={alt} widths={phone ? [400, 800] : [800, 1400, 1920, 2880]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />}</div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  figure { margin: 0; min-width: 0 } .case { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(16 22 58 / .13), 0 2px 5px rgb(16 22 58 / .1), 0 30px 70px -12px rgb(16 22 58 / .3) } .case :global(img), video { width: 100%; height: auto; display: block } video { aspect-ratio: 16 / 9; background: #0b1430 }
+  .win { perspective: 1800px } .win .case { transform-origin: 50% 100%; transform: rotateX(var(--lean, 0deg)) scale(var(--far, 1)); will-change: transform }
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 38px; padding: 0 14px; background: linear-gradient(#f3f2f1, #e7e6e5); border-bottom: 1px solid #d2d0ce; font-size: 13px; color: #4a4a4c } .top b { font-weight: 600 } .dots { display: flex; gap: 8px } i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .18) } i:nth-child(2) { background: #febc2e } i:nth-child(3) { background: #28c840 }
+  .dark .top { background: linear-gradient(#3a3a3d, #2e2e31); border-color: #1c1c1e; color: #d4d4d6 } .phone { max-width: 19rem; margin-inline: auto } .phone .case { border-radius: 46px; border: 9px solid #17181b; box-shadow: 0 0 0 1.5px #55575d, 0 30px 60px -10px rgb(16 22 58 / .35) }
+  figcaption { margin-top: 1.1rem; color: #4d525c; font-size: .95rem; max-width: 46rem } .phone figcaption { text-align: center } @media (max-width: 760px) { .top { height: 30px; font-size: 12px; padding: 0 10px } .dots { gap: 6px } i { width: 10px; height: 10px } }
+</style>
+<script>
+  const wins = [...document.querySelectorAll<HTMLElement>('.win')], still = matchMedia('(prefers-reduced-motion: reduce)');
+  const lean = () => { for (const w of wins) { const b = w.getBoundingClientRect(); if (!b.height || b.top > innerHeight * 1.3 || b.bottom < -200) continue; const t = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .95))), k = 1 - t * t * (3 - 2 * t); w.style.setProperty('--lean', `${(34 * k).toFixed(2)}deg`); w.style.setProperty('--far', String(1 - .1 * k)); } };
+  addEventListener('scroll', lean, { passive: true }); addEventListener('resize', lean); lean();
+</script>

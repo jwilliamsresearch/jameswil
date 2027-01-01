@@ -1,0 +1,21 @@
+---
+import Demo from '../services/Demo.astro';
+---
+<Demo id="merge" on="#10163a" dark title="Two lists of the same shops never agree" source="Places © OpenStreetMap contributors and Overture Maps Foundation, November and December 2026. Kinds of place are simplified for this page.">
+  <Fragment slot="say"><p>These are two real lists of places round Kensington Market and Chinatown. White is one, pink is the other. Where the rules say two records are the same place, they join in yellow.</p><p>Loosen the rules and the count looks better. Then read the shakiest joins, and see what it cost.</p></Fragment>
+  <div class="plot"><canvas role="img" aria-label="A dark street map with white and pink dots for places from two lists, and yellow where a pair has been joined."></canvas>
+    <dl class="figs2 below"><div><dt data-out="osm">…</dt><dd>in the first list</dd></div><div><dt data-out="ov">…</dt><dd>in the second</dd></div><div><dt data-out="both">…</dt><dd>joined as the same place</dd></div><div><dt data-out="all">…</dt><dd>places in the finished list</dd></div></dl></div>
+  <div class="box night">
+    <div class="chips" role="group" aria-label="Rules to try"><button type="button" data-set="50 85 1" aria-pressed="true">Careful</button><button type="button" data-set="150 70 0" aria-pressed="false">Too loose</button></div>
+    <label class="slide"><span>No further apart than</span><span data-out="dist"></span><input type="range" name="dist" min="5" max="150" step="5" value="50" /></label>
+    <label class="slide"><span>Names at least this alike</span><span data-out="same"></span><input type="range" name="same" min="60" max="100" value="85" /></label>
+    <label class="tick"><input type="checkbox" name="kind" checked /> Must be the same kind of place</label>
+    <div><h3>The shakiest joins</h3><p class="soft">Would you call these the same place? Choose one to find it.</p></div>
+    <ul data-rows></ul><p class="soft" data-out="ms"></p>
+  </div>
+</Demo>
+<style>
+  canvas { aspect-ratio: 1450 / 829; background: rgb(255 255 255 / .06) } .slide { --dot: #ffcf3a } .below { margin-top: 1.4rem } .tick { display: flex; gap: .6rem; align-items: center; font-weight: 500 } .tick input { width: 1.15rem; height: 1.15rem; accent-color: #ffcf3a }
+  ul :global(button) { font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid rgb(255 255 255 / .2); width: 100%; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .8rem; padding: .55rem .3rem; cursor: pointer; line-height: 1.3; overflow-wrap: anywhere } ul :global(button:hover), ul :global([aria-pressed='true']) { background: rgb(255 255 255 / .12) } ul :global(b) { font-weight: 500 } ul :global(span) { color: #ff9dbb } ul :global(em) { grid-column: 1 / -1; font-style: normal; font-size: .85rem; color: rgb(255 255 255 / .75) }
+</style>
+<script>import '../../scripts/demos/merge';</script>

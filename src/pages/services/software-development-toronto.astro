@@ -1,0 +1,33 @@
+---
+import Page from '../../components/services/Page.astro';
+import Fees from '../../components/services/Fees.astro';
+import Trees from '../../components/demos/Trees.astro';
+import Sheet from '../../components/demos/Sheet.astro';
+---
+<Page slug="software-development-toronto" lead="Whole web platforms, from the database to the screen, for organizations with a lot of data and people who need answers from it. Plain websites too."
+  figures={[['23.5M', 'records in one searchable platform'], ['53', 'datasets brought together to make it'], ['30', 'researchers it was built for'], ['17', 'security labs that run in a browser tab']]}
+  offers={[
+    ['Platforms for your own data', 'One place to search, filter, map and export what is now spread over spreadsheets, old systems and shared drives.'],
+    ['Internal tools', 'The job somebody does by hand every week, turned into a page that takes minutes and asks when it isn’t sure.'],
+    ['APIs and data pipelines', 'Data brought in on a schedule, checked, and handed to your other software. Each record keeps a note of where it came from.'],
+    ['Websites', 'Fast, accessible sites that people can find and you can edit. Rough prices are further down this page.'],
+    ['Desktop apps', 'When it has to work offline or on big files. The same code can serve Windows, Mac and Linux.'],
+    ['A second pair of eyes', 'A review of a system that is slow, fragile or hard to change, including its security. I have taught both web development and cyber security.'],
+  ]}
+  cases={[
+    { name: 'CDISAW', href: '/work/cdisaw', shot: ['cdisaw', 2], problem: 'Thirty researchers, 53 datasets in dozens of formats, and a queue for whoever could write the query.', built: 'One platform with a shared structure, search, maps and citations. I was lead developer, from the database to the interface.', changed: 'Researchers look things up for themselves, across 23.5 million records and 40 million links.' },
+    { name: 'OS³', href: '/work/os3', shot: ['os3', 0], problem: 'Students need real websites to attack. Put one online and the first visitor could take over the server.', built: 'Seventeen security labs that run entirely in the visitor’s own browser tab.', changed: 'No server to pay for or attack, and a whole class can use it at once without getting in each other’s way.' },
+  ]}
+  stages={[['We talk', 'Who is waiting for an answer today, and what do they do while they wait? That is usually where to begin.'], ['A sketch you can click', 'Rough screens with your real data in them, so we argue about something you can see.'], ['Built in slices', 'Each slice works from end to end. You use it as it grows and change your mind while it is still cheap to.'], ['Handed over', 'Tests, notes and the code, so your own people or another developer can carry on without me.']]}
+  tools={[['Front end', 'TypeScript, Astro, Svelte, React and React Native'], ['Back end', 'Python with FastAPI, Node.js, Rust, PHP'], ['Data', 'PostgreSQL, MySQL, Redis, DuckDB, Elasticsearch, Spark'], ['Running it', 'Docker, AWS, GitHub Actions, or a single small server when that is enough']]}
+  questions={[
+    ['Can you work with the system we already have?', 'Yes, and I would rather. Replacing everything at once is how projects fail. We can put the new part beside the old one and move across piece by piece.'],
+    ['Will it work on phones?', 'Yes. The demonstrations on this page do.'],
+    ['What about accessibility?', 'Ontario asks public bodies, and businesses with 50 or more employees, to meet the WCAG AA standard on their websites. I build to it whatever your size.'],
+    ['Can we run it on our own servers?', 'Yes. If the data is private, that is often the right answer.'],
+    ['Do you use AI to write code?', 'Yes, with care. I read and test what it writes, and I have taught students to do the same.'],
+  ]}
+  read={[['Teaching web development when writing the code is the cheap part', '/notes/teaching-web-development-when-code-is-free'], ['The curse of the .science domain', '/notes/moving-off-a-science-domain'], ['The web and security modules I’ve taught', '/teaching']]}>
+  <Fragment slot="demos"><Trees /><Sheet /></Fragment>
+  <Fees />
+</Page>

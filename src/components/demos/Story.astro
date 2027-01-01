@@ -1,0 +1,21 @@
+---
+import Demo from '../services/Demo.astro';
+const STEPS = [
+  ['Every street tree', 'Toronto looks after about 660,000 street trees, and they are spread wide. You need 27% of the city to find half of them.'],
+  ['Only the big ones', 'Keep the trees with trunks 60 cm across or more, and the city changes shape. Half of them stand in 13% of it.'],
+  ['Places to eat', 'OpenStreetMap knows about 8,900 of them. Half are in 3% of the city, strung along a few long streets.'],
+  ['Where they meet', 'Of the 273 hexagons with ten or more places to eat, only 59 have 25 or more big trees as well. Those are the pink ones.'],
+];
+---
+<Demo id="story" on="#ffd3e0" title="A city you can pick up and turn" source="Contains information licensed under the Open Government Licence – Toronto: Street Tree Data. Places to eat and the city’s edge © OpenStreetMap contributors. Hexagons are 400 m across.">
+  <Fragment slot="say"><p>A story told in four steps, on a model of Toronto. The taller the hexagon, the more there is in it.</p><p>Drag to turn it. Point at any part to read its numbers.</p></Fragment>
+  <div class="plot"><canvas role="img" aria-label="A three-dimensional model of Toronto made of hexagons, each as tall as the number of trees or places to eat inside it."></canvas></div>
+  <div class="box"><div class="steps" role="group" aria-label="Steps of the story">{STEPS.map(([t], i) => <button type="button" data-step aria-pressed={i === 0 ? 'true' : 'false'}><b>{i + 1}</b>{t}</button>)}</div>
+    <div class="says" aria-live="polite">{STEPS.map(([, p], i) => <p data-say hidden={i > 0}>{p}</p>)}</div><button type="button" class="btn" data-next>Next step</button>
+    <label class="slide"><span>Turn it</span><input type="range" name="turn" min="-180" max="180" value="0" /></label><p class="soft" data-out="here">Point at a hexagon to read it.</p></div>
+</Demo>
+<style>
+  canvas { aspect-ratio: 1.42; background: #f7f6f2; cursor: grab; touch-action: pan-y } canvas:active { cursor: grabbing } .steps { display: grid; gap: .3rem } .steps button { font: inherit; font-weight: 500; text-align: left; display: flex; gap: .8rem; align-items: center; padding: .6rem .8rem; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer } .steps button:hover { background: #f7f6f2 } .steps [aria-pressed='true'] { background: #ffd3e0 !important } .steps b { font-variant-numeric: tabular-nums; opacity: .6 }
+  .says { font-size: 1.2rem; line-height: 1.4; min-height: 7rem } .btn { font: inherit; font-weight: 600; border: 0; background: #16181d; color: #fff; padding: .68rem 1.5rem; border-radius: 10px; cursor: pointer; justify-self: start } .slide { --dot: #ff2e6e } [data-out='here'] { min-height: 2.7rem }
+</style>
+<script>import '../../scripts/demos/story';</script>

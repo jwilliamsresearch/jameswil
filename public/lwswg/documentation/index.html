@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Hub | LWSWG - Technical Guidance for Walking Systems</title>
+    <meta name="description"
+        content="Comprehensive technical documentation for walking systems research and development, covering recommendation systems, data integration, place representation, and more.">
+    <meta name="keywords"
+        content="walking systems documentation, technical guidance, place representation, geospatial integration, recommendation systems">
+    <link rel="canonical" href="https://jameswil.com/lwswg/documentation/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jameswil.com/lwswg/documentation/">
+    <meta property="og:title"
+        content="Research Hub | LWSWG - Technical Guidance for Walking Systems">
+    <meta property="og:description"
+        content="Comprehensive technical documentation for walking systems research and development.">
+    <meta property="og:image" content="https://jameswil.com/lwswg/images/lwswg-logo.png">
+
+    <link rel="icon" type="image/png" href="../images/favicon-48x48.png" sizes="48x48" />
+    <link href="../imports/Bootswatch/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/custom.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">
+                    <img src="../images/lwswg-logo.png"
+                        alt="LWSWG (Leisure Walking Systems Working Group) Logo" height="52">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="main-nav">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../index.html">Home</a>
+                        <a class="nav-link" href="../about.html">About</a>
+                        <a class="nav-link" href="../meetings.html">Meetings</a>
+                        <li class="nav-item dropdown d-none d-lg-block">
+                            <a class="nav-link dropdown-toggle active" href="#"
+                                id="researchHubDropdown" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Research Hub
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="researchHubDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="./index.html" class="research-hub-link">
+                                            <h2>Research Hub</h2>
+                                            <p>
+                                                Explore foundational goals, structure, concepts,
+                                                project history, and navigation tips.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header leisure-walking">
+                                            Leisure Walking Systems
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="./leisure-walking-systems/recommendation-systems.html">Recommendation
+                                                    Systems</a></li>
+                                            <li><a
+                                                    href="./leisure-walking-systems/geospatial-integration.html">Geospatial
+                                                    Integration</a></li>
+                                            <li><a
+                                                    href="./leisure-walking-systems/route-algorithms.html">Route
+                                                    Algorithms</a></li>
+                                            <li><a href="./design/user-experience.html">User
+                                                    Personas</a></li>
+                                            <li><a
+                                                    href="./leisure-walking-systems/contextual-factors.html">Contextual
+                                                    Factors</a></li>
+                                            <li><a
+                                                    href="./leisure-walking-systems/walkability-metrics.html">Walkability
+                                                    Metrics</a></li>
+                                            <li><a
+                                                    href="./leisure-walking-systems/app-types-comparison.html">App
+                                                    Types Comparison</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header place-walking">
+                                            Place & Walking
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="./place-and-walking/place-representation.html">Place
+                                                    Representation</a></li>
+                                            <li><a href="./place-and-walking/platial-gis.html">Platial
+                                                    GIS</a></li>
+                                            <li><a
+                                                    href="./place-and-walking/technical-architecture.html">Platial
+                                                    Architecture</a></li>
+                                            <li><a
+                                                    href="./place-and-walking/designing-for-place.html">Designing
+                                                    for Place</a></li>
+                                            <li><a
+                                                    href="./place-and-walking/case-studies-by-region.html">Case
+                                                    Studies by Region</a></li>
+                                            <li><a
+                                                    href="./place-and-walking/mapping-place-qualities.html">Mapping
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="./place-and-walking/platial-vs-spatial.html">Platial
+                                                    vs Spatial</a></li>
+                                            <li><a
+                                                    href="./place-and-walking/cultural-dimensions.html">Cultural
+                                                    Dimensions</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header methods-evaluation">
+                                            Methods & Evaluation
+                                        </h4>
+                                        <ul>
+                                            <li><a
+                                                    href="./methods-and-evaluation/research-methodology.html">Think-Aloud
+                                                    Guide</a></li>
+                                            <li><a href="./methods-and-evaluation/checklist.html">Planning
+                                                    Checklist</a></li>
+                                            <li><a
+                                                    href="./methods-and-evaluation/evaluation-framework.html">Evaluation
+                                                    Framework</a></li>
+                                            <li><a
+                                                    href="./methods-and-evaluation/subjective-vs-objective.html">Subjective
+                                                    vs Objective</a></li>
+                                            <li><a
+                                                    href="./methods-and-evaluation/capturing-place-qualities.html">Capturing
+                                                    Place Qualities</a></li>
+                                            <li><a
+                                                    href="./methods-and-evaluation/ethical-considerations.html">Ethical
+                                                    Considerations</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header design">
+                                            Design
+                                        </h4>
+                                        <ul>
+                                            <li><a href="./design/slowness-and-serendipity.html">Slowness
+                                                    & Serendipity</a></li>
+                                            <li><a href="./design/user-experience.html">UX
+                                                    Patterns</a></li>
+                                            <li><a href="./design/route-interfaces.html">Route
+                                                    Interfaces</a></li>
+                                            <li><a href="./design/use-case-comparison.html">Use Case
+                                                    Comparison</a></li>
+                                            <li><a
+                                                    href="./design/accessibility.html">Accessibility</a>
+                                            </li>
+                                            <li><a href="./design/visual-cues.html">Visual Cues</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link active" href="./index.html">Research Hub</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="impactOutputsDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Impact Outputs
+                            </a>
+                            <div class="dropdown-menu mega-menu-dropdown"
+                                aria-labelledby="impactOutputsDropdown">
+                                <div class="mega-menu-row">
+                                    <div class="mega-menu-col-visual-dropdown">
+                                        <a href="../impact/index.html" class="research-hub-link">
+                                            <h2>Impact Outputs</h2>
+                                            <p style="text-align: center;">
+                                                Explore project deliverables, technical reports, and
+                                                demonstrator systems.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header outputs">
+                                            Outputs
+                                        </h4>
+                                        <ul>
+                                            <li><a href="../impact/benefits.html">Benefits &
+                                                    Differentiators</a></li>
+                                            <li><a href="../impact/digital.html">Digital
+                                                    Presence</a></li>
+                                            <li><a href="../impact/demonstrator.html">Demonstrator
+                                                    System</a></li>
+                                            <li><a href="../impact/technical-report.html">Initial
+                                                    Technical Report</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-menu-col-dropdown">
+                                        <h4 class="mega-menu-header resources">
+                                            Resources
+                                        </h4>
+                                        <ul>
+                                            <li><a href="./resources/data-sharing.html">Datasets &
+                                                    Standards</a></li>
+                                            <li><a href="./resources/templates-and-scripts.html">Templates
+                                                    & Scripts</a></li>
+                                            <li><a href="./methods-and-evaluation/checklist.html">Implementation
+                                                    Guides</a></li>
+                                            <li><a href="./resources/glossary.html">Glossary</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="main-header" class="bg-forest">
+            <div class="container">
+                <div class="card p-4 bg-dark-transparent text-white">
+                    <div class="row">
+                        <div class="col-md-4 align-self-center">
+                            <img id="main-logo" class="img-fluid mx-auto d-block my-2"
+                                src="../images/lwswg-logo.png"
+                                alt="Leisure Walking Systems Working Group">
+                        </div>
+                        <div class="col-md-8 align-self-center">
+                            <h1>Research Hub</h1>
+                            <p class="lead mb-0">Comprehensive guidance for walking systems research
+                                and development</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2>About This Documentation</h2>
+                    <p>This comprehensive documentation resource represents the primary technical
+                        output of the Leisure Walking Systems Working Group impact project.
+                        Developed through academic-industry collaboration, it provides practical
+                        guidance for researchers and practitioners working in the field of
+                        pedestrian navigation and place-based systems.</p>
+
+                    <p>Each section addresses core challenges in walking system development,
+                        offering both theoretical foundations and practical implementation
+                        strategies. The documentation emphasises the integration of multiple
+                        approaches and the importance of place representation in creating meaningful
+                        walking experiences.</p>
+
+                    <p><strong>Final version.</strong> The project was completed in January 2025. This documentation was tidied up for the last time in December 2026 and is no longer supported.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h2>Leisure Walking Systems</h2>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-cpu text-primary"></i> <a
+                                    href="./leisure-walking-systems/recommendation-systems.html"
+                                    class="text-decoration-none">Recommendation Systems</a></h4>
+                            <p class="mb-0">Advanced algorithms for personalized walking route and
+                                destination suggestions, including collaborative filtering,
+                                content-based methods, and hybrid approaches tailored for pedestrian
+                                contexts.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-globe text-success"></i> <a
+                                    href="./leisure-walking-systems/geospatial-integration.html"
+                                    class="text-decoration-none">Geospatial Integration</a></h4>
+                            <p class="mb-0">Methods for harmonising diverse spatial datasets,
+                                addressing coordinate systems, schema variations, and quality
+                                differences across organisational boundaries.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-diagram-3 text-warning"></i> <a
+                                    href="./leisure-walking-systems/route-algorithms.html"
+                                    class="text-decoration-none">Route Algorithms</a></h4>
+                            <p class="mb-0">Computational approaches to walking route planning,
+                                including pathfinding algorithms, multi-criteria optimisation, and
+                                pedestrian-specific considerations.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-person-check text-info"></i> <a
+                                    href="./design/user-experience.html"
+                                    class="text-decoration-none">User Personas</a></h4>
+                            <p class="mb-0">Understanding the diverse profiles of walkers is
+                                essential for designing inclusive and effective leisure walking
+                                systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-gear text-primary"></i> <a
+                                    href="./leisure-walking-systems/contextual-factors.html"
+                                    class="text-decoration-none">Contextual Factors</a></h4>
+                            <p class="mb-0">Environmental and situational considerations that
+                                influence walking behavior and route preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-graph-up text-success"></i> <a
+                                    href="./leisure-walking-systems/walkability-metrics.html"
+                                    class="text-decoration-none">Walkability Metrics</a></h4>
+                            <p class="mb-0">Quantitative measures and assessment frameworks for
+                                evaluating pedestrian-friendly environments and walking system
+                                effectiveness.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-phone text-warning"></i> <a
+                                    href="./leisure-walking-systems/app-types-comparison.html"
+                                    class="text-decoration-none">App Types Comparison</a></h4>
+                            <p class="mb-0">Comparative analysis of different walking application
+                                types and their respective strengths, limitations, and use cases.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h2>Place & Walking</h2>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-map text-primary"></i> <a
+                                    href="./place-and-walking/place-representation.html"
+                                    class="text-decoration-none">Place Representation</a></h4>
+                            <p class="mb-0">Understanding how humans conceptualize and interact with
+                                places in walking systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-geo-alt text-success"></i> <a
+                                    href="./place-and-walking/platial-gis.html"
+                                    class="text-decoration-none">Platial GIS</a></h4>
+                            <p class="mb-0">Geographic information systems that incorporate
+                                place-based rather than purely spatial data and relationships.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-server text-warning"></i> <a
+                                    href="./place-and-walking/technical-architecture.html"
+                                    class="text-decoration-none">Platial Architecture</a></h4>
+                            <p class="mb-0">System design patterns for scalable walking applications
+                                that incorporate place-based data and relationships.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-palette text-info"></i> <a
+                                    href="./place-and-walking/designing-for-place.html"
+                                    class="text-decoration-none">Designing for Place</a></h4>
+                            <p class="mb-0">Design principles and approaches that prioritize the
+                                unique characteristics and qualities of specific places.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-globe2 text-primary"></i> <a
+                                    href="./place-and-walking/case-studies-by-region.html"
+                                    class="text-decoration-none">Case Studies by Region</a></h4>
+                            <p class="mb-0">Regional examples and case studies demonstrating
+                                place-based walking system implementations.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-layers text-success"></i> <a
+                                    href="./place-and-walking/mapping-place-qualities.html"
+                                    class="text-decoration-none">Mapping Place Qualities</a></h4>
+                            <p class="mb-0">Techniques and methodologies for capturing and
+                                representing the qualitative aspects of places in digital systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-arrow-left-right text-warning"></i> <a
+                                    href="./place-and-walking/platial-vs-spatial.html"
+                                    class="text-decoration-none">Platial vs Spatial</a></h4>
+                            <p class="mb-0">Understanding the distinction between place-based and
+                                purely spatial approaches to geographic information.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-people text-info"></i> <a
+                                    href="./place-and-walking/cultural-dimensions.html"
+                                    class="text-decoration-none">Cultural Dimensions</a></h4>
+                            <p class="mb-0">Cultural factors and considerations that influence how
+                                places are perceived and experienced in different contexts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h2>Methods & Evaluation</h2>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-chat-quote text-primary"></i> <a
+                                    href="./methods-and-evaluation/research-methodology.html"
+                                    class="text-decoration-none">Think-Aloud Guide</a></h4>
+                            <p class="mb-0">Comprehensive frameworks for conducting rigorous
+                                research in walking systems, including mixed-methods approaches and
+                                longitudinal studies.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-list-check text-success"></i> <a
+                                    href="./methods-and-evaluation/checklist.html"
+                                    class="text-decoration-none">Planning Checklist</a></h4>
+                            <p class="mb-0">Systematic checklists and planning tools for walking
+                                system research and development projects.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-clipboard-data text-warning"></i> <a
+                                    href="./methods-and-evaluation/evaluation-framework.html"
+                                    class="text-decoration-none">Evaluation Framework</a></h4>
+                            <p class="mb-0">Structured approaches for evaluating walking system
+                                effectiveness, user satisfaction, and performance metrics.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-arrow-left-right text-info"></i> <a
+                                    href="./methods-and-evaluation/subjective-vs-objective.html"
+                                    class="text-decoration-none">Subjective vs Objective</a></h4>
+                            <p class="mb-0">Balancing subjective user experiences with objective
+                                performance metrics in walking system evaluation.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-camera text-primary"></i> <a
+                                    href="./methods-and-evaluation/capturing-place-qualities.html"
+                                    class="text-decoration-none">Capturing Place Qualities</a></h4>
+                            <p class="mb-0">Methodologies for capturing and documenting the
+                                qualitative aspects of places in research and evaluation contexts.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-shield-check text-success"></i> <a
+                                    href="./methods-and-evaluation/ethical-considerations.html"
+                                    class="text-decoration-none">Ethical Considerations</a></h4>
+                            <p class="mb-0">Ethical frameworks and considerations for conducting
+                                research involving walking systems and user data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h2>Design</h2>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-hourglass-split text-primary"></i> <a
+                                    href="./design/slowness-and-serendipity.html"
+                                    class="text-decoration-none">Slowness & Serendipity</a></h4>
+                            <p class="mb-0">Design principles that embrace slower, more
+                                contemplative walking experiences and unexpected discoveries.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-phone text-success"></i> <a
+                                    href="./design/user-experience.html"
+                                    class="text-decoration-none">UX Patterns</a></h4>
+                            <p class="mb-0">User experience design patterns and principles
+                                specifically tailored for walking applications and mobile
+                                interfaces.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-arrow-up-right text-warning"></i> <a
+                                    href="./design/route-interfaces.html"
+                                    class="text-decoration-none">Route Interfaces</a></h4>
+                            <p class="mb-0">Interface design considerations for presenting and
+                                interacting with walking routes and navigation information.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-diagram-2 text-info"></i> <a
+                                    href="./design/use-case-comparison.html"
+                                    class="text-decoration-none">Use Case Comparison</a></h4>
+                            <p class="mb-0">Comparative analysis of different use cases and
+                                scenarios for walking system applications.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-universal-access text-primary"></i> <a
+                                    href="./design/accessibility.html"
+                                    class="text-decoration-none">Accessibility</a></h4>
+                            <p class="mb-0">Accessibility considerations and design principles for
+                                inclusive walking system experiences.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4><i class="bi bi-eye text-success"></i> <a
+                                    href="./design/visual-cues.html"
+                                    class="text-decoration-none">Visual Cues</a></h4>
+                            <p class="mb-0">Visual design elements and cues that enhance user
+                                understanding and interaction with walking systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h2>Using This Documentation</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h4><i class="bi bi-mortarboard text-success"></i> For Researchers</h4>
+                            <p>Academic researchers can use this documentation to understand current
+                                challenges and opportunities in walking systems research, with
+                                comprehensive coverage of methodology and technical approaches.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h4><i class="bi bi-building text-primary"></i> For Industry</h4>
+                            <p>Industry practitioners will find practical implementation guidance,
+                                technical specifications, and best practices that can be directly
+                                applied to walking system development projects.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h4><i class="bi bi-people text-warning"></i> For Communities</h4>
+                            <p>Community groups and organisations can use this resource to better
+                                understand walking system capabilities and contribute to discussions
+                                about place representation and data sharing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-dark p-4">
+        <div class="container text-center text-white">
+            <div class="row">
+                <div class="col-md-3 align-self-center">
+                    <a href="https://nottingham.ac.uk/">
+                        <img class="img-fluid p-2" src="../images/funding-logos/Nottingham.png">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://cdt.horizon.ac.uk/">
+                        <img class="img-fluid p-2" src="../images/funding-logos/horizon.webp">
+                    </a>
+                </div>
+                <div class="col-md-3 align-self-center">
+                </div>
+                <div class="col-md-3 align-self-center">
+                    <a href="https://www.ukri.org/councils/epsrc/">
+                        <img class="img-fluid p-2" src="../images/funding-logos/ukri.webp">
+                    </a>
+                </div>
+            </div>
+            <p class="mt-4">This activity was supported by the Horizon CDT Impact Grant, made
+                possible through funding
+                from the Engineering and Physical Sciences Research Council (EPSRC) [grant number
+                EP/S023305/1].</p>
+            <hr>
+            <p>Website and initial organisation by <a class="text-white"
+                    href="https://jameswil.com/">James
+                    Williams</a> | <a class="text-white"
+                    href="../imports/sources.md">Attribution</a> | Redesigned in 2026</p>
+            <p>The project was completed in January 2025. James Williams came back to tidy up this website in December 2026, before support ended. It was made during research roles at the University of Nottingham that have now ended, so it is no longer updated or supported.</p>
+            <p>Website and content developed from the author&rsquo;s notes, with support from generative AI tools.</p>
+        </div>
+    </footer>
+    <script src="../imports/Bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../imports/vanilla-tilt/vanilla-tilt.js"></script>
+</body>
+
+</html>

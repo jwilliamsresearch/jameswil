@@ -1,0 +1,29 @@
+---
+/* The three dogs and the kitten, waving from the foot of the page. They wave once, the first time the page is scrolled down to them. After that they only wave if someone points at them. */
+import { existsSync, readdirSync } from 'node:fs';
+const frames = existsSync('./public/wave') ? readdirSync('./public/wave').filter((f) => f.endsWith('.avif')).sort().map((f) => Number(f.slice(0, 3))) : [];
+---
+{frames.length > 0 && <figure class="pets"><canvas class="wave" width="1140" height="524" data-frames={JSON.stringify(frames)} role="img" aria-label="Cartoon models of three dogs and a cream kitten on a yellow box, each waving a paw. Sam is golden, Spud has a long cream coat and Jason is black."></canvas><figcaption>Sam, Pasha, Spud and Jason</figcaption></figure>}
+<style>
+  .pets { flex: none; margin: 0; width: clamp(20rem, 46vw, 44rem); text-align: center } .wave { display: block; width: 100%; height: auto; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) } figcaption { font-size: .95rem; color: #fff; margin: 0 auto }
+  @media (max-width: 760px) { .pets { width: min(100%, 28rem); margin-inline: auto } }
+</style>
+<script>
+  import { avif, fileOf } from '../scripts/frames';
+  // 0 to 8 lifts the paws, 8 to 31 is one round of waving, and 8 back to 0 puts them down
+  const cv = document.querySelector<HTMLCanvasElement>('.wave');
+  if (cv) {
+    const g = cv.getContext('2d')!, have: number[] = JSON.parse(cv.dataset.frames!), got = new Map<number, ImageBitmap>(), still = matchMedia('(prefers-reduced-motion: reduce)'), run = (a: number, b: number) => Array.from({ length: Math.abs(b - a) + 1 }, (_, i) => a + Math.sign(b - a) * i);
+    const play = [...run(0, 7), ...run(8, 31), ...run(8, 0)]; let going = false, seen = false, ready = false, last = -1;
+    const draw = (want: number) => { const k = have.reduce((a, b) => (got.has(b) && (!got.has(a) || Math.abs(b - want) < Math.abs(a - want)) ? b : a)); if (k === last || !got.has(k)) return; last = k; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(got.get(k)!, 0, 0, cv.width, cv.height); };
+    const wave = () => { if (going || !ready || still.matches) return; going = true; const t0 = performance.now(); const step = (t: number) => { const i = Math.floor((t - t0) / 80); if (i >= play.length) { going = false; return; } draw(play[Math.max(0, i)]); requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    new IntersectionObserver((e, o) => { if (!e.some((x) => x.isIntersecting)) return; o.disconnect();
+      // the small set, for browsers without AVIF, has every other picture
+      const full = avif.then((ok) => { if (!ok) have.splice(0, have.length, ...have.filter((k, i) => k % 2 === 0 || i === have.length - 1)); });
+      full.then(() => Promise.all(have.map(async (k) => { try { const r = await fetch(await fileOf((await avif) ? '/wave' : '/wave/s', k)); if (r.ok) got.set(k, await createImageBitmap(await r.blob())); } catch {} }))).then(() => { const one = [...got.values()][0]; if (!one) return; cv.width = one.width; cv.height = one.height; ready = true; draw(still.matches ? 8 : 0); if (seen) first(); }); }, { rootMargin: '80% 0px' }).observe(cv);
+    let done = false; const first = () => { if (done || !ready) return; done = true; wave(); };
+    new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) first(); }, { threshold: .55 }).observe(cv);
+// only a pointer that is itself moving counts, not the page scrolling beneath it, and once for each visit
+    let on = false; cv.addEventListener('pointermove', (e) => { if (!on && done && (e.movementX || e.movementY)) { on = true; wave(); } }); cv.addEventListener('pointerleave', () => (on = false));
+  }
+</script>

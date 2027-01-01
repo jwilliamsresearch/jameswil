@@ -1,0 +1,51 @@
+---
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import { ABSENCE } from '../../data/chapters';
+import { publications, publicationsByYear } from '../../lib/publications';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+
+const groups = publicationsByYear();
+const kinds = [...new Set(publications.map((p) => p.kind))].sort();
+/* Counted, so the words can never drift from the .bib file. */
+const total = publications.length + 1; // and ABSENCE
+const peerReviewed = publications.filter((p) => p.kind === 'Journal article' || p.kind === 'Conference paper').length;
+const datasets = publications.filter((p) => p.kind === 'Dataset').length;
+const first = Math.min(...groups.map((g) => g.year));
+
+const description = `${total} publications by James Williams, ${peerReviewed} peer reviewed, spanning platial analysis, leisure walking systems, points of interest datasets and spatial formats for language models.`;
+---
+
+<Plain
+  title={`Publications: ${peerReviewed} Peer-Reviewed Papers and ${datasets} Datasets`}
+  description={description}
+  jsonLd={[
+    collectionPageSchema({ name: 'Publications', description, path: '/publications', items: publications.map((p) => ({ name: p.title, path: `/publications/${p.slug}` })) }),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Publications', path: '/publications' }]),
+  ]}
+>
+  <PageTitle on="#2343dc" title="Publications" lead={`${total} since ${first}: ${peerReviewed} peer-reviewed papers, ${datasets} open datasets, preprints and two theses. Most ask how to put what a place is like into a form a computer can use.`} />
+  <div class="keys filters" role="group" aria-label="Show"><input type="search" placeholder="Search titles, people, venues" aria-label="Search publications" data-search />
+    <button data-filter="all" aria-pressed="true">Everything</button>
+    {kinds.map((k) => <button data-filter={k} aria-pressed="false">{k}</button>)}
+  </div>
+  {groups.map((g) => (
+    <section class="row year" data-year><h2>{g.year}</h2><ul class="list">
+      {g.year === ABSENCE.year && (
+        <li class="paper" data-kind={ABSENCE.kind}><h3><a href={ABSENCE.href} rel="noopener">{ABSENCE.title}</a></h3><p>{ABSENCE.about} {ABSENCE.year}. {ABSENCE.kind}.</p><p class="links"><a href={ABSENCE.href} rel="noopener">Read on ResearchGate</a></p></li>
+      )}
+      {g.items.map((pub) => <PublicationItem pub={pub} />)}</ul></section>
+  ))}
+  <p class="none" data-none hidden>Nothing matches that. Try fewer words.</p>
+</Plain>
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')], field = document.querySelector<HTMLInputElement>('[data-search]')!, none = document.querySelector<HTMLElement>('[data-none]')!; let kind = 'all';
+  const sift = () => {
+    const words = field.value.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
+    document.querySelectorAll<HTMLElement>('[data-kind]').forEach((i) => { const text = i.textContent!.toLowerCase(), ok = (kind === 'all' || i.dataset.kind === kind) && words.every((w) => text.includes(w)); i.hidden = !ok; any ||= ok; });
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach((g) => (g.hidden = !g.querySelector('[data-kind]:not([hidden])'))); none.hidden = any;
+  };
+  for (const b of buttons) b.addEventListener('click', () => { kind = b.dataset.filter!; buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); sift(); });
+  field.addEventListener('input', sift);
+</script>

@@ -1,0 +1,67 @@
+---
+/* A project: its disc first, then the write-up, how it works, pictures, numbers and notes. */
+import { urlForName } from '../../data/people';
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Plain from '../../layouts/Plain.astro';
+import Disc from '../../components/Disc.astro';
+import Walkthrough from '../../components/Walkthrough.astro';
+import Window from '../../components/Window.astro';
+import { SHOTS, FILMS } from '../../data/shots';
+import { SEARCH } from '../../data/search';
+import { DISCS, discOf } from '../../data/discs';
+import { chapterOf } from '../../data/chapters';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, creativeWorkSchema } from '../../lib/schema';
+
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await getCollection('work', ({ data }) => !data.draft)).map((project) => ({ params: { slug: project.id }, props: { project } }));
+const { project } = Astro.props;
+const d = project.data, path = `/work/${project.id}`, disc = discOf(project.id);
+const name = chapterOf(project.id)?.projects.find((p) => p.id === project.id)?.name ?? d.title.split(':')[0];
+const sub = d.title.split(':').slice(1).join(':').trim();
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const order = DISCS.map((q) => q.id), here = order.indexOf(project.id), next = DISCS[(here + 1) % DISCS.length];
+/* The write-up is a few "## headings". The limits go last, after the reader has seen the thing itself. */
+const parts = (project.rendered?.html ?? '').split(/(?=<h2)/).map((html: string) => html.match(/^<h2[^>]*id="([^"]*)"[^>]*>([\s\S]*?)<\/h2>([\s\S]*)$/)).filter(Boolean).map(([, id, title, html]: RegExpMatchArray) => ({ id, title, html }));
+const isLimits = (p: { id: string }) => p.id.startsWith('what-it-does-not');
+/* Phones stand together in a row, the first three at the top. Windows take the whole width. */
+const film = FILMS[project.id], all = [...(film ? [film] : []), ...(SHOTS[project.id] ?? [])], phones = all.filter((s) => s.phone), shots = all.filter((s) => !s.phone), lead = phones.slice(0, 3), later = phones.slice(3), on = disc?.on ?? '#d9ead0', dark = disc?.dark ?? false, ink = dark ? '#ffffff' : '#16181d';
+const found = SEARCH[project.id] ?? { title: d.title, words: d.summary, kind: 'CreativeWork', extra: {} };
+const links = d.links;
+const external = (href: string) => (/^https?:/.test(href) ? 'noopener' : undefined);
+---
+<Plain title={found.title} description={found.words} picture={(film ? shots[1] : shots[0])?.src ?? phones[0]?.src} type="article" keywords={d.tags} modifiedTime={d.updated?.toISOString()} credit={disc?.credit ?? (project.id === 'walkgis' ? 'Buildings and streets © OpenStreetMap contributors, some heights estimated. Contains OS data © Crown copyright and database right 2026.' : undefined)}
+  jsonLd={[{ ...creativeWorkSchema({ type: 'CreativeWork', name, description: found.words, path, dateModified: d.updated, keywords: d.tags }), headline: d.title, '@type': found.kind, ...found.extra }, ...(film ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: `${name} trailer`, description: film.alt, contentUrl: film.film, thumbnailUrl: new URL(film.src.src, Astro.site).href, uploadDate: film.made, duration: film.length }] : []), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name, path }])]}>
+  <style is:inline set:html={`:root{--bar:${ink};--on-bar:${on}}`}></style>
+  <section class:list={['hero', !disc && 'alone', dark && 'dark']} data-colour data-hover style={`--on:${on};--ink:${ink};${dark ? '--note:#fff;' : ''}`}>
+    <div class="words"><h1>{name}</h1><p class="sub">{cap(sub)}</p><p>{d.summary}</p>
+      {links.length > 0 && <p class="go">{links.map((l, i) => <a class={i === 0 ? 'btn' : undefined} href={withBase(l.href)} rel={external(l.href)}>{l.label}</a>)}</p>}
+      <p class="small">{[d.role, d.period].filter(Boolean).join(', ')}</p></div>
+    {disc && <Disc name={disc.id} sides={disc.sides} notes={disc.notes} alt={disc.alt} start={.62} end={.12} />}
+  </section>
+  {d.metrics.length > 0 && <dl class="figures">{d.metrics.map((m) => <div><dt>{m.value}</dt><dd><b>{m.label}</b> {m.note}</dd></div>)}</dl>}
+  {project.id === 'walkgis' && <Walkthrough />}
+  {lead.length ? <div class="shot phones">{lead.map((s) => <Window {...s} caption={s.say} />)}</div> : shots[0] && <div class="shot first"><Window {...shots[0]} caption={shots[0].say} /></div>}
+  {parts.filter((p: { id: string }) => !isLimits(p)).map((p) => <section class="row" id={p.id}><h2 set:html={p.title} /><div class="prose" set:html={p.html} /></section>)}
+  {d.steps.length > 0 && <section class="row" id="how-it-works"><h2>How it works</h2><ol class="steps">{d.steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p>{s.detail && <p class="det">{s.detail}</p>}</li>)}</ol></section>}
+  {shots.slice(lead.length ? 0 : 1).length > 0 && <section class="more" aria-label="More of it in use">{shots.slice(lead.length ? 0 : 1).map((s) => <Window {...s} caption={s.say} />)}{later.length > 0 && <div class="phones">{later.map((s) => <Window {...s} caption={s.say} />)}</div>}</section>}
+  {d.outcomes.length > 0 && <section class="row" id="outcomes"><h2>What it achieved</h2><ul class="steps">{d.outcomes.map((o) => <li><h3>{o.title}</h3><p>{o.body}</p></li>)}</ul></section>}
+  {parts.filter(isLimits).map((p) => <section class="row" id={p.id}><h2 set:html={p.title} /><div class="prose" set:html={p.html} /></section>)}
+  <section class="row"><h2>Notes</h2><dl class="facts">
+    {d.stack.length > 0 && <div><dt>Built with</dt><dd>{d.stack.flatMap((g) => g.items).join(', ')}</dd></div>}
+    {d.team.length > 0 && <div><dt>With</dt><dd>{d.team.map((t) => <span>{urlForName(t.name) ? <a href={urlForName(t.name)} rel="noopener">{t.name}</a> : t.name}{t.affiliation && `, ${t.affiliation}`}</span>)}</dd></div>}
+    {d.sponsors.length > 0 && <div><dt>Partners</dt><dd>{d.sponsors.map((s) => <span>{s.href ? <a href={s.href} rel="noopener">{s.name}</a> : s.name}{s.role && `, ${s.role.charAt(0).toLowerCase()}${s.role.slice(1)}`}</span>)}</dd></div>}
+    {d.funding && <div><dt>Support</dt><dd>{d.funding}</dd></div>}
+    {d.related.length > 0 && <div><dt>Related</dt><dd>{d.related.map((r) => <span><a href={withBase(r.href)} rel={external(r.href)}>{r.label}</a>{r.note && ` ${r.note}`}</span>)}</dd></div>}
+  </dl></section>
+  <a class="onward" href={next.href}><span class="soft">Next project</span><b>{next.name}</b><span class="soft">{next.line}</span></a>
+</Plain>
+<style>
+  .hero { margin: -6.5rem calc(50% - 50vw) 0; padding: 7.5rem max(calc(50vw - 580px), clamp(1.25rem, 4vw, 2.5rem)) 2.5rem; background: var(--on); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 3rem; align-items: center; min-height: min(100svh, 58rem) } .hero.alone { grid-template-columns: minmax(0, 46rem); min-height: 0; padding-bottom: 4rem }
+  .words { display: grid; gap: 1.1rem } h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere } .sub { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.3; font-weight: 500 } .hero :global(.btn) { background: var(--ink); color: var(--on) } .small { opacity: .8 }
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem 2.5rem; padding: 3.5rem 0 1rem } .figures dt { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1 } .figures dd { margin: .3rem 0 0; color: #4d525c; font-size: .98rem } .figures b { display: block; color: #16181d; font-weight: 600 }
+  .shot { padding: 3.5rem 0 5rem } .more { display: grid; gap: 5rem; padding: 3rem 0 5rem; border-top: 1px solid #e4e2dc }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 3rem 2rem }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; min-height: 0 } }
+</style>

@@ -1,0 +1,10 @@
+---
+import Demo from '../services/Demo.astro';
+---
+<Demo id="lesson" on="#c9ecf2" title="Lesson one: how does a phone find the way?" source="Streets © OpenStreetMap contributors. Slowed down so you can watch: the search itself takes a few thousandths of a second.">
+  <Fragment slot="say"><p>I start most lessons with a guess, because people remember what surprised them. Then we watch what happens, and only then give it a name.</p><p>So: this map has <b data-out="all">…</b> street corners. How many must a computer look at to get from A to B by the shortest way?</p></Fragment>
+  <div class="plot"><canvas role="img" aria-label="A street map with the search spreading from A until it reaches B, and then the shortest route in pink."></canvas></div>
+  <div class="box"><label class="slide"><span>1. Your guess</span><span data-out="guess"></span><input type="range" min="0" max="3000" step="25" value="300" /></label><button type="button" class="btn" data-plain disabled>2. Watch it look</button><button type="button" class="btn two" data-hint disabled>3. Give it a hint</button><dl class="figs2"><div><dt data-out="one">0</dt><dd>corners with no hint</dd></div><div><dt data-out="two">0</dt><dd>with the hint</dd></div></dl><p class="tell" data-out="say" aria-live="polite">Make a guess first.</p></div>
+</Demo>
+<style>canvas { aspect-ratio: 4668 / 3760; background: #fff } .slide { --dot: #1b8fa3 } .btn { font: inherit; font-weight: 600; border: 0; background: #16181d; color: #fff; padding: .75rem 1.4rem; border-radius: 10px; cursor: pointer } .btn:disabled { background: #e4e2dc; color: #5a5f69; cursor: default } .two:not(:disabled) { background: #0f7488 } .tell { font-size: 1.15rem; line-height: 1.42; min-height: 11rem }</style>
+<script>import '../../scripts/demos/lesson';</script>

@@ -1,0 +1,30 @@
+---
+/* The new site's page: head, a short menu, the page, a short foot. */
+import { getImage } from 'astro:assets';
+import Seo from '../components/Seo.astro';
+import type { Props as SeoProps } from '../components/Seo.astro';
+import sans from '../assets/fonts/HankenGrotesk.woff2?url';
+import card from '../assets/card.png';
+import Bar from '../components/Bar.astro';
+import Foot from '../components/Foot.astro';
+import '../styles/fonts.css';
+import '../styles/next.css';
+export type Props = SeoProps & { picture?: ImageMetadata; credit?: string; /** The page sets its own widths. */ wide?: boolean; /** The pets wave from the foot of the page. */ pets?: boolean };
+const { picture, credit, wide = false, pets = false, ...seo } = Astro.props;
+const og = await getImage({ src: picture ?? card, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 82, layout: 'none' });
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Seo {...seo} image={seo.image ?? og.src} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Bar />
+    <main id="main" class={wide ? 'wide' : undefined}><slot /></main>
+    <Foot credit={credit} pets={pets} />
+  </body>
+</html>

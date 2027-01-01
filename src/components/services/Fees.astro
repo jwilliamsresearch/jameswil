@@ -1,0 +1,20 @@
+---
+/* Rough prices for a website that is only a website. */
+import { CARE, FEES } from '../../data/services';
+import { SITE } from '../../consts';
+const cad = (n: number) => `$${n.toLocaleString('en-CA')}`;
+---
+<section class="fees" id="website-fees" aria-labelledby="fees-h">
+  <div class="head"><h2 id="fees-h">What a website costs</h2><div><p>These are for a site that tells people who you are and what you do. They’re a rough guide, so you know before you write. We’ll talk, and then I’ll send a quote.</p></div></div>
+  <ul>{FEES.map((f) => <li><h3>{f.size}</h3><p class="cost">{cad(f.from)} <span>to</span> {cad(f.to)}</p><p class="pages">{f.pages}</p><p>{f.body}</p></li>)}</ul>
+  <div class="care"><div><h3>Looking after a website</h3><p>Optional, by the month. Stop whenever you like, and the site is still yours. This is for the websites above. A system with accounts, payments or customers’ records gets a support agreement of its own.</p></div><dl>{CARE.map((c) => <div><dt>{c.size}, {cad(c.month)} <span>a month</span></dt><dd>{c.body}</dd></div>)}</dl></div>
+  <div class="ask"><div><h3>More than a website?</h3><p>Accounts, payments, bookings, maps, a database or anything that connects to your other systems depends on what you need. Ask me and I’ll tell you what it would take.</p></div><a class="btn" href={`mailto:${SITE.email}?subject=A%20quote`}>Ask for a quote</a></div>
+  <p class="fine">Canadian dollars, before tax. Domain names, hosting, photography and paid fonts are extra where you need them. Every site works on phones, loads quickly and can be found by search engines.</p>
+</section>
+<style>
+  .fees { padding: 5rem 0 1rem; scroll-margin-top: 3rem } .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem 3rem; align-items: end; margin-bottom: 2rem } h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.028em } .head p { font-size: 1.08rem }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 12px } li { background: #fff; border-radius: 24px; padding: 1.8rem } li h3 { font-size: 1.15rem } li p { color: #41454e } .cost { font-size: clamp(1.6rem, 2.5vw, 2.15rem); font-weight: 600; letter-spacing: -.03em; color: #16181d; margin: .5rem 0 1rem; line-height: 1.1; white-space: nowrap } .cost span { font-size: .6em; font-weight: 400; letter-spacing: 0 } .pages { font-weight: 600; color: #16181d }
+  .care { margin-top: 12px; background: #fff; border-radius: 24px; padding: 1.8rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1.2rem 3rem } .care h3 { font-size: 1.15rem } .care p, .care dd { color: #41454e; margin: .3rem 0 0 } .care dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.2rem 2rem } .care dt { font-weight: 600 } .care dt span { font-weight: 400 }
+  .ask { margin-top: 12px; background: #ffcf3a; border-radius: 24px; padding: 1.8rem; display: flex; justify-content: space-between; align-items: center; gap: 1.4rem 3rem } .ask h3 { font-size: 1.45rem; letter-spacing: -.015em } .ask p { max-width: 44rem; margin-top: .3rem } .ask .btn { white-space: nowrap } .fine { font-size: .9rem; color: #5a5f69; margin-top: 1rem; max-width: 52rem }
+  @media (max-width: 760px) { .head, .care { grid-template-columns: 1fr } .ask { flex-direction: column; align-items: flex-start } }
+</style>

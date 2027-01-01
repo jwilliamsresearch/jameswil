@@ -1,0 +1,85 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import Row from '../../components/Row.astro';
+import { withBase } from '../../lib/paths';
+import { publications, metaDescription, scholarMeta, type Publication } from '../../lib/publications';
+import { personUrl } from '../../data/people';
+import { breadcrumbSchema, publicationSchema } from '../../lib/schema';
+
+export const getStaticPaths: GetStaticPaths = () => publications.map((pub) => ({ params: { slug: pub.slug }, props: { pub } }));
+
+const { pub } = Astro.props as { pub: Publication };
+const path = `/publications/${pub.slug}`;
+const isMe = (a: Publication['authors'][number]) => a.family === 'Williams' && a.given.startsWith('James');
+
+/* Same keywords first, then the same venue. */
+const mine = new Set(pub.keywords.map((k) => k.toLowerCase()));
+const related = publications
+  .filter((o) => o.slug !== pub.slug)
+  .map((o) => ({ pub: o, score: o.keywords.filter((k) => mine.has(k.toLowerCase())).length * 2 + (o.venue && o.venue === pub.venue ? 1 : 0) }))
+  .filter((e) => e.score > 0)
+  .sort((a, b) => b.score - a.score || b.pub.year - a.pub.year)
+  .slice(0, 3)
+  .map((e) => e.pub);
+
+const record = [
+  ['Type', pub.kind],
+  ['Date', pub.month ? `${pub.month} ${pub.year}` : pub.year],
+  [pub.kind === 'Journal article' ? 'Journal' : pub.kind === 'Thesis' ? 'Institution' : 'Venue', pub.venue],
+  ['Publisher', pub.publisher],
+  ['Location', pub.address],
+  ['Volume', pub.volume],
+  ['Pages', pub.pages],
+  ['Keywords', pub.keywords.join(', ')],
+].filter(([, v]) => v);
+---
+
+<Plain
+  title={pub.title}
+  description={metaDescription(pub)}
+  type="article"
+  keywords={pub.keywords}
+  publishedTime={pub.year ? `${pub.year}-01-01` : undefined}
+  metaTags={scholarMeta(pub)}
+  jsonLd={[publicationSchema(pub), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Publications', path: '/publications' }, { name: pub.title, path }])]}
+>
+  <PageTitle on="#d8e4ff" long title={pub.title} over={`${pub.kind}, ${pub.year}`} overHref="/publications">
+    <p class="lede">{pub.authors.map((a, i) => <>{i > 0 && (i === pub.authors.length - 1 ? ' and ' : ', ')}{isMe(a) ? <b>{a.full}</b> : personUrl(a.family, a.given) ? <a href={personUrl(a.family, a.given)} rel="noopener">{a.full}</a> : a.full}</>)}</p>
+    <p class="links">
+      {pub.pdf && <a href={withBase(pub.pdf)}>Read the PDF</a>}
+      {pub.doiUrl && <a href={pub.doiUrl} rel="noopener">Publisher</a>}
+      {pub.externalUrl && !pub.doiUrl && <a href={pub.externalUrl} rel="noopener">{pub.kind === 'Thesis' ? 'See the record' : 'Read online'}</a>}
+      <a href="#cite">Cite</a>
+    </p>
+  </PageTitle>
+
+  {pub.abstract && <Row title="Abstract" id="abstract" class="prose first">{pub.abstract.split('\n\n').map((text) => <p>{text}</p>)}</Row>}
+  <Row title="Record">
+    <dl class="facts">
+      {record.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {pub.doi && <div><dt>DOI</dt><dd><a href={pub.doiUrl} rel="noopener">{pub.doi}</a></dd></div>}
+    </dl>
+  </Row>
+  <Row title="Cite this" id="cite">
+    <p>{pub.citation}</p>
+    <p><button data-copy={pub.citation}>Copy</button></p>
+    <pre>{pub.bibtex}</pre>
+    <p><button data-copy={pub.bibtex}>Copy BibTeX</button></p>
+  </Row>
+  {related.length > 0 && <Row title="Related"><ul class="list">{related.map((o) => <PublicationItem pub={o} />)}</ul></Row>}
+</Plain>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const words = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = 'Copied';
+        setTimeout(() => (b.textContent = words), 1600);
+      } catch { /* The text is on the page to select by hand. */ }
+    });
+  }
+</script>

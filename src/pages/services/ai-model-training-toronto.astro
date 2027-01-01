@@ -1,0 +1,32 @@
+---
+import Page from '../../components/services/Page.astro';
+import Train from '../../components/demos/Train.astro';
+import Pieces from '../../components/demos/Pieces.astro';
+---
+<Page slug="ai-model-training-toronto" lead="Open language models, trained on your own text to do your own job, then tested on what they haven’t seen. They can run on your machines, so nothing has to leave the building."
+  figures={[['33', 'languages set up in my open training toolkit'], ['About 2 hours', 'to train a Welsh model on a free graphics card'], ['21', 'open models it can start from'], ['11', 'leading models I’ve tested on 46 spatial questions']]}
+  offers={[
+    ['A model that knows your field', 'An open model trained further on your reports, manuals or archive, so it uses your terms and your way of writing.'],
+    ['Models for one job', 'Sorting messages, pulling names and dates from forms, tagging documents. A small model that does one thing is cheap to run and easy to check.'],
+    ['Languages the big ones neglect', 'Better pieces, more text and proper testing for languages that cost more and work worse today.'],
+    ['Training data', 'Gathering, cleaning and removing repeats and personal details, with a record of where each text came from and what its licence allows.'],
+    ['Tests you can believe', 'Questions with known answers, kept away from the training, run on your model and on the big paid ones. You see both.'],
+    ['Running it privately', 'Shrunk to fit a machine you own and put behind an API, for papers that can’t be sent to anybody else’s service.'],
+  ]}
+  cases={[
+    { name: 'lrl-toolkit', href: '/work/lrl-toolkit', shot: ['lrl-toolkit', 1], problem: 'Big models know English well and most languages badly, and each team starting on a new language rebuilds the same plumbing.', built: 'An open toolkit that goes from raw text to a chat model: cleaning, new pieces, training, testing and a report card.', changed: 'One settings file for each of 33 languages. It won’t export a model until the licence of every source is known.' },
+    { name: 'AI4SAW', href: '/work/ai4saw', shot: ['ai4saw', 0], problem: 'Researchers had more conflict reports than they could read, and couldn’t send them to an outside service.', built: 'Open models that read each passage three times on a local machine, for names, for events and for the kind of abuse.', changed: 'Every answer keeps the words it came from, so a person can check it before relying on it.' },
+    { name: 'GEON', href: '/work/geon', shot: ['geon', 1], problem: 'Models read by the piece, and map data is mostly brackets and quotes.', built: 'A text format that describes a place in plain lines a model and a person can both read.', changed: 'Across 11 real places it takes 25% fewer pieces than GeoJSON in its usual layout, and people can check what the model sees.' },
+  ]}
+  stages={[['Try without training', 'First I see how far a good prompt and your documents get with a ready-made model. If that is enough, we stop there.'], ['Write the test', 'Before any training, we agree on questions with known answers. Without that, nobody can say whether it got better.'], ['Gather and train', 'Clean text first, then a small run to see which way things are going, then the full one.'], ['Compare and hand over', 'The new model against the old one and the paid ones, on the test it has never seen. You get the model, the scores and its limits.']]}
+  tools={[['Training', 'PyTorch, Transformers, PEFT, TRL, QLoRA'], ['Models to start from', 'Qwen, Llama, Gemma, Aya, SmolLM2 and others, chosen by licence as well as by score'], ['Running them', 'GGUF, Ollama and llama.cpp, on your own hardware or in the cloud'], ['Checking them', 'Held-out tests, report cards, and native speakers where the language calls for it']]}
+  questions={[
+    ['Do we need to train a model at all?', 'Often not. If a ready-made model gives good answers once it can see your documents, that is cheaper and easier to keep up to date. Training pays when you need a style, a language or a narrow skill it doesn’t have, or when it must be small.'],
+    ['How much text do we need?', 'It depends on the job. A few hundred good examples can teach a narrow task. A new language needs far more. The demonstration above shows what happens when there is too little.'],
+    ['Will our data stay private?', 'It can. Open models can be trained and run on machines you control.'],
+    ['Will it make things up?', 'It can, like any language model. So I measure how often, keep answers tied to their sources where the job allows, and leave the decision to a person.'],
+    ['Which model should we start from?', 'The smallest one that passes your test, with a licence that allows your use. I try a few and show you the scores.'],
+  ]}
+  read={[['Why Welsh costs a language model twice what English does', '/notes/the-token-tax-is-not-about-the-alphabet'], ['Eleven leading models, 46 spatial questions', '/notes/general-capability-does-not-predict-spatial'], ['lrl-toolkit, from start to finish', '/work/lrl-toolkit']]}>
+  <Fragment slot="demos"><Train /><Pieces /></Fragment>
+</Page>

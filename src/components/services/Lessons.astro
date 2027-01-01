@@ -1,0 +1,17 @@
+---
+/* What teaching costs. */
+import { LESSONS } from '../../data/services';
+import { SITE } from '../../consts';
+---
+<section class="lessons" id="course-fees" aria-labelledby="lessons-h">
+  <div class="head"><h2 id="lessons-h">What a course costs</h2><p>These are where prices start. The price is for the whole group. It covers preparing the material, and everybody keeps it.</p></div>
+  <ul>{LESSONS.map((l) => <li><h3>{l.size}</h3><p class="cost">{l.cost} <span>{l.per}</span></p><p class="pages">{l.pages}</p><p>{l.body}</p></li>)}</ul>
+  <div class="ask"><div><h3>Something longer, or for more people?</h3><p>A whole module, a course for a college, or training spread over a year. Tell me who it is for and what they should be able to do at the end.</p></div><a class="btn" href={`mailto:${SITE.email}?subject=A%20course`}>Ask about a course</a></div>
+  <p class="fine">Canadian dollars, before tax. Travel outside Toronto and hire of a room are extra.</p>
+</section>
+<style>
+  .lessons { padding: 5.5rem 0 1rem; scroll-margin-top: 3rem } .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem 3rem; align-items: end; margin-bottom: 2rem } h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.028em } .head p { font-size: 1.08rem }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px } li { background: #fff; border-radius: 24px; padding: 1.6rem } li h3 { font-size: 1.15rem } li p { color: #41454e } .cost { font-size: clamp(1.6rem, 2.3vw, 2rem); font-weight: 600; letter-spacing: -.03em; color: #16181d; margin: .5rem 0 1rem; line-height: 1.1 } .cost span { font-size: 1rem; font-weight: 400; letter-spacing: 0 } .pages { font-weight: 600; color: #16181d }
+  .ask { margin-top: 12px; background: #c9ecf2; border-radius: 24px; padding: 1.8rem; display: flex; justify-content: space-between; align-items: center; gap: 1.4rem 3rem } .ask h3 { font-size: 1.45rem; letter-spacing: -.015em } .ask p { max-width: 44rem; margin-top: .3rem } .ask .btn { white-space: nowrap } .fine { font-size: .9rem; color: #5a5f69; margin-top: 1rem }
+  @media (max-width: 760px) { .head { grid-template-columns: 1fr } .ask { flex-direction: column; align-items: flex-start } }
+</style>

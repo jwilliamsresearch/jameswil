@@ -1,0 +1,32 @@
+---
+import Page from '../../components/services/Page.astro';
+import Choices from '../../components/demos/Choices.astro';
+import Read from '../../components/demos/Read.astro';
+---
+<Page slug="research-software-development" lead="Databases, tools and analysis for universities, charities and funded projects. I have a PhD and have published my own research, so I know what a reviewer will ask."
+  figures={[['23.5M', 'records in a platform built for research'], ['30', 'researchers it was built for'], ['3 weeks to 1', 'to analyse a recorded walk'], ['29', 'open guides from one three-month grant']]}
+  offers={[
+    ['Research databases', 'Scattered sources brought into one place, with a record of where each entry came from, and searches a paper can cite.'],
+    ['Text into data', 'Archives, reports and interviews read by machine for names, places, dates and events. Every answer keeps the words it came from.'],
+    ['Analysis that can be run again', 'Scripts tidied, tested and packed so that a reviewer, or you in three years, gets the same numbers.'],
+    ['Tools for a study', 'The app, survey or map your participants use, built with ethics and data protection in mind from the first day.'],
+    ['The technical part of a bid', 'What to build, what it costs and what could go wrong, written so that it can go straight into the application.'],
+    ['Open release', 'Code, data, documentation, a licence and a DOI, so the work outlasts the grant.'],
+  ]}
+  cases={[
+    { name: 'CDISAW', href: '/work/cdisaw', shot: ['cdisaw', 2], problem: 'Records of slavery in war were spread over dozens of databases that were never meant to work together.', built: 'One platform joining 53 of them. I was lead developer.', changed: 'A saved search gets a permanent code, so a paper can cite exactly what was asked of the data.' },
+    { name: 'WalkGIS', href: '/work/walkgis', shot: ['walkgis', 0], problem: 'Matching video, speech and a route by hand took two to three weeks for each walk.', built: 'A tool that ties all three together, and keeps the footage on the researcher’s own computer.', changed: 'One walk now takes about a week, which made a study of many walks possible.' },
+    { name: 'AI4SAW', href: '/work/ai4saw', shot: ['ai4saw', 0], problem: 'The evidence was in reports nobody had time to read, and too sensitive for an outside service.', built: 'Open language models that do the first reading on a local machine.', changed: 'It also lists where sources disagree. In this field, that is often the finding.' },
+  ]}
+  stages={[['Read the proposal', 'What you promised, who will use it and what the funder wants to see. I would rather join before the bid than after it.'], ['Agree what counts as right', 'A small set checked by hand, before anything is automated. It is how we’ll know whether the software works.'], ['Build beside the research', 'Something usable early, changed as the questions change, because they will.'], ['Leave it standing', 'Documentation, tests, an archive and a plan for who looks after it when the money ends.']]}
+  tools={[['Languages', 'Python, Rust, SQL, TypeScript'], ['Data', 'PostgreSQL and PostGIS, Elasticsearch, DuckDB, GeoParquet, Spark'], ['Text', 'Open language models, named entity recognition, geoparsing'], ['Sharing', 'GitHub, Zenodo, Docker, documentation sites, crates.io and PyPI']]}
+  questions={[
+    ['Can you be named in a grant application?', 'Yes, as a contractor or a collaborator. Tell me early and I’ll write the technical part with you.'],
+    ['Who owns the code?', 'You do, or your university, as your contract says. If the funder wants it open, I prepare it for that.'],
+    ['Our data is sensitive. Is that a problem?', 'No. Much of my work has been on slavery and war. It can run on your own machines, with access kept to the people who need it.'],
+    ['Will you be an author?', 'Only if I did an author’s share of the work. Otherwise a citation of the software is enough.'],
+    ['Can you rescue something a student left behind?', 'Often. I’ll read it first and tell you whether to repair it or start again.'],
+  ]}
+  read={[['Why a 2% match rate is the honest answer', '/notes/poi-conflation-match-rate'], ['Your 400 metre neighbourhood is probably 700', '/notes/h3-kring-is-not-the-radius-you-asked-for'], ['My publications', '/publications']]}>
+  <Fragment slot="demos"><Choices /><Read /></Fragment>
+</Page>

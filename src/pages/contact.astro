@@ -1,0 +1,32 @@
+---
+import Plain from '../layouts/Plain.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Row from '../components/Row.astro';
+import { ACADEMIC_CV, CV, ORIGIN, SITE } from '../consts';
+import { absoluteUrl } from '../lib/paths';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+
+const description = `Contact James Williams, geospatial researcher and developer, ${SITE.location.region}, ${SITE.location.country}.`;
+---
+
+<Plain
+  title="Contact"
+  description={description}
+  jsonLd={[
+    personSchema(),
+    { '@context': 'https://schema.org', '@type': 'ContactPage', url: absoluteUrl(ORIGIN, '/contact'), name: 'Contact', description, mainEntity: { '@id': `${SITE.url}/#person` } },
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+  ]}
+>
+  <PageTitle on="#ffd3e0" title="Get in touch" lead="Email is best. I read it properly and answer within a couple of days." />
+  <Row title="Email" class="first"><a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></Row>
+  <Row title="Hiring?"><p>I’m looking for senior data and geospatial developer roles, in Toronto or remote. <a href={CV}>Read my CV (PDF)</a>, or tell me about the job.</p></Row>
+  <Row title="For universities"><p>Research and teaching posts, collaborations, supervision and talks. <a href={ACADEMIC_CV}>Read my academic CV (PDF)</a>.</p></Row>
+  <Row title="For organizations"><p>I also build things for clients. <a href="/services">See my services</a>. A short note on the problem, the data you already hold and the deadline is enough to start.</p></Row>
+  <Row title="Elsewhere">
+    <dl class="facts">
+      {SITE.profiles.filter((p) => p.sameAs).map((p) => <div><dt>{p.label}</dt><dd><a href={p.href} rel="me noopener">{p.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\?.*/, '')}</a></dd></div>)}
+      <div><dt>Where</dt><dd>{SITE.location.region}, {SITE.location.country}</dd></div>
+    </dl>
+  </Row>
+</Plain>

@@ -1,0 +1,13 @@
+---
+/* A card for each service, with a picture of its demonstration where there is one. */
+import { Image } from 'astro:assets';
+import { SERVICES } from '../../data/services';
+import { withBase } from '../../lib/paths';
+interface Props { /** Leave this one out, on its own page. */ but?: string; level?: 2 | 3 }
+const { but, level = 3 } = Astro.props, H = `h${level}` as 'h2' | 'h3', shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.webp', { eager: true });
+---
+<ul class="services">{SERVICES.filter((s) => s.slug !== but).map((s) => { const p = shots[`../../assets/services/${s.slug}.webp`]; return <li><a href={withBase(`/services/${s.slug}`)} style={`--on:${s.on}`}><div><H class="name">{s.name}</H><p>{s.card}</p></div>{p && <Image src={p.default} alt="" widths={[400, 800]} sizes="(min-width: 900px) 400px, 92vw" loading="lazy" />}</a></li>; })}</ul>
+<style>
+  .services { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px } a { display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem; height: 100%; padding: 1.6rem 1.6rem 0; border-radius: 24px; background: var(--on); text-decoration: none; overflow: hidden } div { padding-bottom: .2rem } .name { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.15; letter-spacing: -.02em } p { color: #41454e; margin-top: .5rem } a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em }
+  a :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border-radius: 14px 14px 0 0; transition: transform .4s } a:hover :global(img) { transform: translateY(-6px) } a:not(:has(img)) { padding-bottom: 1.6rem } @media (prefers-reduced-motion: reduce) { a :global(img) { transition: none } }
+</style>

@@ -1,0 +1,27 @@
+---
+import { withBase } from '../lib/paths';
+import type { Publication } from '../lib/publications';
+import { personUrl } from '../data/people';
+
+interface Props { pub: Publication }
+const { pub } = Astro.props;
+const href = withBase(`/publications/${pub.slug}`);
+const isMe = (a: Publication['authors'][number]) => a.family === 'Williams' && a.given.startsWith('James');
+/* Initials already end in a full stop. */
+const stop = pub.authors.at(-1)?.short.endsWith('.') ? '' : '.';
+---
+
+<li class="paper" data-kind={pub.kind}>
+  <h3><a href={href}>{pub.title}</a></h3>
+  <p>
+    {pub.authors.map((a, i) => (
+      <>{i > 0 && (i === pub.authors.length - 1 ? ' and ' : ', ')}{isMe(a) ? <b>{a.short}</b> : personUrl(a.family, a.given) ? <a class="who" href={personUrl(a.family, a.given)} rel="noopener">{a.short}</a> : a.short}</>
+    ))}{stop} {pub.venue && <i>{pub.venue}</i>}{pub.venue ? ', ' : ''}{pub.year}. {pub.kind}.
+  </p>
+  <p class="links">
+    {pub.pdf && <a href={withBase(pub.pdf)}>PDF</a>}
+    {pub.doiUrl && <a href={pub.doiUrl} rel="noopener">Publisher</a>}
+    {pub.externalUrl && !pub.doiUrl && <a href={pub.externalUrl} rel="noopener">{pub.kind === 'Thesis' ? 'See the record' : 'Read online'}</a>}
+    <a href={`${href}#cite`}>Cite</a>
+  </p>
+</li>

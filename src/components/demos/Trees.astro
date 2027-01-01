@@ -1,0 +1,24 @@
+---
+import Demo from '../services/Demo.astro';
+---
+<Demo id="trees" on="#d8e4ff" title="663,000 records, searched as you type" source="Contains information licensed under the Open Government Licence – Toronto: Street Tree Data, December 2026. 237 trees with no usable location are left out, and very wide trunks are shown as 255 cm.">
+  <Fragment slot="say"><p>Every tree on Toronto’s streets, from the city’s own records. Type a species or a street. Click the map to zoom in. Everything on the screen answers at once.</p><p>Your organization’s records could look like this, in place of the spreadsheet somebody has to be asked for.</p></Fragment>
+  <div class="plot"><canvas role="img" aria-label="A map of Toronto drawn only by its street trees, showing those that match the search."></canvas><div class="zoom"><button type="button" data-zoom="2" aria-label="Zoom in">+</button><button type="button" data-zoom=".5" aria-label="Zoom out">−</button></div></div>
+  <div class="box">
+    <dl class="figs2"><div><dt data-out="count">Loading</dt><dd data-out="ms">about 3 MB</dd></div></dl>
+    <label class="field">Species<input type="text" name="species" placeholder="Try maple, ginkgo or elm" autocomplete="off" /></label><label class="field">Street<input type="text" name="street" placeholder="Try Palmerston or Queen" autocomplete="off" /></label>
+    <label class="slide"><span>Trunk width</span><span data-out="min">any</span><input type="range" name="min" min="0" max="150" step="5" value="0" /></label>
+    <div><h3>Most common</h3><ul class="bars" data-out="top"></ul></div><div><h3>By trunk width</h3><div class="hist" data-out="sizes" role="img" aria-label="How many of these trees have each width of trunk"></div><p class="ends"><span>0 cm</span><span>90 cm or more</span></p></div>
+    <div class="chips"><button type="button" data-csv>Download as a spreadsheet</button><button type="button" data-clear>Start again</button></div>
+  </div>
+  <div class="box"><h3>The widest of them</h3><div class="scroll"><table><thead><tr><th>Species</th><th>Street</th><th>Trunk</th></tr></thead><tbody data-out="rows"></tbody></table></div><p class="soft">A trunk 2.5 m across is almost surely a slip in the city’s records. A list like this is how you find them.</p></div>
+  <div class="box ink"><h3>The same question, for a database</h3><pre data-out="sql"></pre><p class="soft">On a bigger set this would go to a server. Here the browser does the work, so there is nothing to host and nothing to break.</p></div>
+</Demo>
+<style>
+  canvas { height: 100%; min-height: 24rem; aspect-ratio: 41618 / 29616; background: #0d1f17; cursor: zoom-in } .plot { display: grid } .zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px } .zoom button { font: 500 1.3rem/1 var(--sans); width: 2.75rem; height: 2.75rem; border: 0; border-radius: 12px; background: #fff; color: #16181d; cursor: pointer } .slide { --dot: #1d8a55 }
+  .bars { margin-top: .5rem } .bars :global(button) { position: relative; font: inherit; font-size: .93rem; color: inherit; background: none; border: 0; width: 100%; display: flex; justify-content: space-between; gap: 1rem; padding: .32rem .5rem; text-align: left; cursor: pointer; isolation: isolate } .bars :global(i) { position: absolute; z-index: -1; inset: 2px auto 2px 0; border-radius: 6px; background: #cfeedd } .bars :global(button:hover i), .bars :global([aria-pressed='true'] i) { background: #8ddbb0 } .bars :global(b) { font-weight: 500 } .bars :global(span) { font-variant-numeric: tabular-nums }
+  .hist { display: flex; align-items: flex-end; gap: 3px; height: 4.5rem; margin-top: .5rem } .hist :global(i) { flex: 1; background: #1d8a55; border-radius: 4px 4px 0 0 } .ends { display: flex; justify-content: space-between; font-size: .85rem; color: #5a5f69 }
+  .scroll { overflow-x: auto } .ink { background: #16181d !important; color: #fff !important } .ink .soft { color: rgb(255 255 255 / .78) } .ink pre { background: none; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+  @media (max-width: 900px) { canvas { height: auto; min-height: 0 } }
+</style>
+<script>import '../../scripts/demos/trees';</script>

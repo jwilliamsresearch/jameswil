@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { chapterOf } from '../../data/chapters';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, blogPostingSchema } from '../../lib/schema';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return notes.map((note, i) => ({ params: { slug: note.id }, props: { note, next: notes[(i + 1) % notes.length] } }));
+};
+
+const { note, next } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+const path = `/notes/${note.id}`;
+const fmt = new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const project = d.project && chapterOf(d.project)?.projects.find((p) => p.id === d.project);
+
+/* A note has no summary, so search engines get its opening words. */
+const opening = (note.body ?? '').replace(/[#*_>`\[\]]/g, '').trim().slice(0, 158);
+const wordCount = (note.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+---
+
+<Plain
+  title={d.title}
+  description={opening}
+  type="article"
+  keywords={d.tags}
+  publishedTime={d.date.toISOString()}
+  jsonLd={[
+    blogPostingSchema({ title: d.title, description: opening, path, datePublished: d.date, keywords: d.tags, wordCount }),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Notes', path: '/notes' }, { name: d.title, path }]),
+  ]}
+>
+  <PageTitle on="#fbe5a2" long title={d.title} over="Notes" overHref="/notes">
+    <p class="lede">{fmt.format(d.date)}</p>
+    {project && <p>From the work on <a href={withBase(`/work/${project.id}`)}>{project.name}</a>.</p>}
+  </PageTitle>
+  <article class="article prose"><Content /></article>
+  <a class="onward small" href={withBase(`/notes/${next.id}`)}><span class="it">Another note</span><b>{next.data.title}</b></a>
+</Plain>

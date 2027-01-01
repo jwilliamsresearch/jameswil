@@ -1,0 +1,19 @@
+---
+import Demo from '../services/Demo.astro';
+const WANT = [['Away from traffic', 70], ['Trees and parks', 70], ['Shops and cafés', 0], ['Somewhere to sit', 0]] as const;
+/* Two points on the map, as shares of its width and height. */
+const TRIPS = [['Kensington to Rosedale', '.25,.87 .76,.2'], ['The Annex to Yonge Street', '.08,.3 .62,.72'], ['Casa Loma to Cabbagetown', '.13,.16 .86,.62']];
+---
+<Demo id="walk" on="#cfeedd" title="The shortest way isn’t always the right one" source="Streets, shops and benches © OpenStreetMap contributors. Trees and parks contain information licensed under the Open Government Licence – Toronto. The four measures are simple ones made for this page: distance from a busy road, and trees, shops and benches close by. Not for finding your way.">
+  <Fragment slot="say"><p>Both lines join the same two corners of Toronto. The dotted one is the shortest. The pink one suits you.</p><p>Drag A or B, or change what matters. The route is worked out again as you move.</p></Fragment>
+  <div class="plot"><canvas role="img" aria-label="A map of central Toronto with two routes between the same two points: the shortest, dotted, and one that follows the streets best suited to the sliders, in pink."></canvas></div>
+  <div class="box">
+    <div class="chips" role="group" aria-label="Trips to try">{TRIPS.map(([n, t], i) => <button type="button" data-trip={t} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div>
+    <dl class="figs2"><div><dt data-out="short">…</dt><dd>the shortest way</dd></div><div><dt data-out="mine">…</dt><dd>your way, <span data-out="extra"></span></dd></div></dl>
+    <div><h3>What matters to you</h3><p class="soft">The numbers go from the shortest walk to yours. 80 means better than 80% of streets here.</p></div>
+    {WANT.map(([n, v]) => <label class="slide"><span>{n}</span><output></output><input type="range" min="0" max="100" value={v} /></label>)}
+    <p class="soft">By way of <b data-out="via">…</b></p><p class="soft" data-out="ms"></p>
+  </div>
+</Demo>
+<style>canvas { aspect-ratio: 4668 / 3760; background: #f7f6f2; touch-action: pan-y } .slide { --dot: #ff2e6e }</style>
+<script>import '../../scripts/demos/walk';</script>

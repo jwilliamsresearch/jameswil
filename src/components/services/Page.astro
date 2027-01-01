@@ -1,0 +1,36 @@
+---
+/* A service's page: what it is, the demonstrations, what I can build, work that shows it, how a job goes, questions, and how to start. */
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../PageTitle.astro';
+import Row from '../Row.astro';
+import Case from './Case.astro';
+import Services from './Services.astro';
+import { serviceOf } from '../../data/services';
+import { SITE } from '../../consts';
+import { withBase } from '../../lib/paths';
+import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
+interface Props { slug: string; lead: string; figures: [string, string][]; offers: [string, string][]; cases: { name: string; href: string; shot: [string, number]; problem: string; built: string; changed: string }[]; stages: [string, string][]; tools: [string, string][]; questions: [string, string][]; read: [string, string][]; /** The headings over the offers and the stages, where the usual ones don't fit. */ heads?: [string, string] }
+const { slug, lead, figures, offers, cases, stages, tools, questions, read, heads = ['What I can build for you', 'How a job goes'] } = Astro.props, s = serviceOf(slug), path = `/services/${slug}`, mail = `mailto:${SITE.email}?subject=${encodeURIComponent(s.name)}`;
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../../assets/services/*.webp', { eager: true });
+---
+<Plain title={s.title} description={s.description} picture={pictures[`../../assets/services/${slug}.webp`]?.default} jsonLd={[serviceSchema({ name: s.title, type: s.name, description: s.description, path }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.name, path }])]}>
+  <PageTitle on={s.on} title={s.title} over="Services" overHref="/services" lead={lead} long><p class="go"><a class="btn" href={mail}>Email me about a project</a><a href="#try">Try it first</a></p></PageTitle>
+  <dl class="strip">{figures.map(([v, l]) => <div><dt>{v}</dt><dd>{l}</dd></div>)}</dl>
+  <div id="try" class="try"><slot name="demos" /></div>
+  <section class="offers"><h2 class="big">{heads[0]}</h2><ul>{offers.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}</ul></section>
+  <section class="work"><h2 class="big">Work that shows it</h2>{cases.map((c) => <Case {...c} />)}</section>
+  <slot />
+  <section class="how"><h2 class="big">{heads[1]}</h2><ol>{stages.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}</ol></section>
+  <Row title="Questions people ask" class="first"><div class="qs">{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></Row>
+  <Row title="Tools I use"><dl class="facts">{tools.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></Row>
+  <Row title="Read more"><ul class="list">{read.map(([l, h]) => <li><a href={withBase(h)}>{l}</a></li>)}</ul></Row>
+  <Row title="Start here"><p>Send me a short note on the problem, the data you already hold and the deadline. I answer within a couple of days. We can meet in Toronto or online.</p><p><a class="mail" href={mail}>{SITE.email}</a></p></Row>
+  <section class="other"><h2 class="big">I also do</h2><Services but={slug} /></section>
+</Plain>
+<style>
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem 2rem; padding: 1.2rem 0 3.6rem } .strip dt { font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.1 } .strip dd { margin: .25rem 0 0; color: #41454e; line-height: 1.4 } .try { scroll-margin-top: 5rem }
+  .big { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.028em } .offers, .work, .how, .other { padding-top: 5.5rem }
+  .offers ul, .how ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 12px; margin-top: 2rem } .offers li { background: #fff; border-radius: 22px; padding: 1.7rem } .offers h3, .how h3 { font-size: 1.3rem; letter-spacing: -.012em } .offers p, .how p { color: #41454e; margin-top: .5rem }
+  .how ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem } .how li { border-top: 3px solid #16181d; padding-top: 1rem } .how { padding-bottom: 2.5rem } .qs details { border-top: 1px solid #e4e2dc } .qs details:first-child { border-top: 0 } .qs summary { cursor: pointer; font-weight: 600; font-size: 1.12rem; padding: .95rem 0 } .qs p { padding: 0 0 1.2rem; color: #41454e } .other :global(.services) { margin-top: 2rem }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr 1fr } }
+</style>

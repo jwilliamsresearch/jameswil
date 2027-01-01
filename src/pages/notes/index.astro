@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Plain from '../../layouts/Plain.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { withBase } from '../../lib/paths';
+import { blogSchema, breadcrumbSchema } from '../../lib/schema';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = new Intl.DateTimeFormat('en-CA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/* The first paragraph, as plain words. */
+const opening = (body = '') =>
+  body.trim().split(/\n\s*\n/)[0].replace(/<[^>]*>/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ');
+
+const description = 'Short notes on geospatial data engineering by James Williams: the thresholds, failures and refusals behind the projects, written at the length they deserve.';
+---
+
+<Plain
+  title="Notes: Geospatial Data Engineering"
+  description={description}
+  jsonLd={[
+    blogSchema({ name: 'Notes', description, path: '/notes', posts: notes.map((n) => ({ name: n.data.title, path: `/notes/${n.id}`, datePublished: n.data.date })) }),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Notes', path: '/notes' }]),
+  ]}
+>
+  <PageTitle on="#fbe5a2" title="Notes" lead="Short pieces on the decisions behind the work: what I had to choose, what failed, and which numbers mean less than they look." />
+  <ul class="cards">
+    {notes.map((n) => <li><a href={withBase(`/notes/${n.id}`)}><time datetime={n.data.date.toISOString().slice(0, 10)}>{fmt.format(n.data.date)}</time><h2>{n.data.title}</h2><p>{opening(n.body)}</p></a></li>)}
+  </ul>
+</Plain>

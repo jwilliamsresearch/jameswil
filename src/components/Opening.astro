@@ -1,0 +1,49 @@
+---
+/* The model at the top of the opening page. It stands in a coloured panel, and scrolling turns the Netherlands into Nottingham. */
+import { existsSync, readdirSync } from 'node:fs';
+import { CV, SITE } from '../consts';
+const frames = existsSync('./public/morph') ? readdirSync('./public/morph').filter((f) => f.endsWith('.avif')).sort().map((f) => Number(f.slice(0, 3))) : [], small = existsSync('./public/morph/s');
+---
+{small && <link rel="preload" href="/morph/s/000.avif" as="fetch" type="image/avif" crossorigin="anonymous" />}
+<section class="open" data-frames={JSON.stringify(frames)} data-small={small ? '' : undefined}>
+  <div class="panel" data-colour>
+    <canvas width="1920" height="1200" role="img" aria-label="A model made of hexagons. It begins as the Netherlands, each hexagon as tall as the number of places in it, then rearranges itself into the city of Nottingham, where a walk is drawn."></canvas>
+    <div class="say on" data-from="-1" data-to=".12"><h1>I turn messy data about places into maps, tools and research.</h1><p>{SITE.standing[0]} {SITE.standing[1]}</p><p class="go"><a class="btn" href="#work">See the work</a><a href={CV}>Read my CV</a></p></div>
+    <div class="say" data-from=".12" data-to=".42"><h2>1.05 million places</h2><p>This is the Netherlands in the first release of AnythingPOI, my dataset of places. The taller the tile, the more there is.</p><p><a href="/work/anythingpoi">See AnythingPOI</a></p></div>
+    <div class="say" data-from=".42" data-to=".76"><h2>The same tiles, as Nottingham</h2><p>Now they are one city, with its parks, canal and buildings. I did my PhD here.</p></div>
+    <div class="say" data-from=".76" data-to="2"><h2>A walk worth taking</h2><p>WalkGrid scores each part of the city for what you enjoy, then plans a walk. This one is 4.8 km.</p><p><a href="/work/walkgrid">See WalkGrid</a></p></div>
+    <ol class="stops">{['Places', 'City', 'Walk'].map((s, i) => <li><button type="button" data-to={[.2, .6, 1][i]}>{s}</button></li>)}</ol>
+  </div>
+</section>
+<style>
+  .open { height: 430vh } .panel { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: hidden; background: var(--on, #2343dc); color: var(--tone, #fff) }
+  canvas { position: absolute; right: -5%; top: 54%; translate: 0 -50%; height: auto; width: min(88%, 100svh * 1.86); aspect-ratio: 1.6 }
+  .panel > :global(.sky) { position: absolute; pointer-events: none } .panel > :global(:is(.behind-model, .before-model)) { inset: 0; width: 100%; height: 100% } .panel > :global(.light-tiles) { mix-blend-mode: screen }
+  .say > :global(.greeting) { margin: 0 0 .5rem; color: var(--greeting, #ffcf3a); font-size: clamp(1.35rem, 2vw, 2rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.2 }
+  .say { position: absolute; left: clamp(1.4rem, 4.4vw, 4.5rem); top: 53%; translate: 0 -50%; width: min(31rem, 30%); z-index: 1; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s } .on { opacity: 1; visibility: visible } .say p { margin-top: .9rem } h2 ~ p { max-width: 21rem } h1 { font-size: clamp(2.1rem, 3.7vw, 4.1rem); line-height: 1.06 } h2 { font-size: clamp(1.5rem, 2.5vw, 2.4rem) }
+  .btn { background: var(--tone, #fff); color: var(--on, #2343dc) }
+  .stops { position: absolute; left: clamp(1.4rem, 4.4vw, 4.5rem); bottom: 1.8rem; list-style: none; padding: 0; display: flex; gap: .4rem } button { font: inherit; font-size: .92rem; color: inherit; background: none; border: 1px solid transparent; border-radius: 99px; padding: .3rem .85rem; cursor: pointer; opacity: .8 } button[aria-pressed='true'] { border-color: currentColor; opacity: 1 } button:hover { opacity: 1 } button:focus-visible { outline-color: currentColor }
+  @media (max-width: 760px) { canvas { width: 150%; right: -25%; top: 34% } .say { top: auto; bottom: 5rem; translate: none; width: auto; right: 1.4rem } .stops { bottom: 1.2rem; margin-left: -.85rem } }
+</style>
+<script>
+  import { Frames } from '../scripts/frames';
+  import { holidayOn } from '../data/holidays';
+  const el = document.querySelector<HTMLElement>('.open')!, panel = el.querySelector<HTMLElement>('.panel')!, says = [...el.querySelectorAll<HTMLElement>('.say')], stops = [...el.querySelectorAll('button')];
+  // the panel's colour as the model changes, and where in the pictures each point of the scroll belongs
+  const path: [number, number[]][] = [[0, [35, 67, 220]], [.34, [35, 67, 220]], [.5, [203, 222, 247]], [.74, [203, 222, 247]], [.9, [227, 219, 251]], [1, [227, 219, 251]]];
+  const START = .25, along = (s: number) => START + (1 - START) * s; let scroll = 0;
+  const show = () => { let k = path.findIndex(([a]) => a >= scroll); k = Math.max(1, k); const [a, x] = path[k - 1], [b, y] = path[k], p = Math.min(1, Math.max(0, (scroll - a) / (b - a))), c = x.map((v, i) => Math.round(v + (y[i] - v) * p)); panel.style.setProperty('--on', `rgb(${c})`); const tone = c[0] * .3 + c[1] * .59 + c[2] * .11 < 140 ? '#fff' : '#16181d'; panel.style.setProperty('--tone', tone); document.documentElement.style.setProperty('--bar', tone); document.documentElement.style.setProperty('--on-bar', `rgb(${c})`);
+    for (const s of says) s.classList.toggle('on', scroll >= +s.dataset.from! && scroll < +s.dataset.to!); stops.forEach((s, i) => s.setAttribute('aria-pressed', String(i === (scroll < .42 ? 0 : scroll < .76 ? 1 : 2)))); };
+  // the tiles rise by themselves when the page opens
+  const f = new Frames(el.querySelector('canvas')!, '/morph', JSON.parse(el.dataset.frames!), 239, undefined, .08, 'small' in el.dataset);
+  const far = () => el.offsetHeight - panel.offsetHeight, move = () => { scroll = Math.min(1, Math.max(0, (scrollY - el.offsetTop) / far())); f.to(along(scroll)); show(); };
+  stops.forEach((s) => s.addEventListener('click', () => scrollTo({ top: el.offsetTop + Number(s.dataset.to) * far() * .98 })));
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+  // holidays, by the reader's own clock: data/holidays.ts has the days. ?on=2027-02-06 after the address shows any other
+  const asked = new URLSearchParams(location.search).get('on'), date = asked && /^\d{4}-\d\d-\d\d$/.test(asked) ? new Date(`${asked}T21:00`) : new Date(), holiday = holidayOn(date);
+  if (holiday) {
+    if (holiday.greeting) { const hello = document.createElement('p'); hello.className = 'greeting'; hello.textContent = holiday.greeting; says[0].prepend(hello); }
+    import('../scripts/holidays').then(({ celebrate, LOOKS }) => celebrate(holiday.scene, { panel, model: el.querySelector<HTMLCanvasElement>('canvas:not(.sky)')!, date, still: f.still.matches, all: !!asked, at: () => f.showing, scrolled: () => scroll,
+      dusk: (k) => { path[0][1] = path[1][1] = [35, 67, 220].map((v, i) => v + (LOOKS[holiday.scene].night[i] - v) * k); show(); } }));
+  }
+</script>
