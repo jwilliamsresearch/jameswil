@@ -33,5 +33,6 @@ npm run build     # dist/
 To take a project off the site, remove it from all of the files above and redirect its old address.
 
 `public/lwswg` is the Leisure Walking Systems Working Group's site: static pages styled by `css/custom.css`. It is finished and not updated.
+`public/parm-x` is PARM-X's own site: four static pages, and a 3D model made by `scripts/build-parmx-model.py`. `latest.json` is written by `tools/release.sh` in the PARM-X repository. Installed copies read it, so never move it.
 `public/shared` has the fonts, icons and map code that LWSWG and the note maps use. `scripts/share.sh` rebuilds it and copies it to the GEON repository.
 The fonts are Hanken Grotesk and JetBrains Mono (SIL Open Font License 1.1), and the icons are Phosphor (MIT).

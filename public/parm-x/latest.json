@@ -1,0 +1,12 @@
+{
+  "version": "2.2.1",
+  "notes": "Updates now come from the PARM-X website and need the download password. There is a page of credits and data.",
+  "pub_date": "2027-01-02T17:37:51Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTMDNMM3ZSV1I5MWRzRWhtbVJzVWhORElWRVc0cWxKNktQdTkrMVdjVTJaTXdjL0NIQjZuYjNiUFNWWDdEUk1ZUnFOakpjMEZGcDhxSis1S3pKN0pHNU1hY3dESEduVVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4OTExNDcxCWZpbGU6UEFSTS1YXzIuMi4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoyLjIuMQpHd0VNK05FZHYxNzNDeDQvM0twTmExZDdWNXJNZ3NFTy93TkJHUXVxQTV0RnJSNUFXS3BvdnIrSlE3Uk43c0U3Y25rVTJ6MzRBRHo4S3RmU1p1eU9BQT09Cg==",
+      "url": "https://jameswil.com/parm-x/download.html"
+    }
+  },
+  "lock": "7y7vd6xzqtTogoGW0Xc+fg==.0kir5uOU0bscGjcu.zAfV0OPC6OtP55+SNDXFFxRE3lcIcsCeGlebMqsBE27rwffEDwc5qhXJiUteule1g3zExVQof+gPum6nR9TZCyOptCyq2+xnlWqa3UBJCzri44a9ZmEcohNVyOub/oi89zhA4l74TA=="
+}

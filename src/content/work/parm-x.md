@@ -18,6 +18,8 @@ order: 3
 updated: 2026-08-04
 logo: ../../assets/work/parm-x/logo.png
 links:
+- label: See PARM-X
+  href: https://jameswil.com/parm-x/
 - label: Live app
   href: https://parmx.jameswil.com
 - label: Project page
